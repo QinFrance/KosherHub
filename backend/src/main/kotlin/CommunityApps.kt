@@ -59,6 +59,10 @@ private fun JsonObject.communityArray(key: String): JsonArray = get(key) as? Jso
 )
 internal data class CommunityTransfer(val bytes: Long, val sha256: String)
 private class CommunityOriginUnavailable(val status: Int) : IllegalStateException("Public upload origin returned HTTP $status")
+private class CommunityFileUnavailable(val status: Int) : IllegalStateException("Public upload returned HTTP $status")
+
+internal fun communitySourceAccessStatus(observed: String, verifiedMirrorCount: Int, failureCount: Int): String =
+    if (observed == "not-checked" && verifiedMirrorCount == 0 && failureCount > 0) "unavailable" else observed
 
 /** Public upload requests never carry the workflow token. No unobserved CDN is accepted. */
 internal fun checkedCommunityUploadUrl(url: String): URI {
@@ -384,9 +388,9 @@ private fun downloadCommunityUpload(candidate: CommunityAppCandidate, destinatio
             uri = uri.resolve(response.headers().firstValue("Location").orElseThrow { IllegalStateException("Missing public upload redirect") })
         } else {
             if (response.statusCode() in setOf(401, 403, 429)) { response.body().close(); throw CommunityOriginUnavailable(response.statusCode()) }
-            require(response.statusCode() == 200) {
+            if (response.statusCode() != 200) {
                 response.body().close()
-                "Public upload returned HTTP ${response.statusCode()}; no authentication or challenge bypass attempted"
+                throw CommunityFileUnavailable(response.statusCode())
             }
             val declared = response.headers().firstValueAsLong("Content-Length").orElse(0)
             require(declared in 0..COMMUNITY_MAX_BYTES) { response.body().close(); "Upload is larger than 512 MB" }
@@ -488,6 +492,7 @@ fun mirrorCommunityApps() {
     val previous = readCommunityMirrors()
     val mirrors = previous.mirrors.toMutableList()
     val failures = mutableListOf<String>()
+    val unavailableFileIds = mutableSetOf<String>()
     var sourceAccessStatus = "not-checked"
     val github = CommunityGitHub(System.getenv("GITHUB_TOKEN").orEmpty().also { require(it.isNotBlank()) { "A target-repository GITHUB_TOKEN is required" } })
     val coverage = manifest["coverage"] as? JsonObject ?: JsonObject(emptyMap())
@@ -496,9 +501,9 @@ fun mirrorCommunityApps() {
         val pending = candidates.count { !candidateExcluded(it) && it.id !in hostedIds }
         val eligiblePending = candidates.count { it.id !in hostedIds && communityMirrorAllowed(it) }
         val index = CommunityMirrorIndex(Instant.now().toString(), mirrors = mirrors.toList(), failures = failures.toList(), coverage = coverage,
-            status = if (final && failures.isEmpty() && coverage["complete"]?.jsonPrimitive?.booleanOrNull == true) "complete" else "incomplete",
-            pendingCount = pending, unavailableCount = if (sourceAccessStatus == "blocked") eligiblePending else 0,
-            reviewPendingCount = pending - eligiblePending, sourceAccessStatus = sourceAccessStatus)
+            status = if (final && pending == 0 && failures.isEmpty() && coverage["complete"]?.jsonPrimitive?.booleanOrNull == true) "complete" else "incomplete",
+            pendingCount = pending, unavailableCount = if (sourceAccessStatus == "blocked") eligiblePending else unavailableFileIds.count { it !in hostedIds },
+            reviewPendingCount = pending - eligiblePending, sourceAccessStatus = communitySourceAccessStatus(sourceAccessStatus, mirrors.size, failures.size))
         writeCommunityJson(File("data/community-mirrors.json"), catalogJson.encodeToJsonElement(index))
     }
     checkpoint()
@@ -532,6 +537,7 @@ fun mirrorCommunityApps() {
             println("Hosted verified community upload: ${candidate.id} (${checked.bytes} bytes, ${packages.size} APK packages)")
         } catch (error: Exception) {
             failures += "${candidate.id}: ${error.message}"
+            if (error is CommunityFileUnavailable) unavailableFileIds += candidate.id
             if (error is CommunityOriginUnavailable) {
                 sourceAccessStatus = "blocked"
                 failures += "Source origin unavailable; remaining public uploads were not retried. Checked-in metadata and verified mirrors are retained."

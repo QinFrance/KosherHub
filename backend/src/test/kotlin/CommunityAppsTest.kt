@@ -11,6 +11,14 @@ import kotlin.test.*
 class CommunityAppsTest {
     private val upload = "https://jtechforums.org/uploads/short-url/TestUpload.apk"
 
+    @Test fun aRunWithOnlyFailedFilesIsUnavailableRatherThanUnchecked() {
+        assertEquals("unavailable", communitySourceAccessStatus("not-checked", 0, 61))
+        assertEquals("not-checked", communitySourceAccessStatus("not-checked", 0, 0))
+        assertEquals("not-checked", communitySourceAccessStatus("not-checked", 1, 1))
+        assertEquals("available", communitySourceAccessStatus("available", 1, 1))
+        assertEquals("blocked", communitySourceAccessStatus("blocked", 0, 1))
+    }
+
     @Test fun uploadsUseOnlyTheObservedPublicOriginAndNeverCredentials() {
         assertEquals("jtechforums.org", checkedCommunityUploadUrl(upload).host)
         assertTrue(communityPublicUploadRequest(upload).headers().firstValue("Authorization").isEmpty)

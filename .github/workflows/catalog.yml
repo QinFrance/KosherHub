@@ -62,7 +62,7 @@ jobs:
             git push
           fi
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: frontend/build/dist/wasmJs/productionExecutable
       - name: Deploy GitHub Pages
