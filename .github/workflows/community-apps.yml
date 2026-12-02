@@ -1,0 +1,68 @@
+name: Mirror community apps
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/src/main/kotlin/CommunityApps.kt'
+      - 'backend/src/test/kotlin/CommunityAppsTest.kt'
+      - 'data/community-apps.json'
+      - '.github/workflows/community-apps.yml'
+permissions:
+  contents: write
+concurrency:
+  group: community-app-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository == 'QinFrance/KosherHub'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Validate Kotlin ingestion and APK inspection
+        run: gradle :backend:test --no-daemon
+      - name: Refresh public topic or retain checked-in inventory
+        run: gradle :backend:run --args='--sync-community' --no-daemon
+      - name: Mirror verified uploads and checkpoint partial progress
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gradle :backend:run --args='--mirror-community' --no-daemon
+      - name: Save inventory and verified mirror index
+        if: always()
+        run: |
+          git config user.name 'kosherhub-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for path in data/community-apps.json data/community-mirrors.json; do
+            if [ -f "$path" ]; then git add "$path"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh community app provenance and mirrors [skip ci]'
+            pushed=false
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin main; then pushed=true; break; fi
+            done
+            if [ "$pushed" != true ]; then exit 1; fi
+          fi
+      - name: Retain metadata checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: community-app-checkpoints
+          path: |
+            data/community-apps.json
+            data/community-mirrors.json
+          if-no-files-found: ignore
+          retention-days: 14

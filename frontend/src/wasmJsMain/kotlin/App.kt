@@ -9,6 +9,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -55,7 +56,7 @@ import org.kosherhub.resources.*
 
 private const val repository = "https://github.com/QinFrance/KosherHub"
 private val json = Json { ignoreUnknownKeys = true }
-private val sections = catalogSections.map { it.key }
+private val sections = listOf("phones", "roms", "guides", "tools")
 private data class Route(val section: String = "home", val id: String = "", val resource: Int? = null, val entry: Boolean = false) {
     val hash: String get() = buildString {
         append("#"); append(section)
@@ -202,8 +203,8 @@ fun startCatalog() {
                                 Text(app.license)
                                 Text(app.notes.substringBefore(" License and attribution:").ifBlank { "Check device compatibility and permissions before installing." })
                                 if(app.sha256.isNotBlank()) SelectionContainer { Text("SHA-256\n${app.sha256}",style=MaterialTheme.typography.bodySmall) }
-                                TextButton(onClick={open(app.repository)}) { Glyph(KosherSymbols.Github,null); Spacer(Modifier.width(8.dp)); Text("Original project") }
-                                if(app.status=="mirrored") TextButton(onClick={open(app.downloadUrl.replace(".apk",".LICENSE.txt"))}) { Glyph(KosherSymbols.Document,null); Spacer(Modifier.width(8.dp)); Text("License") }
+                                TextButton(onClick={open(app.sourceUrl.ifBlank { app.repository })}) { Glyph(KosherSymbols.Github,null); Spacer(Modifier.width(8.dp)); Text(if(app.source=="JTech Forums")"Source post" else "Original project") }
+                                if(app.status=="mirrored" && (app.noticeUrl.isNotEmpty() || app.downloadUrl.startsWith("downloads/"))) TextButton(onClick={open(app.noticeUrl.ifEmpty { app.downloadUrl.replace(".apk",".LICENSE.txt") })}) { Glyph(KosherSymbols.Document,null); Spacer(Modifier.width(8.dp)); Text(if(app.noticeUrl.isNotEmpty())"File provenance" else "License") }
                             }
                         }
                     }},
@@ -274,16 +275,8 @@ fun startCatalog() {
     }
 }
 @Composable private fun BottomNavigation(route:Route,navigate:(Route)->Unit) {
-    var more by remember {mutableStateOf(false)}
     NavigationBar(containerColor=MaterialTheme.colorScheme.surfaceContainerLow,tonalElevation=0.dp) {
-        val navigationRow=this
-        listOf("phones","roms","guides").forEach { section -> NavigationBarItem(selected=route.section==section,onClick={navigate(Route(section))},icon={Glyph(symbol(section),null)},label={Text(title(section))}) }
-        Box(Modifier.weight(1f)) {
-            with(navigationRow) { NavigationBarItem(selected=activeSection(route.section) in listOf("tools","filters","reviews"),onClick={more=true},icon={Glyph(KosherSymbols.Apps,null)},label={Text("More")},modifier=Modifier.fillMaxWidth()) }
-            DropdownMenu(expanded=more,onDismissRequest={more=false}) {
-                listOf("tools","filters","reviews").forEach { section -> DropdownMenuItem(text={Text(title(section))},leadingIcon={Glyph(symbol(section),null)},onClick={more=false;navigate(Route(section))}) }
-            }
-        }
+        sections.forEach { section -> NavigationBarItem(selected=activeSection(route.section)==section,onClick={navigate(Route(section))},icon={Glyph(symbol(section),null)},label={Text(title(section))}) }
     }
 }
 
@@ -297,7 +290,7 @@ fun startCatalog() {
         }
         item {
             Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                sections.chunked(if(compact)2 else 3).forEach { row ->
+                sections.chunked(2).forEach { row ->
                     Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {row.forEach {section ->CategoryTile(section,catalog,Modifier.weight(1f),compact)}}
                 }
             }
@@ -332,11 +325,11 @@ fun startCatalog() {
         val options=when(section) {
             "phones" -> listOf("all" to "All","bar" to "Bar","flip" to "Flip","touch" to "Touch")
             "tools" -> listOf("downloads" to "Downloads","apps" to "Apps","all" to "All","hosted" to "Hosted")
-            "apps" -> listOf("all" to "All","hosted" to "Hosted","cfop" to "CFOP")
+            "apps" -> listOf("all" to "All","hosted" to "Hosted","jtech" to "JTech","cfop" to "CFOP")
             "roms" -> listOf("all" to "All","hosted" to "Hosted")
             else -> emptyList()
         }
-        if(options.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(vertical=12.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        if(options.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical=12.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             options.forEach{(id,label)->FilterChip(selected=filter==id,onClick={select(id)},label={Text(label)},leadingIcon=if(filter==id){{Glyph(KosherSymbols.Check,null,16)}}else null)}
         } else Spacer(Modifier.height(16.dp))
         if(section=="phones") {
@@ -345,7 +338,7 @@ fun startCatalog() {
         } else {
             val apps=sectionApps(catalog,section).filter {
                 section!="tools" || filter!="downloads"
-            }.filter { (filter!="hosted"||it.status=="mirrored")&&(filter!="cfop"||it.id.startsWith("cfop-"))&&(it.name+it.category).contains(query,true) }
+            }.filter { (filter!="hosted"||it.status=="mirrored")&&(filter!="cfop"||it.id.startsWith("cfop-"))&&(filter!="jtech"||it.source=="JTech Forums")&&(it.name+it.category).contains(query,true) }
             val resources=if(section=="apps"||(section=="tools"&&filter=="apps"))emptyList() else sectionResources(catalog,section).filter {(filter!="hosted"||it.resource.mirrorUrl.isNotEmpty())&&(it.device.name+it.resource.title).contains(query,true)}
             val entries=if(section=="apps"||(section=="tools"&&filter in listOf("apps","downloads","hosted")))emptyList() else sectionEntries(catalog,section).filter {(it.title+it.summary+it.body).contains(query,true)}
             if(apps.isEmpty()&&resources.isEmpty()&&entries.isEmpty()) {
@@ -459,9 +452,14 @@ fun startCatalog() {
     DetailLayout(compact) {
         Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(18.dp)) {AppLogo(app,64);Column(Modifier.weight(1f)){Text(app.name,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold);Text(app.category,color=MaterialTheme.colorScheme.onSurfaceVariant)};Action(KosherSymbols.Info,"Source and license",info)}
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {Meta(app.version.ifBlank{"Release"});Meta(if(app.status=="mirrored")"Hosted" else "Community");if(app.bytes>0)Meta("${kotlin.math.round(app.bytes / 100_000.0) / 10} MB")}
-        if(app.downloadUrl.isNotEmpty()) Button(onClick={open(app.downloadUrl)},contentPadding=PaddingValues(horizontal=24.dp,vertical=16.dp),shape=RoundedCornerShape(20.dp)) {Glyph(KosherSymbols.Download,null);Spacer(Modifier.width(10.dp));Text("Download APK");if(app.status!="mirrored"){Spacer(Modifier.width(10.dp));Glyph(KosherSymbols.External,null,16)}}
-        if(app.status!="mirrored") Text("Hosted by ${if(app.id.startsWith("cfop-"))"CFOP" else "the original project"}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(app.downloadUrl.isNotEmpty()) Button(onClick={open(app.downloadUrl)},contentPadding=PaddingValues(horizontal=24.dp,vertical=16.dp),shape=RoundedCornerShape(20.dp)) {Glyph(KosherSymbols.Download,null);Spacer(Modifier.width(10.dp));Text(if(app.downloadKind=="zip")"Download ZIP" else "Download APK");if(app.status!="mirrored"){Spacer(Modifier.width(10.dp));Glyph(KosherSymbols.External,null,16)}}
+        if(app.status!="mirrored") Text(if(app.downloadUrl.isEmpty())"File not hosted yet" else "Hosted by ${if(app.id.startsWith("cfop-"))"CFOP" else "the original project"}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text(app.description,style=MaterialTheme.typography.bodyLarge)
+        if(app.source=="JTech Forums" && app.notes.isNotBlank()) {
+            var expanded by remember(app.id) { mutableStateOf(false) }
+            FilledTonalButton(onClick={expanded=!expanded}) {Glyph(KosherSymbols.Document,null);Spacer(Modifier.width(8.dp));Text(if(expanded)"Hide setup notes" else "Setup & compatibility")}
+            if(expanded) SelectionContainer {Text(app.notes,style=MaterialTheme.typography.bodyMedium)}
+        }
         if(app.sourceArchive.isNotEmpty()) FilledTonalButton(onClick={open(app.sourceArchive)}) {Glyph(KosherSymbols.Code,null);Spacer(Modifier.width(8.dp));Text("Source archive")}
         HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
         Text("Check device compatibility and permissions before installing.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)

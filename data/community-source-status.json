@@ -1,0 +1,11 @@
+{
+  "source": "Shalom-Karr/JTech-Appstore",
+  "sourceUrl": "https://github.com/Shalom-Karr/JTech-Appstore",
+  "website": "https://shalom-karr.github.io/JTech-Appstore/",
+  "checkedAt": "2026-12-02",
+  "permission": "Owner permission to copy the catalog and files was reported by the user.",
+  "status": "awaiting-real-catalog",
+  "mockListings": 17,
+  "realBinaryFilesFound": 0,
+  "evidence": "The public seed and deployed bundle use downloads.jtechappstore.test and placeholder images. Admin edits are browser-local IndexedDB records. No demo listings were imported as real apps."
+}

@@ -50,3 +50,14 @@ Main navigation: Phones, ROMs, Guides, Tools, Filters, Reviews. The app catalog 
 `data/sections.json` is the canonical list for additional entries, including filter listings and authored reviews. It starts empty: no provider claims, ratings, or reviews are fabricated. Each entry has a unique slug `id`, `title`, one of the six section keys in `section`, and optional `summary`, `body`, `deviceId`, `url`, and `source`. Edit this file and push to rebuild the public catalog. Removing an entry here removes it from the next export.
 
 The Ktor API also exposes section counts at `/api/sections`, device resource lists at `/api/guides` and `/api/tools`, and published entries at `/api/filters` and `/api/reviews`.
+
+
+### Community app imports
+
+The public navigation focuses on Phones, ROMs, Guides and Tools; Apps remains a Tools subgroup and existing `#apps` links still work.
+
+`data/community-apps.json` records the public JTech Uploaded Apps topic (990): original post links, filenames, variants, compatibility statements, installation instructions and credits. It records exact coverage and source access failures. Community claims are preserved as source claims, not independently certified compatibility or filtering. Placeholder entries from the Shalom-Karr prototype are excluded; `data/community-source-status.json` records that source status.
+
+The Kotlin `--sync-community` command refreshes the approved public topic when accessible and retains the last verified snapshot on access failures. `--mirror-community` streams eligible public uploads into immutable, content-addressed KosherHub GitHub Releases, checks the APK container and package metadata, and records SHA-256, size and provenance in `data/community-mirrors.json`. APK archives retain their ZIP download type. Source commands are displayed as setup notes and never executed by ingestion. External, paid or rights-restricted entries remain pending until their actual files and terms are reviewed. A catalog owner's permission does not replace the underlying app's license.
+
+The separate **Mirror community apps** workflow runs daily and checkpoints completed transfers before proceeding. A source block preserves the catalog and verified mirrors, records remaining files as unavailable, and does not mark untransferred files as hosted. Its completion triggers a Pages rebuild. No upstream authentication or permanent cross-repository token is configured.
