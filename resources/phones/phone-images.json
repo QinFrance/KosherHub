@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "verifiedDate": "2026-12-02",
+  "purpose": "Phone artwork for the published KosherHub Kotlin Compose website",
+  "bytePreservation": "Exact selected preview asset bytes copied without raster editing, resizing, or conversion.",
+  "attribution": "Product images and marks identify their respective devices and remain associated with their respective owners. Generated artwork is explicitly identified.",
+  "images": [
+    {
+      "resourceName": "phone_cat_s22",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_cat_s22.png",
+      "deviceIds": [
+        "cat-s22-flip"
+      ],
+      "alt": "CAT S22 Flip open and closed",
+      "format": "png",
+      "bytes": 73206,
+      "sha256": "b29ea9a3eee5c33f45fa697de186da7c3825f37851f004f7e80bb3567779655b",
+      "gitBlobSha": "8a963c376f5f10bc2641f0bfce35112860883a83",
+      "sourceFilename": "cat-s22-flip.png",
+      "sourcePage": "https://dietdroid.com/cat-s22-flip/",
+      "sourceUrl": "https://dietdroid.com/wp-content/uploads/2025/07/Cat-S22-Flip-Open-2-1.png",
+      "sourceType": "DietDroid product image",
+      "aiGenerated": false,
+      "modified": false
+    },
+    {
+      "resourceName": "phone_nokia_800",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_nokia_800.png",
+      "deviceIds": [
+        "nokia-800-tough"
+      ],
+      "alt": "Nokia 800 Tough black front",
+      "format": "png",
+      "bytes": 322055,
+      "sha256": "7edcc21eb2ea8d3d9574810fd1462243ee55d3d58f7b7b92d1992b848b40a787",
+      "gitBlobSha": "ece06db9350e8c5faeba8aeed51dfb5dd7d53653",
+      "sourceFilename": "nokia-800-tough-front.png",
+      "sourcePage": "https://www.hmd.com/en_int/nokia-800-tough",
+      "sourceUrl": "https://cdn.sanity.io/images/nsyec4mj/production/6aab255eb04b0c0231aaec8ee5a84c6427b65a0e-1708x3994.png?w=450",
+      "sourceType": "HMD manufacturer CDN product image",
+      "aiGenerated": false,
+      "modified": false
+    },
+    {
+      "resourceName": "phone_nokia_3210",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_nokia_3210.png",
+      "deviceIds": [
+        "nokia-3210-4g"
+      ],
+      "alt": "Nokia 3210 4G gold front",
+      "format": "png",
+      "bytes": 606208,
+      "sha256": "264e1ddb3dc40d813a91cc423844cc3dc8205b028517b4d9726cbaa80944eecf",
+      "gitBlobSha": "a8c86f06df1c2ba0086dc7ac78ff71bfe397365e",
+      "sourceFilename": "nokia-3210-4g-preview.png",
+      "sourcePage": "https://www.hmd.com/en_gb/nokia-3210",
+      "sourceUrl": "https://cdn.sanity.io/images/nsyec4mj/production/036374697c99b820da4a1b56e447bff09646a810-1699x4000.png?w=450",
+      "sourceType": "HMD manufacturer CDN product image",
+      "aiGenerated": false,
+      "modified": false
+    },
+    {
+      "resourceName": "phone_tcl_flip",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_tcl_flip.webp",
+      "deviceIds": [
+        "tcl-flip-2"
+      ],
+      "alt": "TCL Flip 2 closed front and rear",
+      "format": "webp",
+      "bytes": 31314,
+      "sha256": "301718be85799188e857d3719755b08e397e806c8c2a808f10c4e3eb75a9f2c9",
+      "gitBlobSha": "4640b4101a5169e2edfc23a0aebade1abb180532",
+      "sourceFilename": "tcl-flip-2.webp",
+      "sourcePage": "https://dietdroid.com/tcl-flip-2/",
+      "sourceUrl": "https://dietdroid.com/wp-content/uploads/2025/07/604x368_TCL_Flip_2_CLD_FRONT_BACK.webp",
+      "sourceType": "DietDroid product image",
+      "aiGenerated": false,
+      "modified": false
+    },
+    {
+      "resourceName": "phone_tiq_m5",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_tiq_m5.webp",
+      "deviceIds": [
+        "tiq-mini-m5"
+      ],
+      "alt": "TIQ Mini M5 front and rear on purple stage",
+      "format": "webp",
+      "bytes": 38140,
+      "sha256": "8047f0aadc85337f10ee027b50949a0d07cb685edc7e6d25d54e5339dff61340",
+      "gitBlobSha": "91464ab438fed749bde5d726127a4d4f05a53922",
+      "sourceFilename": "tiq-mini-m5-alt.webp",
+      "sourcePage": "https://tiqmini.com/p/android-13-smart-feature-phone-for-usa-dual-camera-dual-mode-google-play.html",
+      "sourceUrl": "https://staticcdn.tigerwing.net/Content/upload/671956/M58-433.png_600x600.webp",
+      "sourceType": "TIQ manufacturer product image",
+      "aiGenerated": false,
+      "modified": false
+    },
+    {
+      "resourceName": "phone_qin_f21",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_qin_f21.jpg",
+      "deviceIds": [
+        "f21-pro",
+        "f21-pro-plus-unisoc-t310"
+      ],
+      "alt": "White Qin F21-series front reference",
+      "format": "jpg",
+      "bytes": 20033,
+      "sha256": "acdaed3de99e6fd8a415dd8be11fb5783f73f37a7ef5cbc04e910829732858c0",
+      "gitBlobSha": "d819b0097312740a81ca6f528f4e128afdfceca1",
+      "sourceFilename": "qin-f21-pro-front-reference.jpg",
+      "sourcePage": "https://www.duoqin.com/product_f21pro.html",
+      "sourceUrl": "https://m.media-amazon.com/images/I/51-s3GypJVL._SS400_.jpg",
+      "sourceType": "Existing genuine product-reference photograph from the image CDN; shared-exterior confirmation from Duoqin",
+      "aiGenerated": false,
+      "modified": false,
+      "representativeNote": "The F21 Pro and F21 Pro Plus share the exterior shown in Duoqin's official comparison. Use the explicit Unisoc T310 variant label for the Plus. This representative shared-shell photo does not verify the internal chipset, installed firmware, or kosher configuration.",
+      "variantEvidenceImageUrl": "https://img01.yzcdn.cn/upload_files/2023/09/21/FhrsuWgSfs98QfuvkQUWdfjznn2C.jpg"
+    },
+    {
+      "resourceName": "phone_qin_hero",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_qin_hero.png",
+      "deviceIds": [
+        "f21-pro"
+      ],
+      "alt": "Qin F21 Pro featured illustration",
+      "format": "png",
+      "bytes": 1590007,
+      "sha256": "da96189033b020194ff4f83452557a102b25b01decb5e74e57d9eb10c8487fd4",
+      "gitBlobSha": "d9cd37cd342d3f540e0337b5e3bca5ae14b6fc85",
+      "sourceFilename": "qin-f21-pro-hero.png",
+      "sourcePage": "",
+      "sourceUrl": "",
+      "sourceType": "Previously AI-generated product illustration",
+      "aiGenerated": true,
+      "modified": false,
+      "illustrationNote": "AI-generated illustration for the featured card; not an official manufacturer photo or evidence of a device configuration.",
+      "storage": "Reconstructed without pixel or byte changes from verified base64 text parts during --assets",
+      "sourceParts": [
+        "resources/phones/hero/part-1.b64",
+        "resources/phones/hero/part-2.b64",
+        "resources/phones/hero/part-3.b64"
+      ]
+    }
+  ]
+}

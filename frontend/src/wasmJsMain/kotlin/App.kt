@@ -14,6 +14,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -57,12 +59,13 @@ import org.kosherhub.resources.*
 private const val repository = "https://github.com/QinFrance/KosherHub"
 private val json = Json { ignoreUnknownKeys = true }
 private val sections = listOf("phones", "roms", "guides", "tools")
+private val appReturnSections = mutableMapOf<String,String>()
 private data class Route(val section: String = "home", val id: String = "", val resource: Int? = null, val entry: Boolean = false) {
     val hash: String get() = buildString {
         append("#"); append(section)
         if (id.isNotEmpty()) { if(entry) append("/entry"); append("/"); append(id); resource?.let { append("/"); append(it) } }
     }
-    val parent: Route get() = if (resource != null) copy(resource = null) else if (id.isNotEmpty()) Route(section) else Route()
+    val parent: Route get() = if (resource != null) copy(resource = null) else if (id.isNotEmpty()) Route(if(section=="apps")appReturnSections[id] ?: "apps" else section) else Route()
 }
 private fun routeFromHash(): Route {
     val parts = window.location.hash.removePrefix("#").split('/')
@@ -70,7 +73,13 @@ private fun routeFromHash(): Route {
     val entry=parts.getOrNull(1)=="entry"
     return Route(section,parts.getOrElse(if(entry)2 else 1){""}.take(100),if(entry)null else parts.getOrNull(2)?.toIntOrNull(),entry)
 }
-private fun go(route: Route) { window.location.hash = route.hash }
+private fun go(route: Route) {
+    if(route.section=="apps" && route.id.isNotEmpty()) {
+        val current=routeFromHash()
+        if(current.id.isEmpty() && current.section in listOf("home","tools","apps")) appReturnSections[route.id]=current.section
+    }
+    window.location.hash = route.hash
+}
 private fun activeSection(section: String) = if(section=="apps") "tools" else section
 private fun open(url: String) {
     if (url.startsWith("https://") || url.startsWith("downloads/")) window.open(url, "_blank", "noopener,noreferrer")
@@ -88,11 +97,11 @@ private fun palette(dark: Boolean): ColorScheme {
     val onBlue = if (dark) Color(0xFF102D68) else Color.White
     val container = if (dark) Color(0xFF243D70) else Color(0xFFE1EAFF)
     val onContainer = if (dark) Color(0xFFE1EAFF) else Color(0xFF15336C)
-    val surface = if (dark) Color(0xFF16181C) else Color(0xFFFAFAFA)
-    val raised = if (dark) Color(0xFF202226) else Color.White
+    val surface = if (dark) Color(0xFF11151C) else Color(0xFFF7F9FF)
+    val raised = if (dark) Color(0xFF1A202B) else Color.White
     val text = if (dark) Color(0xFFE8E8E8) else Color(0xFF242424)
     val muted = if (dark) Color(0xFFB7B7B7) else Color(0xFF626262)
-    val line = if (dark) Color(0xFF414141) else Color(0xFFDEDEDE)
+    val line = if (dark) Color(0xFF344052) else Color(0xFFDBE0E9)
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
         primary=blue, onPrimary=onBlue, primaryContainer=container, onPrimaryContainer=onContainer,
@@ -105,8 +114,8 @@ private fun palette(dark: Boolean): ColorScheme {
         inverseSurface=text, inverseOnSurface=surface, outline=muted, outlineVariant=line,
         scrim=Color(0xFF16181C), surfaceBright=raised, surfaceDim=surface,
         surfaceContainerLowest=raised, surfaceContainerLow=raised, surfaceContainer=raised,
-        surfaceContainerHigh=if(dark) Color(0xFF292B2F) else Color(0xFFF0F0F0),
-        surfaceContainerHighest=if(dark) Color(0xFF333539) else Color(0xFFE8E8E8)
+        surfaceContainerHigh=if(dark) Color(0xFF2A3445) else Color(0xFFE9EDF5),
+        surfaceContainerHighest=if(dark) Color(0xFF303D51) else Color(0xFFE2E8F3)
     )
 }
 
@@ -143,6 +152,7 @@ fun startCatalog() {
     var overlay by remember { mutableStateOf("") }
     val queries = remember { mutableStateMapOf<String,String>() }
     val filters = remember { mutableStateMapOf<String,String>() }
+    val gridStates = remember { mutableMapOf<String,LazyGridState>() }
     DisposableEffect(Unit) {
         val listener: (org.w3c.dom.events.Event) -> Unit = { route=routeFromHash(); overlay="" }
         window.addEventListener("hashchange", listener)
@@ -160,7 +170,7 @@ fun startCatalog() {
     MaterialExpressiveTheme(colorScheme=palette(dark), typography=catalogTypography()) {
         Surface(Modifier.fillMaxSize(), color=MaterialTheme.colorScheme.background) {
             BoxWithConstraints {
-                val compact=maxWidth < 760.dp
+                val compact=maxWidth < 900.dp
                 Row(Modifier.fillMaxSize()) {
                     if (!compact) Sidebar(route, catalog, { go(it) }, { overlay=it })
                     Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -180,7 +190,7 @@ fun startCatalog() {
                                         !current.entry && current.id.isNotEmpty() && device!=null -> PhoneDetail(device, current.section, compact)
                                         current.id.isNotEmpty() -> EmptyState(KosherSymbols.Search, "Not found") { TextButton(onClick={go(current.parent)}) { Text("Back") } }
                                         current.section=="home" -> Home(catalog, compact)
-                                        else -> Directory(current.section,catalog,compact,queries[current.section].orEmpty(),filters[current.section] ?: if(current.section=="tools") "downloads" else "all", {queries[current.section]=it}, {filters[current.section]=it})
+                                        else -> Directory(current.section,catalog,compact,queries[current.section].orEmpty(),filters[current.section] ?: if(current.section=="tools") "downloads" else "all", {queries[current.section]=it}, {filters[current.section]=it}, gridStates.getOrPut(current.section) { LazyGridState() })
                                     }
                                 }
                             }
@@ -237,6 +247,7 @@ fun startCatalog() {
 @Composable private fun Sidebar(route: Route,catalog: Catalog,navigate:(Route)->Unit,overlay:(String)->Unit) {
     Column(Modifier.width(208.dp).fillMaxHeight().padding(horizontal=20.dp,vertical=26.dp)) {
         Box(Modifier.clickable {navigate(Route())}.padding(bottom=40.dp)) {Brand()}
+        Text("LIBRARY",style=MaterialTheme.typography.labelSmall,letterSpacing=2.sp,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(start=14.dp,bottom=16.dp))
         sections.forEach { section ->
             val selected=activeSection(route.section)==section
             val count=sectionCount(catalog,section)
@@ -285,7 +296,7 @@ fun startCatalog() {
         item {
             Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
                 Text("Your phone. Your way.",style=if(compact)MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displaySmall,fontWeight=FontWeight.Bold,letterSpacing=(-1.1).sp)
-                Text("Explore the library.",style=MaterialTheme.typography.bodyLarge,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Phones, ROMs, guides & tools.",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         item {
@@ -295,22 +306,29 @@ fun startCatalog() {
                 }
             }
         }
+        item {SectionHeading("Phones",{go(Route("phones"))})}
+        item {catalog.devices.find {it.id=="f21-pro"}?.let {FeaturedPhoneTile(it,compact)}}
+        item {
+            Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
+                listOf("roms","guides").forEach {section ->
+                    sectionResources(catalog,section).sortedBy {if(it.resource.mirrorUrl.isNotEmpty())0 else 1}.firstOrNull()?.let {reference ->
+                        Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {SectionHeading(title(section),{go(Route(section))});SectionResourceTile(reference,section)}
+                    }
+                }
+            }
+        }
         item {SectionHeading("Tools",{go(Route("tools"))})}
         item {
-            val top=catalog.apps.filter {it.status=="mirrored"}.take(3).ifEmpty{catalog.apps.take(3)}
+            val top=catalog.apps.filter {it.status=="mirrored"}.take(2).ifEmpty{catalog.apps.take(2)}
             Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {top.forEach{AppTile(it)}}
-        }
-        item {SectionHeading("Phones",{go(Route("phones"))})}
-        item {
-            if(compact) Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {catalog.devices.take(3).forEach{PhoneTile(it,true)}}
-            else Row(horizontalArrangement=Arrangement.spacedBy(14.dp)) {catalog.devices.take(3).forEach{PhoneTile(it,false,Modifier.weight(1f))}}
         }
     }
 }
+
 @Composable private fun CategoryTile(section:String,catalog:Catalog,modifier:Modifier,compact:Boolean) {
     val count=sectionCount(catalog,section)
     Card(onClick={go(Route(section))},modifier=modifier,colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer),shape=RoundedCornerShape(if(compact)24.dp else 28.dp)) {
-        Column(Modifier.padding(if(compact)16.dp else 24.dp).height(if(compact)100.dp else 112.dp),verticalArrangement=Arrangement.SpaceBetween) {
+        Column(Modifier.padding(if(compact)16.dp else 24.dp).height(if(compact)80.dp else 94.dp),verticalArrangement=Arrangement.SpaceBetween) {
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically) {Glyph(symbol(section),null,if(compact)26 else 32,MaterialTheme.colorScheme.onPrimaryContainer);if(!compact)Glyph(KosherSymbols.Forward,null,tint=MaterialTheme.colorScheme.onPrimaryContainer)}
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.Bottom,horizontalArrangement=Arrangement.SpaceBetween) {Text(title(section),style=if(compact)MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onPrimaryContainer);Text("$count",style=if(compact)MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge,color=MaterialTheme.colorScheme.onPrimaryContainer)}
         }
@@ -318,7 +336,8 @@ fun startCatalog() {
 }
 @Composable private fun SectionHeading(label:String,click:()->Unit) {Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {Text(label,style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));Action(KosherSymbols.Forward,"All $label",click)}}
 
-@Composable private fun Directory(section:String,catalog:Catalog,compact:Boolean,query:String,filter:String,search:(String)->Unit,select:(String)->Unit) {
+@Composable private fun Directory(section:String,catalog:Catalog,compact:Boolean,query:String,filter:String,search:(String)->Unit,select:(String)->Unit,gridState:LazyGridState) {
+    if(section=="phones") { PhoneDirectory(catalog,compact,query,filter,search,select,gridState); return }
     Column(Modifier.fillMaxSize().padding(horizontal=if(compact)20.dp else 36.dp)) {
         if(!compact) Text(title(section),style=MaterialTheme.typography.displaySmall,fontWeight=FontWeight.Bold,modifier=Modifier.padding(bottom=20.dp))
         OutlinedTextField(value=query,onValueChange=search,placeholder={Text("Search")},leadingIcon={Glyph(KosherSymbols.Search,null)},trailingIcon={if(query.isNotEmpty())Action(KosherSymbols.Close,"Clear search"){search("")}},singleLine=true,shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).semantics {contentDescription="Search ${title(section)}"},colors=OutlinedTextFieldDefaults.colors(unfocusedBorderColor=MaterialTheme.colorScheme.outlineVariant))
@@ -332,10 +351,7 @@ fun startCatalog() {
         if(options.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical=12.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             options.forEach{(id,label)->FilterChip(selected=filter==id,onClick={select(id)},label={Text(label)},leadingIcon=if(filter==id){{Glyph(KosherSymbols.Check,null,16)}}else null)}
         } else Spacer(Modifier.height(16.dp))
-        if(section=="phones") {
-            val devices=catalog.devices.filter{(filter=="all"||it.form==filter)&&(it.name+it.brand).contains(query,true)}
-            if(devices.isEmpty())EmptyState(KosherSymbols.Search,"No results") else LazyVerticalGrid(columns=GridCells.Adaptive(if(compact)300.dp else 250.dp),contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(14.dp),horizontalArrangement=Arrangement.spacedBy(16.dp)) {items(devices,key={it.id}){PhoneTile(it,compact)}}
-        } else {
+        run {
             val apps=sectionApps(catalog,section).filter {
                 section!="tools" || filter!="downloads"
             }.filter { (filter!="hosted"||it.status=="mirrored")&&(filter!="cfop"||it.id.startsWith("cfop-"))&&(filter!="jtech"||it.source=="JTech Forums")&&(it.name+it.category).contains(query,true) }
@@ -343,7 +359,7 @@ fun startCatalog() {
             val entries=if(section=="apps"||(section=="tools"&&filter in listOf("apps","downloads","hosted")))emptyList() else sectionEntries(catalog,section).filter {(it.title+it.summary+it.body).contains(query,true)}
             if(apps.isEmpty()&&resources.isEmpty()&&entries.isEmpty()) {
                 EmptyState(symbol(section),if(query.isNotEmpty()||filter!="all")"No results" else when(section){"filters"->"No filters yet";"reviews"->"No reviews yet";else->"No content yet"})
-            } else LazyVerticalGrid(columns=GridCells.Adaptive(if(compact)300.dp else 330.dp),contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp),horizontalArrangement=Arrangement.spacedBy(16.dp)) {
+            } else LazyVerticalGrid(state=gridState,columns=GridCells.Adaptive(if(compact)300.dp else 330.dp),contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp),horizontalArrangement=Arrangement.spacedBy(16.dp)) {
                 items(apps,key={"app:${it.id}"}){AppTile(it)}
                 items(resources,key={"resource:${it.routeKey}"}){SectionResourceTile(it,section)}
                 items(entries,key={"entry:${it.id}"}){EntryTile(it)}
@@ -420,30 +436,90 @@ fun startCatalog() {
         }
     }
 }
-@Composable private fun PhoneTile(device:Device,compact:Boolean,modifier:Modifier=Modifier) {
-    Card(onClick={go(Route("phones",device.id))},shape=RoundedCornerShape(24.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow),modifier=modifier.fillMaxWidth()) {
-        if(compact) Row(Modifier.padding(16.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(18.dp)) {
-            PhoneArt(device.form,Modifier.size(56.dp,72.dp));Column(Modifier.weight(1f)){Text(device.name,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold);Text(device.brand,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)};Glyph(KosherSymbols.Chevron,null,20)
-        } else Column(Modifier.padding(22.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {Box(Modifier.fillMaxWidth().height(136.dp),contentAlignment=Alignment.Center){PhoneArt(device.form,Modifier.size(80.dp,132.dp))};Text(device.name,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,maxLines=1,overflow=TextOverflow.Ellipsis);Text(device.brand,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+private fun phoneResourceCount(device:Device,section:String):Int = device.resources
+    .filter { resourceSection(it)?.key==section }.distinctBy { it.url.ifBlank {it.mirrorUrl}.ifBlank {it.title} }.size
+
+@Composable private fun PhoneDirectory(catalog:Catalog,compact:Boolean,query:String,filter:String,search:(String)->Unit,select:(String)->Unit,gridState:LazyGridState) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val columns=if(maxWidth<660.dp)2 else 3
+        val side=if(compact)20.dp else 36.dp
+        val devices=catalog.devices.sortedBy { if(it.id=="f21-pro")0 else 1 }.filter { (filter=="all"||it.form==filter) && (it.name+it.brand).contains(query,true) }
+        val feature=filter=="all" && query.isBlank()
+        LazyVerticalGrid(state=gridState,columns=GridCells.Fixed(columns),contentPadding=PaddingValues(start=side,end=side,top=12.dp,bottom=28.dp),verticalArrangement=Arrangement.spacedBy(14.dp),horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+            item(key="phone-heading",span={GridItemSpan(maxLineSpan)}) {
+                Column(Modifier.padding(bottom=8.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+                        Text("Phones",style=if(compact)MaterialTheme.typography.headlineLarge else MaterialTheme.typography.displaySmall,fontWeight=FontWeight.Bold,letterSpacing=(-1.3).sp)
+                        Meta("${catalog.devices.size}")
+                    }
+                    Text("Your device. Everything it needs.",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            item(key="phone-search",span={GridItemSpan(maxLineSpan)}) {
+                OutlinedTextField(value=query,onValueChange=search,placeholder={Text("Find a phone")},leadingIcon={Glyph(KosherSymbols.Search,null)},trailingIcon={if(query.isNotEmpty())Action(KosherSymbols.Close,"Clear search"){search("")}},singleLine=true,shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).semantics{contentDescription="Search Phones"},colors=OutlinedTextFieldDefaults.colors(unfocusedBorderColor=Color.Transparent,focusedBorderColor=MaterialTheme.colorScheme.primary,unfocusedContainerColor=MaterialTheme.colorScheme.surfaceContainerHigh,focusedContainerColor=MaterialTheme.colorScheme.surfaceContainerHigh))
+            }
+            item(key="phone-types",span={GridItemSpan(maxLineSpan)}) {
+                Row(Modifier.horizontalScroll(rememberScrollState()).padding(bottom=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    listOf("all" to "All phones","bar" to "Bar","flip" to "Flip","touch" to "Touch").forEach { (value,label) ->
+                        FilterChip(selected=filter==value,onClick={select(value)},label={Text(label)},leadingIcon=if(filter==value){{Glyph(KosherSymbols.Check,null,16)}}else null)
+                    }
+                }
+            }
+            devices.forEach { device ->
+                val featured=feature && device.id=="f21-pro"
+                item(key=device.id,span={GridItemSpan(if(featured)minOf(2,maxLineSpan)else 1)}) {
+                    if(featured)FeaturedPhoneTile(device,compact) else PhoneTile(device,compact)
+                }
+            }
+            if(devices.isEmpty())item(key="no-phones",span={GridItemSpan(maxLineSpan)}) {Box(Modifier.fillMaxWidth().height(180.dp),contentAlignment=Alignment.Center){Text("No phones found",color=MaterialTheme.colorScheme.onSurfaceVariant)}}
+        }
     }
 }
-@Composable private fun PhoneArt(form:String,modifier:Modifier) {
-    val c=MaterialTheme.colorScheme
-    Canvas(modifier.clearAndSetSemantics {}) {
-        val w=size.width; val h=size.height; val body=c.onPrimaryContainer;val screen=c.primaryContainer;val detail=c.primary
-        val left=w*.16f; val width=w*.68f
-        drawRoundRect(body,Offset(left,h*.03f),Size(width,h*.94f),CornerRadius(w*.13f))
-        val screenBottom=if(form=="touch") .84f else if(form=="qwerty") .49f else .53f
-        drawRoundRect(screen,Offset(left+w*.045f,h*.13f),Size(width-w*.09f,h*(screenBottom-.13f)),CornerRadius(w*.045f))
-        drawRoundRect(screen,Offset(w*.41f,h*.075f),Size(w*.18f,h*.016f),CornerRadius(3f))
-        if(form=="touch") {
-            repeat(6){i->drawRoundRect(detail.copy(alpha=if(i%2==0).6f else .25f),Offset(w*(.27f+(i%3)*.18f),h*(.49f+(i/3)*.12f)),Size(w*.12f,w*.12f),CornerRadius(w*.04f))}
-            drawLine(screen,Offset(w*.4f,h*.915f),Offset(w*.6f,h*.915f),w*.025f)
-        } else {
-            if(form=="flip")drawRoundRect(detail,Offset(w*.14f,h*.54f),Size(w*.72f,h*.028f),CornerRadius(w*.014f))
-            drawCircle(screen,w*.065f,Offset(w*.5f,h*.625f))
-            val cols=if(form=="qwerty")5 else 3
-            repeat(4){row->repeat(cols){col-> val spacing=.51f/cols;drawRoundRect(screen.copy(alpha=.84f),Offset(w*(.245f+col*spacing),h*(.7f+row*.058f)),Size(w*spacing*.73f,h*.031f),CornerRadius(w*.02f))}}
+
+@Composable private fun PhoneCounts(device:Device,tint:Color=MaterialTheme.colorScheme.onSurfaceVariant) {
+    val roms=phoneResourceCount(device,"roms")
+    val guides=phoneResourceCount(device,"guides")
+    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.clearAndSetSemantics {contentDescription="$roms ROMs"},verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)) {Glyph(KosherSymbols.Firmware,null,16,tint);Text("$roms",style=MaterialTheme.typography.bodySmall,color=tint)}
+        Row(Modifier.clearAndSetSemantics {contentDescription="$guides guides"},verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)) {Glyph(KosherSymbols.Document,null,16,tint);Text("$guides",style=MaterialTheme.typography.bodySmall,color=tint)}
+    }
+}
+
+@Composable private fun PhoneTile(device:Device,compact:Boolean,modifier:Modifier=Modifier) {
+    Card(onClick={go(Route("phones",device.id))},shape=RoundedCornerShape(26.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow),modifier=modifier.fillMaxWidth()) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(7.dp)) {
+            val stageHeight=if(maxWidth<205.dp)160.dp else if(maxWidth<285.dp)190.dp else 218.dp
+            DeviceVisual(device,Modifier.fillMaxWidth().height(stageHeight))
+            Surface(shape=RoundedCornerShape(8.dp),color=MaterialTheme.colorScheme.surfaceContainerLow,modifier=Modifier.padding(10.dp)) {Text(deviceFormLabel(device),Modifier.padding(horizontal=7.dp,vertical=4.dp),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+        }
+        Column(Modifier.fillMaxWidth().padding(start=16.dp,end=16.dp,top=10.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            Text(device.brand.uppercase(),style=MaterialTheme.typography.labelSmall,letterSpacing=1.2.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(deviceLabel(device),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,maxLines=2,overflow=TextOverflow.Ellipsis,modifier=Modifier.heightIn(min=48.dp))
+            if(deviceVariant(device).isNotBlank())Text(deviceVariant(device),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth().padding(top=3.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
+                PhoneCounts(device)
+                Surface(shape=RoundedCornerShape(50),color=MaterialTheme.colorScheme.surfaceContainerHigh,modifier=Modifier.size(29.dp)) {Box(contentAlignment=Alignment.Center){Glyph(KosherSymbols.Chevron,null,18,MaterialTheme.colorScheme.primary)}}
+            }
+        }
+    }
+}
+
+@Composable private fun FeaturedPhoneTile(device:Device,compact:Boolean,modifier:Modifier=Modifier) {
+    val colors=MaterialTheme.colorScheme
+    Card(onClick={go(Route("phones",device.id))},shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=colors.primaryContainer),modifier=modifier.fillMaxWidth()) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val narrow=maxWidth<440.dp
+            val height=if(narrow)258.dp else 328.dp
+            Row(Modifier.fillMaxWidth().height(height),verticalAlignment=Alignment.CenterVertically) {
+                Column(Modifier.weight(if(narrow).48f else .43f).fillMaxHeight().padding(start=if(narrow)21.dp else 28.dp,end=8.dp,top=24.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                    Text(device.brand.uppercase(),style=MaterialTheme.typography.labelSmall,letterSpacing=1.3.sp,color=colors.onPrimaryContainer.copy(alpha=.7f))
+                    Text(deviceLabel(device),fontSize=if(narrow)28.sp else 34.sp,lineHeight=if(narrow)32.sp else 38.sp,fontWeight=FontWeight.SemiBold,letterSpacing=(-1).sp,color=colors.onPrimaryContainer)
+                    Spacer(Modifier.weight(1f))
+                    PhoneCounts(device,colors.onPrimaryContainer.copy(alpha=.75f))
+                    Surface(shape=RoundedCornerShape(13.dp),color=colors.primary,contentColor=colors.onPrimary) {Row(Modifier.padding(horizontal=12.dp,vertical=10.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){Text("Explore",style=MaterialTheme.typography.labelLarge);Glyph(KosherSymbols.Chevron,null,18)}}
+                }
+                DeviceVisual(device,Modifier.weight(if(narrow).52f else .57f).fillMaxHeight(),featured=true)
+            }
         }
     }
 }
@@ -467,7 +543,10 @@ fun startCatalog() {
 }
 @Composable private fun PhoneDetail(device:Device,section:String,compact:Boolean) {
     DetailLayout(compact) {
-        Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(24.dp)) {PhoneArt(device.form,Modifier.size(68.dp,110.dp));Column(Modifier.weight(1f)){Text(device.brand,color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.labelLarge);Text(device.name,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold);Text(if(section!="phones")title(section) else device.form.replaceFirstChar{it.uppercase()},color=MaterialTheme.colorScheme.onSurfaceVariant)}}
+        DeviceVisual(device,Modifier.fillMaxWidth().height(if(compact)260.dp else 320.dp),featured=device.id=="f21-pro")
+        Text(device.brand.uppercase(),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.labelMedium,letterSpacing=1.3.sp)
+        Text(deviceLabel(device),style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+        Text(listOf(deviceVariant(device),if(section!="phones")title(section) else deviceFormLabel(device)).filter{it.isNotBlank()}.joinToString(" · "),color=MaterialTheme.colorScheme.onSurfaceVariant)
         if(section=="phones")Text(device.description,style=MaterialTheme.typography.bodyLarge)
         val resources=device.resources.withIndex().filter{section=="phones"||resourceSection(it.value)?.key==section}
         resources.forEach{(index,r)->

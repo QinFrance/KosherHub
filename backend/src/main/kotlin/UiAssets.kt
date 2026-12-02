@@ -153,6 +153,7 @@ private fun downloadUiAsset(url: String, limit: Int): ByteArray {
 }
 
 fun prepareUiAssets(projectRoot: File = File("."), download: (String, Int) -> ByteArray = ::downloadUiAsset) {
+    preparePhoneHero(projectRoot)
     val icons = catalogJson.parseToJsonElement(File(projectRoot, "resources/icons/app-icons.json").readText()).jsonObject
     require(icons["schemaVersion"]?.jsonPrimitive?.int == 1)
     val iconPlans = icons["icons"]!!.jsonArray.map { uiIconPlan(it.jsonObject) }

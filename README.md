@@ -61,3 +61,10 @@ The public navigation focuses on Phones, ROMs, Guides and Tools; Apps remains a 
 The Kotlin `--sync-community` command refreshes the approved public topic when accessible and retains the last verified snapshot on access failures. `--mirror-community` streams eligible public uploads into immutable, content-addressed KosherHub GitHub Releases, checks the APK container and package metadata, and records SHA-256, size and provenance in `data/community-mirrors.json`. APK archives retain their ZIP download type. Source commands are displayed as setup notes and never executed by ingestion. External, paid or rights-restricted entries remain pending until their actual files and terms are reviewed. A catalog owner's permission does not replace the underlying app's license.
 
 The separate **Mirror community apps** workflow runs daily and checkpoints completed transfers before proceeding. A source block preserves the catalog and verified mirrors, records remaining files as unavailable, and does not mark untransferred files as hosted. Its completion triggers a Pages rebuild. No upstream authentication or permanent cross-repository token is configured.
+
+
+### Phone gallery visuals
+
+The Compose gallery uses bundled product images for each supported phone and a generated Qin F21 Pro hero illustration. `resources/phones/phone-images.json` records the image sources and checksums. Product photographs retain their original ownership and are not relicensed by the repository's code license. The Pro Plus uses a representative shared-series exterior image; its Unisoc T310 variant remains explicitly identified. The photos are rendered in grayscale within the blue and neutral light/dark themes. All files are served with the site, without third-party image requests.
+
+The original hero PNG is preserved in three Base64 transport parts under `resources/phones/hero/`. The existing `--assets` preparation step reconstructs it byte for byte before frontend compilation and verifies its exact length and SHA-256. This is packaging only; it does not transform or regenerate the image.
