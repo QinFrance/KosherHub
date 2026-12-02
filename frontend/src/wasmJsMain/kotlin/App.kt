@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ComposeViewport
@@ -443,6 +444,9 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns=if(maxWidth<660.dp)2 else 3
         val side=if(compact)20.dp else 36.dp
+        val cellWidth=(maxWidth-side*2-14.dp*(columns-1))/columns
+        val imageWidth=cellWidth-14.dp
+        val galleryHeight=(if(imageWidth<205.dp)160.dp else if(imageWidth<285.dp)190.dp else 218.dp)+148.dp
         val devices=catalog.devices.sortedBy { if(it.id=="f21-pro")0 else 1 }.filter { (filter=="all"||it.form==filter) && (it.name+it.brand).contains(query,true) }
         val feature=filter=="all" && query.isBlank()
         LazyVerticalGrid(state=gridState,columns=GridCells.Fixed(columns),contentPadding=PaddingValues(start=side,end=side,top=12.dp,bottom=28.dp),verticalArrangement=Arrangement.spacedBy(14.dp),horizontalArrangement=Arrangement.spacedBy(14.dp)) {
@@ -468,7 +472,7 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
             devices.forEach { device ->
                 val featured=feature && device.id=="f21-pro"
                 item(key=device.id,span={GridItemSpan(if(featured)minOf(2,maxLineSpan)else 1)}) {
-                    if(featured)FeaturedPhoneTile(device,compact) else PhoneTile(device,compact)
+                    if(featured)FeaturedPhoneTile(device,compact,galleryHeight=if(columns==3)galleryHeight else null) else PhoneTile(device,compact)
                 }
             }
             if(devices.isEmpty())item(key="no-phones",span={GridItemSpan(maxLineSpan)}) {Box(Modifier.fillMaxWidth().height(180.dp),contentAlignment=Alignment.Center){Text("No phones found",color=MaterialTheme.colorScheme.onSurfaceVariant)}}
@@ -504,12 +508,12 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
     }
 }
 
-@Composable private fun FeaturedPhoneTile(device:Device,compact:Boolean,modifier:Modifier=Modifier) {
+@Composable private fun FeaturedPhoneTile(device:Device,compact:Boolean,modifier:Modifier=Modifier,galleryHeight:Dp?=null) {
     val colors=MaterialTheme.colorScheme
     Card(onClick={go(Route("phones",device.id))},shape=RoundedCornerShape(28.dp),colors=CardDefaults.cardColors(containerColor=colors.primaryContainer),modifier=modifier.fillMaxWidth()) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val narrow=maxWidth<440.dp
-            val height=if(narrow)258.dp else 328.dp
+            val height=galleryHeight ?: if(narrow)258.dp else 328.dp
             Row(Modifier.fillMaxWidth().height(height),verticalAlignment=Alignment.CenterVertically) {
                 Column(Modifier.weight(if(narrow).48f else .43f).fillMaxHeight().padding(start=if(narrow)21.dp else 28.dp,end=8.dp,top=24.dp,bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                     Text(device.brand.uppercase(),style=MaterialTheme.typography.labelSmall,letterSpacing=1.3.sp,color=colors.onPrimaryContainer.copy(alpha=.7f))
