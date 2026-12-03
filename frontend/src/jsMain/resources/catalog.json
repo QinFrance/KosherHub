@@ -18,18 +18,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
-                },
-                {
-                    "title": "Android Auto Magisk Module",
-                    "url": "https://www.reddit.com/r/dumbphones/comments/1jwc73g/android_auto_for_the_cat_s22_flip_and_guide/",
-                    "kind": "guide",
-                    "source": "DietDroid",
-                    "license": "Not specified",
-                    "mirrorUrl": "",
-                    "sha256": "",
-                    "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "Kitty2",
@@ -40,7 +31,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "Android Auto for CAT",
@@ -51,9 +44,39 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "kitty2.7z",
+                    "url": "https://drive.google.com/file/d/1iZi38stUtLd1MfGi9lg3QNjm85-TTtTZ/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: cat_s22_flip/firmware/kitty2/kitty2.7z\nOriginal file: kitty2.7z\nSource size: 624619362 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1iZi38stUtLd1MfGi9lg3QNjm85-TTtTZ/view",
+                    "bytes": 624619362,
+                    "downloadParts": []
+                },
+                {
+                    "title": "aa4cat.zip",
+                    "url": "https://drive.google.com/file/d/1B_Wdvl5HNa4vfH6u_SMFGnoO-jRDpJPB/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: cat_s22_flip/magisk_modules/aa4cat/aa4cat.zip\nOriginal file: aa4cat.zip\nSource size: 3912748 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1B_Wdvl5HNa4vfH6u_SMFGnoO-jRDpJPB/view",
+                    "bytes": 3912748,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
         },
         {
             "id": "nokia-800-tough",
@@ -72,7 +95,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "SkyOS",
@@ -83,9 +108,39 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "debloated.img",
+                    "url": "https://drive.google.com/file/d/1G2cbNS7zwKusxb1O8XJKL81rvzZL2wly/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: nokia_800_tough/debloated.img\nOriginal file: debloated.img\nSource size: 838860800 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1G2cbNS7zwKusxb1O8XJKL81rvzZL2wly/view",
+                    "bytes": 838860800,
+                    "downloadParts": []
+                },
+                {
+                    "title": "description.txt",
+                    "url": "https://drive.google.com/file/d/1-eMC8I8CwdYrJjxWVhrPr4X5xmJ0c3kq/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: nokia_800_tough/description.txt\nOriginal file: description.txt\nSource size: 34 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1-eMC8I8CwdYrJjxWVhrPr4X5xmJ0c3kq/view",
+                    "bytes": 34,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
         },
         {
             "id": "nokia-3210-4g",
@@ -104,7 +159,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "3210",
@@ -115,9 +172,39 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "3210.zip",
+                    "url": "https://drive.google.com/file/d/1NCS4ox84aaPP7UerpKnf5vsKMvq3xrhq/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: nokia_3210_4g/3210.zip\nOriginal file: 3210.zip\nSource size: 139078635 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1NCS4ox84aaPP7UerpKnf5vsKMvq3xrhq/view",
+                    "bytes": 139078635,
+                    "downloadParts": []
+                },
+                {
+                    "title": "Screenshot_20250522-013118_com.reddit.frontpage.png",
+                    "url": "https://drive.google.com/file/d/1Ywv5l5DtSSh3LyDHfO6lDSRXIqO5MuaB/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: nokia_3210_4g/Screenshot_20250522-013118_com.reddit.frontpage.png\nOriginal file: Screenshot_20250522-013118_com.reddit.frontpage.png\nSource size: 483230 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1Ywv5l5DtSSh3LyDHfO6lDSRXIqO5MuaB/view",
+                    "bytes": 483230,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
         },
         {
             "id": "tcl-flip-2",
@@ -136,7 +223,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "KEFS MODIFIED",
@@ -147,7 +236,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "U/REBZERA",
@@ -158,7 +249,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "STENE.XYZ",
@@ -169,7 +262,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "STOCK",
@@ -180,7 +275,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "KEFS MODIFIED SUPER (SEE GUIDE)",
@@ -191,7 +288,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "Darth ROMS (apps4flip)",
@@ -202,7 +301,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "Darth ROMS (jtechforums) UPDATED",
@@ -213,7 +314,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "autobooter.exe",
@@ -224,9 +327,351 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "jailbreak.zip",
+                    "url": "https://drive.google.com/file/d/1olpjsYHe5Ehovh-4lsuqZU4BCZ2tCS13/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/Stene.xyz/jailbreak.zip\nOriginal file: jailbreak.zip\nSource size: 15324421 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1olpjsYHe5Ehovh-4lsuqZU4BCZ2tCS13/view",
+                    "bytes": 15324421,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEFS_Main.7z",
+                    "url": "https://drive.google.com/file/d/1LjUtRG8cvm6Zk0hGIVfrbaDHBkrwjuZu/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_Main.7z\nOriginal file: KEFS_Main.7z\nSource size: 763597906 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1LjUtRG8cvm6Zk0hGIVfrbaDHBkrwjuZu/view",
+                    "bytes": 763597906,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEFS_NoMlVd.7z",
+                    "url": "https://drive.google.com/file/d/1u7BIg8XHO6H1ujBUpwR1pDYSQLb6GMPU/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_NoMlVd.7z\nOriginal file: KEFS_NoMlVd.7z\nSource size: 763449852 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1u7BIg8XHO6H1ujBUpwR1pDYSQLb6GMPU/view",
+                    "bytes": 763449852,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEFS_NoTxt.7z",
+                    "url": "https://drive.google.com/file/d/1WMst1W-FhPkxm8BfH2lVkTzrNHc-XVau/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_NoTxt.7z\nOriginal file: KEFS_NoTxt.7z\nSource size: 763857552 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1WMst1W-FhPkxm8BfH2lVkTzrNHc-XVau/view",
+                    "bytes": 763857552,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEFS_boot.zip",
+                    "url": "https://drive.google.com/file/d/1yTiwEKzBqSfif71-WsOh1ZSfjPFSr1L4/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_boot.zip\nOriginal file: KEFS_boot.zip\nSource size: 9127633 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1yTiwEKzBqSfif71-WsOh1ZSfjPFSr1L4/view",
+                    "bytes": 9127633,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEKA_Main.7z",
+                    "url": "https://drive.google.com/file/d/1WVZE8kbUo_oJHRbA21AxBKEL1lDuvtIs/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_Main.7z\nOriginal file: KEKA_Main.7z\nSource size: 769271684 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1WVZE8kbUo_oJHRbA21AxBKEL1lDuvtIs/view",
+                    "bytes": 769271684,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEKA_NoMlVd.7z",
+                    "url": "https://drive.google.com/file/d/1pyNHW5q5A3sBb6nlDlVG6VoItupHul5s/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_NoMlVd.7z\nOriginal file: KEKA_NoMlVd.7z\nSource size: 766446669 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1pyNHW5q5A3sBb6nlDlVG6VoItupHul5s/view",
+                    "bytes": 766446669,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEKA_NoTxt.7z",
+                    "url": "https://drive.google.com/file/d/1tv-ODnIeLuiG5neqQsy1K7z01uerteBm/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_NoTxt.7z\nOriginal file: KEKA_NoTxt.7z\nSource size: 766125763 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1tv-ODnIeLuiG5neqQsy1K7z01uerteBm/view",
+                    "bytes": 766125763,
+                    "downloadParts": []
+                },
+                {
+                    "title": "KEKA_boot.zip",
+                    "url": "https://drive.google.com/file/d/1nYpmmLunYNsmEUCp-rxyFJgLjUe2RXrb/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_boot.zip\nOriginal file: KEKA_boot.zip\nSource size: 8993460 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1nYpmmLunYNsmEUCp-rxyFJgLjUe2RXrb/view",
+                    "bytes": 8993460,
+                    "downloadParts": []
+                },
+                {
+                    "title": "rom_info.png",
+                    "url": "https://drive.google.com/file/d/1AkII1nIgswYv2WuIe0-6tO9_D2sCG8FJ/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_jtechforums/T408DL/rom_info.png\nOriginal file: rom_info.png\nSource size: 84928 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1AkII1nIgswYv2WuIe0-6tO9_D2sCG8FJ/view",
+                    "bytes": 84928,
+                    "downloadParts": []
+                },
+                {
+                    "title": "Talk&Text(v1.1).zip",
+                    "url": "https://drive.google.com/file/d/1FJvodMyplrJoROkpwTr9AUe5Ik_LPqmu/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/Talk&Text(v1.1).zip\nOriginal file: Talk&Text(v1.1).zip\nSource size: 779221369 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1FJvodMyplrJoROkpwTr9AUe5Ik_LPqmu/view",
+                    "bytes": 779221369,
+                    "downloadParts": []
+                },
+                {
+                    "title": "Talk&Text(v1.2).zip",
+                    "url": "https://drive.google.com/file/d/1rwH6h83IGpJKyrq4Wi11_xnTs6REK268/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/Talk&Text(v1.2).zip\nOriginal file: Talk&Text(v1.2).zip\nSource size: 779202894 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1rwH6h83IGpJKyrq4Wi11_xnTs6REK268/view",
+                    "bytes": 779202894,
+                    "downloadParts": []
+                },
+                {
+                    "title": "Talk-Basic(v1.2).zip",
+                    "url": "https://drive.google.com/file/d/14PBnhFmus3qlUni0WABziLKLp_CwI9t_/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/Talk-Basic(v1.2).zip\nOriginal file: Talk-Basic(v1.2).zip\nSource size: 778792437 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/14PBnhFmus3qlUni0WABziLKLp_CwI9t_/view",
+                    "bytes": 778792437,
+                    "downloadParts": []
+                },
+                {
+                    "title": "TalkBasic(v1.1).zip",
+                    "url": "https://drive.google.com/file/d/15vQ-oCMkqEFFwsBPQ6sEdHPdoZYlTD8i/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/TalkBasic(v1.1).zip\nOriginal file: TalkBasic(v1.1).zip\nSource size: 777211872 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/15vQ-oCMkqEFFwsBPQ6sEdHPdoZYlTD8i/view",
+                    "bytes": 777211872,
+                    "downloadParts": []
+                },
+                {
+                    "title": "TalkONLY(v1.1).zip",
+                    "url": "https://drive.google.com/file/d/1Bv7_NfqmeBbu9iKcDCXnzGnbYrcWTxWB/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/TalkONLY(v1.1).zip\nOriginal file: TalkONLY(v1.1).zip\nSource size: 776668406 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1Bv7_NfqmeBbu9iKcDCXnzGnbYrcWTxWB/view",
+                    "bytes": 776668406,
+                    "downloadParts": []
+                },
+                {
+                    "title": "TalkOnly(v1.2).zip",
+                    "url": "https://drive.google.com/file/d/1I7gFb0WCI6IKgNZfURDj9OGZgWQ2E9zR/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/TalkOnly(v1.2).zip\nOriginal file: TalkOnly(v1.2).zip\nSource size: 779163951 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1I7gFb0WCI6IKgNZfURDj9OGZgWQ2E9zR/view",
+                    "bytes": 779163951,
+                    "downloadParts": []
+                },
+                {
+                    "title": "WithAppsOp1.2.zip",
+                    "url": "https://drive.google.com/file/d/1hW2O407A2ubFIGhys2pMoAu33oeLcsZC/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/WithAppsOp1.2.zip\nOriginal file: WithAppsOp1.2.zip\nSource size: 824224340 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1hW2O407A2ubFIGhys2pMoAu33oeLcsZC/view",
+                    "bytes": 824224340,
+                    "downloadParts": []
+                },
+                {
+                    "title": "WithAppsOp2.3.zip",
+                    "url": "https://drive.google.com/file/d/1xf0WZtKOS_4h708W-qPZGvcc8Xe--F-U/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/WithAppsOp2.3.zip\nOriginal file: WithAppsOp2.3.zip\nSource size: 821176840 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1xf0WZtKOS_4h708W-qPZGvcc8Xe--F-U/view",
+                    "bytes": 821176840,
+                    "downloadParts": []
+                },
+                {
+                    "title": "WithAppsOp3.2.zip",
+                    "url": "https://drive.google.com/file/d/1moNs21AeMJ2fNulepdDmzLQPXV8Bv7WZ/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/WithAppsOp3.2.zip\nOriginal file: WithAppsOp3.2.zip\nSource size: 824209096 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1moNs21AeMJ2fNulepdDmzLQPXV8Bv7WZ/view",
+                    "bytes": 824209096,
+                    "downloadParts": []
+                },
+                {
+                    "title": "boot.zip",
+                    "url": "https://drive.google.com/file/d/1HQgddAeGNaCwwNlshOl85ILVBlFd0z_7/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/boot.zip\nOriginal file: boot.zip\nSource size: 8903679 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1HQgddAeGNaCwwNlshOl85ILVBlFd0z_7/view",
+                    "bytes": 8903679,
+                    "downloadParts": []
+                },
+                {
+                    "title": "rom_descriptions.jpg",
+                    "url": "https://drive.google.com/file/d/1diE5wv86G5rv3hFY39BP3WV3f25ddbFY/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/rom_descriptions.jpg\nOriginal file: rom_descriptions.jpg\nSource size: 39547 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1diE5wv86G5rv3hFY39BP3WV3f25ddbFY/view",
+                    "bytes": 39547,
+                    "downloadParts": []
+                },
+                {
+                    "title": "vbmeta.zip",
+                    "url": "https://drive.google.com/file/d/1a9BNoIvLYXz3C7_Mv-eur5JfF--3aEHx/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/darth_roms/vbmeta.zip\nOriginal file: vbmeta.zip\nSource size: 15308 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1a9BNoIvLYXz3C7_Mv-eur5JfF--3aEHx/view",
+                    "bytes": 15308,
+                    "downloadParts": []
+                },
+                {
+                    "title": "super_kefs_mod2.img",
+                    "url": "https://drive.google.com/file/d/1d50yaHhjgniI5V51cLkGHWYtnYosfSPS/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/kefs_modified/super_kefs_mod2.img\nOriginal file: super_kefs_mod2.img\nSource size: 2147483648 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1d50yaHhjgniI5V51cLkGHWYtnYosfSPS/view",
+                    "bytes": 2147483648,
+                    "downloadParts": []
+                },
+                {
+                    "title": "super.img",
+                    "url": "https://drive.google.com/file/d/1vLbqoQ2iEL_CWwdrl-UMN0w2NqFLOv_s/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/stock/kefh/super.img\nOriginal file: super.img\nSource size: 2147483648 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1vLbqoQ2iEL_CWwdrl-UMN0w2NqFLOv_s/view",
+                    "bytes": 2147483648,
+                    "downloadParts": []
+                },
+                {
+                    "title": "stockKEFS.zip",
+                    "url": "https://drive.google.com/file/d/1IcNXlnJG_TxewCe_2CPatl2ayMgN2g74/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/firmware/stock/kefs/stockKEFS.zip\nOriginal file: stockKEFS.zip\nSource size: 798501520 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1IcNXlnJG_TxewCe_2CPatl2ayMgN2g74/view",
+                    "bytes": 798501520,
+                    "downloadParts": []
+                },
+                {
+                    "title": "ns-vMouse2.zip",
+                    "url": "https://drive.google.com/file/d/16iArqYhBi-P0-XE7I9NACxTlEliodTW_/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tcl_flip_2/magisk_modules/ns-vMouse2.zip\nOriginal file: ns-vMouse2.zip\nSource size: 29541 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/16iArqYhBi-P0-XE7I9NACxTlEliodTW_/view",
+                    "bytes": 29541,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
         },
         {
             "id": "tiq-mini-m5",
@@ -245,9 +690,52 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "rooted-boot.img",
+                    "url": "https://drive.google.com/file/d/140FgqxSrkis8bsb190NQ5AiGZrkFYmzQ/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tiq_mini_m5/firmware/boot_img/rooted-boot.img\nOriginal file: rooted-boot.img\nSource size: 33554432 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/140FgqxSrkis8bsb190NQ5AiGZrkFYmzQ/view",
+                    "bytes": 33554432,
+                    "downloadParts": []
+                },
+                {
+                    "title": "M5 Stock ROM-SP_FLASH.rar",
+                    "url": "https://drive.google.com/file/d/16nPcJ7sw-rCvDYGQ2JD1NMqeLE9w-iUO/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tiq_mini_m5/firmware/stock/M5 Stock ROM-SP_FLASH.rar\nOriginal file: M5 Stock ROM-SP_FLASH.rar\nSource size: 1434104809 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/16nPcJ7sw-rCvDYGQ2JD1NMqeLE9w-iUO/view",
+                    "bytes": 1434104809,
+                    "downloadParts": []
+                },
+                {
+                    "title": "m5-20250429.rar",
+                    "url": "https://drive.google.com/file/d/1jymCdNkkYkm8cOmgtjaoTmuB9xEVT8k3/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: tiq_mini_m5/firmware/stock/m5-20250429.rar\nOriginal file: m5-20250429.rar\nSource size: 3220623178 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1jymCdNkkYkm8cOmgtjaoTmuB9xEVT8k3/view",
+                    "bytes": 3220623178,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
         },
         {
             "id": "f21-pro",
@@ -266,7 +754,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "Flash 1.1.1 Firmware",
@@ -277,7 +767,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "AIKORNSAUCE GITHUB",
@@ -288,7 +780,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "driver_auto_installer_exe_v5.1632.00",
@@ -299,7 +793,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "STOCK",
@@ -310,7 +806,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "1.1.1",
@@ -321,7 +819,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "F30 Bands",
@@ -332,7 +832,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "F21 PRO A.I.V (GOOGLE) PATCHED SERVICES.JAR",
@@ -343,7 +845,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "F21 PRO A.I.V (GOOGLE)",
@@ -354,7 +858,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "F21 PRO A.I.V (KOSHER)",
@@ -365,7 +871,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "1.1.1 TRIPLEU",
@@ -376,7 +884,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "SP Flash Tool V5",
@@ -387,7 +897,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "MTK Client",
@@ -398,7 +910,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "SN Write Tool",
@@ -409,7 +923,9 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "Drivers.zip",
@@ -420,7 +936,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-tools-177e236a3a6f/370371817--Drivers.zip",
                     "sha256": "160a760fd7b6ede492384663dda63cca5cac43ba85a998b2ef4a5ab5cf42709f",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "SN.Write.Tool.zip",
@@ -431,7 +949,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-tools-177e236a3a6f/374738671--SN.Write.Tool.zip",
                     "sha256": "799e9949ccc14df58bdc8e43f2647276a224d2164aa23eb626c1471e2f26c157",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "SP_Flash_Tool_V5.zip",
@@ -442,7 +962,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-tools-177e236a3a6f/369882011--SP_Flash_Tool_V5.zip",
                     "sha256": "78088615876be88c304f27460935a6edacc1eb8c50ce98f0c1c28387778a3e2c",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "autobooter.exe",
@@ -453,7 +975,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-tools-177e236a3a6f/369847177--autobooter.exe",
                     "sha256": "c64505a913102609d4c369bdd18e90d1587a65496c6ac864f8b7cfc0c474f662",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v1-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar",
@@ -464,7 +988,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v1_Original_F21_Pro-77d7463833f0/332259725--v1-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar",
                     "sha256": "6987133b24b337614ffb293b6977d83f9d9ab9d2841ac7bb709b53a97d03948b",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v1-f21_a.i.v._kosher.rar",
@@ -475,7 +1001,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v1_Original_F21_Pro-77d7463833f0/332260368--v1-f21_a.i.v._kosher.rar",
                     "sha256": "e50b4ec00340dd35290b296466f97c364db443aeff4d8d8646288cf0936dac4f",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v1-f21_f21-pro_1.1.1_tripleu-edition.rar",
@@ -486,7 +1014,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v1_Original_F21_Pro-77d7463833f0/332262808--v1-f21_f21-pro_1.1.1_tripleu-edition.rar",
                     "sha256": "8fc8552277d9a1b16739e9d6bdd7ff799df80027af23087d276600c27491ee33",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v1-f21_pro_1.1.1.rar",
@@ -497,7 +1027,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v1_Original_F21_Pro-77d7463833f0/332264364--v1-f21_pro_1.1.1.rar",
                     "sha256": "8c7ddc21a9da92eb97564cbca8814985fc29384d29039b32cf51a24fa0b20075",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v1-spflash-f21pro-restore-1.0.8.rar",
@@ -508,7 +1040,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v1_Original_F21_Pro-77d7463833f0/332255513--v1-spflash-f21pro-restore-1.0.8.rar",
                     "sha256": "20577076943efcab62a26a05a7e5de3700b147bdc631284a15b1d7a08aeb1997",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v1-super_only_f21pro_global_.google.multilanguage.rar",
@@ -519,7 +1053,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v1_Original_F21_Pro-77d7463833f0/332260026--v1-super_only_f21pro_global_.google.multilanguage.rar",
                     "sha256": "07d4c7e4448b8cef495a25d33f755b650c30fbe4b37656efe6cdf8dc072cad8c",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "v2-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar",
@@ -530,7 +1066,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v2-6dcd1656c7c3/406102667--v2-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar",
                     "sha256": "ccb9d04cbfade15be5f0b403630be8b3a415218128ae8be5c70a8134c7f1f991",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "3.0.2.Gapps.7z",
@@ -541,7 +1079,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v3-4999d6476de4/371726265--3.0.2.Gapps.7z",
                     "sha256": "f007dac1a9029836be674be68f6f4471075b43ceefe42fc8aa0fe7a335709850",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "3.0.2.Patched.7z",
@@ -552,7 +1092,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v3-4999d6476de4/375883459--3.0.2.Patched.7z",
                     "sha256": "f3291f96fb03c8b6993cb51a6c8aa8d2229421df7c87e5c5e0cdceb5e111250b",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "3.0.2.Stock.7z",
@@ -563,7 +1105,9 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v3-4999d6476de4/375885192--3.0.2.Stock.7z",
                     "sha256": "c9ad8cf47592dd413334250ca5926b48fbeed2e0eefeed274d76e1dbf4d97a2d",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
                 },
                 {
                     "title": "twrp_boot.img",
@@ -574,9 +1118,559 @@
                     "mirrorUrl": "https://github.com/QinFrance/KosherHub/releases/download/mirror-noochtech-awesome-qin-f21-pro-v3-4999d6476de4/332853480--twrp_boot.img",
                     "sha256": "8fe963505fadc5579f0d180c0f83defb8adbfbd500473b7eb9e9a4904a681f03",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "1.1.1-services.jar",
+                    "url": "https://drive.google.com/file/d/1ck1oTfkf9ZnKI6kXZrix_FP_mvsU348w/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/1.1.1-services.jar\nOriginal file: 1.1.1-services.jar\nSource size: 14982543 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1ck1oTfkf9ZnKI6kXZrix_FP_mvsU348w/view",
+                    "bytes": 14982543,
+                    "downloadParts": []
+                },
+                {
+                    "title": "6.1.3-stock-old-boot_a.img",
+                    "url": "https://drive.google.com/file/d/1Us0shQTVNWKhpXorLM6bcOwdC53tGmBO/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/6.1.3-stock-old-boot_a.img\nOriginal file: 6.1.3-stock-old-boot_a.img\nSource size: 33554416 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1Us0shQTVNWKhpXorLM6bcOwdC53tGmBO/view",
+                    "bytes": 33554416,
+                    "downloadParts": []
+                },
+                {
+                    "title": "driver_auto_installer_exe_v5.1632.00.zip",
+                    "url": "https://drive.google.com/file/d/1gHcu29Q_Gt2d996XylbsZM1Ix5LPeekh/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/drivers/driver_auto_installer_exe_v5.1632.00.zip\nOriginal file: driver_auto_installer_exe_v5.1632.00.zip\nSource size: 9279450 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1gHcu29Q_Gt2d996XylbsZM1Ix5LPeekh/view",
+                    "bytes": 9279450,
+                    "downloadParts": []
+                },
+                {
+                    "title": "f21services.zip",
+                    "url": "https://drive.google.com/file/d/1MO5HDX5UnnrjXB6QKU64nwCswFpLB5J5/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/f21services.zip\nOriginal file: f21services.zip\nSource size: 6436855 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1MO5HDX5UnnrjXB6QKU64nwCswFpLB5J5/view",
+                    "bytes": 6436855,
+                    "downloadParts": []
+                },
+                {
+                    "title": "1.1.1_system_unpacked.zip",
+                    "url": "https://drive.google.com/file/d/1PvHlP69-kZ2IA3DED2zifuNxbXL5_C2z/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/1.1.1/1.1.1_system_unpacked.zip\nOriginal file: 1.1.1_system_unpacked.zip\nSource size: 552808938 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1PvHlP69-kZ2IA3DED2zifuNxbXL5_C2z/view",
+                    "bytes": 552808938,
+                    "downloadParts": []
+                },
+                {
+                    "title": "DocumentsUI.apk",
+                    "url": "https://drive.google.com/file/d/1NGdlWgpkWaV5POEKeIvTXgvb7beE4VDh/view",
+                    "kind": "app",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/1.1.1/DocumentsUI/DocumentsUI.apk\nOriginal file: DocumentsUI.apk\nSource size: 4809026 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1NGdlWgpkWaV5POEKeIvTXgvb7beE4VDh/view",
+                    "bytes": 4809026,
+                    "downloadParts": []
+                },
+                {
+                    "title": "f21_pro_1.1.1.zip",
+                    "url": "https://drive.google.com/file/d/1sedbaxYNJiJMqHVkGHjQU_QZiHOK4rRW/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/1.1.1/f21_pro_1.1.1.zip\nOriginal file: f21_pro_1.1.1.zip\nSource size: 615942229 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1sedbaxYNJiJMqHVkGHjQU_QZiHOK4rRW/view",
+                    "bytes": 615942229,
+                    "downloadParts": []
+                },
+                {
+                    "title": "F21 v1.1.1 TripleU edition.7z",
+                    "url": "https://drive.google.com/file/d/17S3x9x8jopU2u-17co70TcfiOtCp6VjS/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/F21_v1.1.1_TripleU_Edition/F21 v1.1.1 TripleU edition.7z\nOriginal file: F21 v1.1.1 TripleU edition.7z\nSource size: 1019644828 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/17S3x9x8jopU2u-17co70TcfiOtCp6VjS/view",
+                    "bytes": 1019644828,
+                    "downloadParts": []
+                },
+                {
+                    "title": "A.I.V._Global_Patched-Services-Jar_SUPER.img",
+                    "url": "https://drive.google.com/file/d/1B_Yu8hPqlbN-sQnrRjt77JRrG4bcb5Yj/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/a.i.v._google_patched-services/A.I.V._Global_Patched-Services-Jar_SUPER.img\nOriginal file: A.I.V._Global_Patched-Services-Jar_SUPER.img\nSource size: 2061034160 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1B_Yu8hPqlbN-sQnrRjt77JRrG4bcb5Yj/view",
+                    "bytes": 2061034160,
+                    "downloadParts": []
+                },
+                {
+                    "title": "F21PRO_SUPER-lineage-21.0-20251014-UNOFFICIAL-dumb_gapps30-signed.img",
+                    "url": "https://drive.google.com/file/d/1vLLl8s_XWbYEfUMK-LbAl1uyYjK5GOr2/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/dumbdroid/F21PRO_SUPER-lineage-21.0-20251014-UNOFFICIAL-dumb_gapps30-signed.img\nOriginal file: F21PRO_SUPER-lineage-21.0-20251014-UNOFFICIAL-dumb_gapps30-signed.img\nSource size: 2958291680 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1vLLl8s_XWbYEfUMK-LbAl1uyYjK5GOr2/view",
+                    "bytes": 2958291680,
+                    "downloadParts": []
+                },
+                {
+                    "title": "description.txt",
+                    "url": "https://drive.google.com/file/d/1SSVBENpk9gXkaff19eiTgLk_ljTeHKVs/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/f21_a.i.v._kosher/description.txt\nOriginal file: description.txt\nSource size: 500 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1SSVBENpk9gXkaff19eiTgLk_ljTeHKVs/view",
+                    "bytes": 500,
+                    "downloadParts": []
+                },
+                {
+                    "title": "f21_a.i.v._kosher.7z",
+                    "url": "https://drive.google.com/file/d/1T9pnlPNKXD8Oe4ONi9CvUT5JGZXQBys1/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/f21_a.i.v._kosher/f21_a.i.v._kosher.7z\nOriginal file: f21_a.i.v._kosher.7z\nSource size: 769607237 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1T9pnlPNKXD8Oe4ONi9CvUT5JGZXQBys1/view",
+                    "bytes": 769607237,
+                    "downloadParts": []
+                },
+                {
+                    "title": "f21pro_global_(google&multilanguage).7z",
+                    "url": "https://drive.google.com/file/d/1NBcIJN-VXJJONVZ65W3ojxg3EfdqdyxA/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/f21pro_global_(google&multilanguage)/f21pro_global_(google&multilanguage).7z\nOriginal file: f21pro_global_(google&multilanguage).7z\nSource size: 695349328 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1NBcIJN-VXJJONVZ65W3ojxg3EfdqdyxA/view",
+                    "bytes": 695349328,
+                    "downloadParts": []
+                },
+                {
+                    "title": "f30_us_lte_bands_package.zip",
+                    "url": "https://drive.google.com/file/d/1L1B9e4YVIdnFHg9bAxrHX4T7y8RqpggS/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/f30_bands/f30_us_lte_bands_package.zip\nOriginal file: f30_us_lte_bands_package.zip\nSource size: 51337861 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1L1B9e4YVIdnFHg9bAxrHX4T7y8RqpggS/view",
+                    "bytes": 51337861,
+                    "downloadParts": []
+                },
+                {
+                    "title": "boot_a.bin",
+                    "url": "https://drive.google.com/file/d/1p57UuvS7l09wWMjcTOMJQgrLf7Cejp-i/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/boot_a.bin\nOriginal file: boot_a.bin\nSource size: 33554432 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1p57UuvS7l09wWMjcTOMJQgrLf7Cejp-i/view",
+                    "bytes": 33554432,
+                    "downloadParts": []
+                },
+                {
+                    "title": "dtbo_a.bin",
+                    "url": "https://drive.google.com/file/d/1c_y7EK3NxlNuez380AfVnIJ1SFBpoDyx/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/dtbo_a.bin\nOriginal file: dtbo_a.bin\nSource size: 8388608 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1c_y7EK3NxlNuez380AfVnIJ1SFBpoDyx/view",
+                    "bytes": 8388608,
+                    "downloadParts": []
+                },
+                {
+                    "title": "dtbo_b.bin",
+                    "url": "https://drive.google.com/file/d/1cwoOdjJp1BssqJelKciVLHeZc0bqF7ZC/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/dtbo_b.bin\nOriginal file: dtbo_b.bin\nSource size: 8388608 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1cwoOdjJp1BssqJelKciVLHeZc0bqF7ZC/view",
+                    "bytes": 8388608,
+                    "downloadParts": []
+                },
+                {
+                    "title": "instructions.txt",
+                    "url": "https://drive.google.com/file/d/14rW-alSaD5RLDOmBnJnDfsFGZJZVGzIs/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/instructions.txt\nOriginal file: instructions.txt\nSource size: 87 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/14rW-alSaD5RLDOmBnJnDfsFGZJZVGzIs/view",
+                    "bytes": 87,
+                    "downloadParts": []
+                },
+                {
+                    "title": "newf21-a.i.v._google_patched-service.jar-speaker-fixed.img",
+                    "url": "https://drive.google.com/file/d/1j5v7znlp58GEveUmAwYNkFkUNYSyis68/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/newf21-a.i.v._google_patched-service.jar-speaker-fixed.img\nOriginal file: newf21-a.i.v._google_patched-service.jar-speaker-fixed.img\nSource size: 2051596976 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1j5v7znlp58GEveUmAwYNkFkUNYSyis68/view",
+                    "bytes": 2051596976,
+                    "downloadParts": []
+                },
+                {
+                    "title": "boot_a.bin",
+                    "url": "https://drive.google.com/file/d/1HcH6sEFBOCNy-23h30W4mJ9CNpSaOjca/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/boot_a.bin\nOriginal file: boot_a.bin\nSource size: 33554432 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1HcH6sEFBOCNy-23h30W4mJ9CNpSaOjca/view",
+                    "bytes": 33554432,
+                    "downloadParts": []
+                },
+                {
+                    "title": "dtbo_a.bin",
+                    "url": "https://drive.google.com/file/d/1Mni-ZD5pA3dpHfhkjTyO0W4ifZsZw8oe/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/dtbo_a.bin\nOriginal file: dtbo_a.bin\nSource size: 8388608 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1Mni-ZD5pA3dpHfhkjTyO0W4ifZsZw8oe/view",
+                    "bytes": 8388608,
+                    "downloadParts": []
+                },
+                {
+                    "title": "dtbo_b.bin",
+                    "url": "https://drive.google.com/file/d/1Annvj0zVSIGGHNFHZPmEktAKJloc4hXz/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/dtbo_b.bin\nOriginal file: dtbo_b.bin\nSource size: 8388608 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1Annvj0zVSIGGHNFHZPmEktAKJloc4hXz/view",
+                    "bytes": 8388608,
+                    "downloadParts": []
+                },
+                {
+                    "title": "instructions.txt",
+                    "url": "https://drive.google.com/file/d/10UbJVAfe9obKn6o82jqh8wOfULy1KmEa/view",
+                    "kind": "guide",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/instructions.txt\nOriginal file: instructions.txt\nSource size: 87 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/10UbJVAfe9obKn6o82jqh8wOfULy1KmEa/view",
+                    "bytes": 87,
+                    "downloadParts": []
+                },
+                {
+                    "title": "super.img",
+                    "url": "https://drive.google.com/file/d/1f_YWWWV5u44hRKdeV_8AKkWLuZAW1xJX/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/super.img\nOriginal file: super.img\nSource size: 2223564388 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1f_YWWWV5u44hRKdeV_8AKkWLuZAW1xJX/view",
+                    "bytes": 2223564388,
+                    "downloadParts": []
+                },
+                {
+                    "title": "SP-FLASH-FORMAT/DOWNLOAD-v1.0.8.zip",
+                    "url": "https://drive.google.com/file/d/1BUCV7Imu4A4VWMLNT8moTlpsJkceFJkV/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/stock/SP-FLASH-FORMAT/DOWNLOAD-v1.0.8.zip\nOriginal file: SP-FLASH-FORMAT/DOWNLOAD-v1.0.8.zip\nSource size: 1313729094 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1BUCV7Imu4A4VWMLNT8moTlpsJkceFJkV/view",
+                    "bytes": 1313729094,
+                    "downloadParts": []
+                },
+                {
+                    "title": "f21pro_1.2.5.1.zip",
+                    "url": "https://drive.google.com/file/d/1nlRoeRoxnPxfbO5nHqe_w3Twpc3ZnXSC/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/stock/f21pro_1.2.5.1.zip\nOriginal file: f21pro_1.2.5.1.zip\nSource size: 712970059 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1nlRoeRoxnPxfbO5nHqe_w3Twpc3ZnXSC/view",
+                    "bytes": 712970059,
+                    "downloadParts": []
+                },
+                {
+                    "title": "fw_f21pro_v.2.1.6_4-64gb.7z",
+                    "url": "https://drive.google.com/file/d/1sT9sSPNnQZhLDbtJRGeI07taVfQSbgCd/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/stock/fw_f21pro_v.2.1.6_4-64gb.7z\nOriginal file: fw_f21pro_v.2.1.6_4-64gb.7z\nSource size: 923050342 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1sT9sSPNnQZhLDbtJRGeI07taVfQSbgCd/view",
+                    "bytes": 923050342,
+                    "downloadParts": []
+                },
+                {
+                    "title": "spflash-f21pro-restore-1.0.8.zip",
+                    "url": "https://drive.google.com/file/d/1FjvYF8HPBXEAXTkyhbGs0_3cVAOjjj19/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/stock/spflash-f21pro-restore-1.0.8.zip\nOriginal file: spflash-f21pro-restore-1.0.8.zip\nSource size: 1309044407 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1FjvYF8HPBXEAXTkyhbGs0_3cVAOjjj19/view",
+                    "bytes": 1309044407,
+                    "downloadParts": []
+                },
+                {
+                    "title": "super-f21-pro-33.2.1.bin",
+                    "url": "https://drive.google.com/file/d/1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/stock/super-f21-pro-33.2.1.bin\nOriginal file: super-f21-pro-33.2.1.bin\nSource size: 4294967296 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz/view",
+                    "bytes": 4294967296,
+                    "downloadParts": []
+                },
+                {
+                    "title": "md1img-us-bands.img",
+                    "url": "https://drive.google.com/file/d/1KGTAJEBn4UJD1TqcBdueK9xot0fP8Lj-/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/v3-bands-test1/md1img-us-bands.img\nOriginal file: md1img-us-bands.img\nSource size: 49285600 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1KGTAJEBn4UJD1TqcBdueK9xot0fP8Lj-/view",
+                    "bytes": 49285600,
+                    "downloadParts": []
+                },
+                {
+                    "title": "nvdata_F30_US_REGION.bin",
+                    "url": "https://drive.google.com/file/d/194u-EdFSNlfZ9Kk-SLLcyJSQYN89pOes/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/v3-bands-test1/nvdata_F30_US_REGION.bin\nOriginal file: nvdata_F30_US_REGION.bin\nSource size: 67108864 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/194u-EdFSNlfZ9Kk-SLLcyJSQYN89pOes/view",
+                    "bytes": 67108864,
+                    "downloadParts": []
+                },
+                {
+                    "title": "md1img-verified-nullified.img",
+                    "url": "https://drive.google.com/file/d/1KjsYdo9n0ynITVhOG86SQfAL-C7ZDhco/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/v3_bands/md1img-verified-nullified.img\nOriginal file: md1img-verified-nullified.img\nSource size: 49291616 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1KjsYdo9n0ynITVhOG86SQfAL-C7ZDhco/view",
+                    "bytes": 49291616,
+                    "downloadParts": []
+                },
+                {
+                    "title": "nvdata_F30_US_REGION.bin",
+                    "url": "https://drive.google.com/file/d/1Zeht4r7lBGeKDrP2wf9_Uwcg5IbwzAg3/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/firmware/v3_bands/nvdata_F30_US_REGION.bin\nOriginal file: nvdata_F30_US_REGION.bin\nSource size: 67108864 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1Zeht4r7lBGeKDrP2wf9_Uwcg5IbwzAg3/view",
+                    "bytes": 67108864,
+                    "downloadParts": []
+                },
+                {
+                    "title": "open_gapps-arm64-11.0-pico-20211217.zip",
+                    "url": "https://drive.google.com/file/d/1r0iNR51dxTlIoN4oHTDrTDNTrzLotMSn/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/gapps/open_gapps-arm64-11.0-pico-20211217.zip\nOriginal file: open_gapps-arm64-11.0-pico-20211217.zip\nSource size: 117065615 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1r0iNR51dxTlIoN4oHTDrTDNTrzLotMSn/view",
+                    "bytes": 117065615,
+                    "downloadParts": []
+                },
+                {
+                    "title": "sp_flash_tool_v5.zip",
+                    "url": "https://drive.google.com/file/d/1ZSb1getjvE1GHEfreslmUeeL5PentXOB/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/sp_flash_tool_v5/sp_flash_tool_v5.zip\nOriginal file: sp_flash_tool_v5.zip\nSource size: 68746250 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1ZSb1getjvE1GHEfreslmUeeL5PentXOB/view",
+                    "bytes": 68746250,
+                    "downloadParts": []
+                },
+                {
+                    "title": "speaker-fix.zip",
+                    "url": "https://drive.google.com/file/d/1lkTuDhuZKN12r91cGk6Zi0ihYzl1_qUo/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix.zip\nOriginal file: speaker-fix.zip\nSource size: 19924314 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1lkTuDhuZKN12r91cGk6Zi0ihYzl1_qUo/view",
+                    "bytes": 19924314,
+                    "downloadParts": []
+                },
+                {
+                    "title": "aw87xxx_acf.bin",
+                    "url": "https://drive.google.com/file/d/1P8_VOgthM4sMMkXtYemR5cGuRcnV1Ad4/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix/aw87xxx_acf.bin\nOriginal file: aw87xxx_acf.bin\nSource size: 850 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1P8_VOgthM4sMMkXtYemR5cGuRcnV1Ad4/view",
+                    "bytes": 850,
+                    "downloadParts": []
+                },
+                {
+                    "title": "aw87xxx_acf_aw87359.bin",
+                    "url": "https://drive.google.com/file/d/10aV3_2CCw12YFL-DQHhMLzGOYDE8dyQG/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix/aw87xxx_acf_aw87359.bin\nOriginal file: aw87xxx_acf_aw87359.bin\nSource size: 592 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/10aV3_2CCw12YFL-DQHhMLzGOYDE8dyQG/view",
+                    "bytes": 592,
+                    "downloadParts": []
+                },
+                {
+                    "title": "aw87xxx_acf_aw87391.bin",
+                    "url": "https://drive.google.com/file/d/1TKi4yy-bpE_tespwx7TLsc_ncYBajraT/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix/aw87xxx_acf_aw87391.bin\nOriginal file: aw87xxx_acf_aw87391.bin\nSource size: 818 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1TKi4yy-bpE_tespwx7TLsc_ncYBajraT/view",
+                    "bytes": 818,
+                    "downloadParts": []
+                },
+                {
+                    "title": "boot_a.bin",
+                    "url": "https://drive.google.com/file/d/1-cyhItfnEK2j7J_H1O7Ehd_PMs6_lA_v/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix/boot_a.bin\nOriginal file: boot_a.bin\nSource size: 33554432 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1-cyhItfnEK2j7J_H1O7Ehd_PMs6_lA_v/view",
+                    "bytes": 33554432,
+                    "downloadParts": []
+                },
+                {
+                    "title": "dtbo_a.bin",
+                    "url": "https://drive.google.com/file/d/1-aw5yl5hYJiQm7vCUru0pM8ltUh_lDZt/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix/dtbo_a.bin\nOriginal file: dtbo_a.bin\nSource size: 8388608 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1-aw5yl5hYJiQm7vCUru0pM8ltUh_lDZt/view",
+                    "bytes": 8388608,
+                    "downloadParts": []
+                },
+                {
+                    "title": "dtbo_b.bin",
+                    "url": "https://drive.google.com/file/d/1-NhoClT1eqfzZC7ONnKjAbHEh2cfPg67/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: f21_pro/speaker-fix/dtbo_b.bin\nOriginal file: dtbo_b.bin\nSource size: 8388608 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1-NhoClT1eqfzZC7ONnKjAbHEh2cfPg67/view",
+                    "bytes": 8388608,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
         },
         {
             "id": "f21-pro-plus-unisoc-t310",
@@ -595,9 +1689,123 @@
                     "mirrorUrl": "",
                     "sha256": "",
                     "notes": "",
-                    "sourceUrl": ""
+                    "sourceUrl": "",
+                    "bytes": 0,
+                    "downloadParts": []
+                },
+                {
+                    "title": "pro_f21prosprd_5.0.5.zip",
+                    "url": "https://drive.google.com/file/d/189-H_y6Av-NJKkcF1WFE8vPE3a6f4zGh/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: qin_f21_pro_plus_(unisoc_t310)/pro_f21prosprd_5.0.5.zip\nOriginal file: pro_f21prosprd_5.0.5.zip\nSource size: 881232891 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/189-H_y6Av-NJKkcF1WFE8vPE3a6f4zGh/view",
+                    "bytes": 881232891,
+                    "downloadParts": []
                 }
-            ]
+            ],
+            "subtitle": "",
+            "icon": ""
+        },
+        {
+            "id": "qin-1s",
+            "name": "Qin 1s",
+            "brand": "Qin",
+            "form": "unknown",
+            "description": "Phone resources preserved from the DietDroid archive. Match the exact device and hardware revision before using firmware.",
+            "sourceUrl": "https://drive.google.com/drive/folders/1yHu4R_O1Ttq2ZhiJULrWKEBaLnoTMhWf",
+            "resources": [
+                {
+                    "title": "system.img",
+                    "url": "https://drive.google.com/file/d/1hNeUsMLYJu0Hih0DVCuWDJUy8Kyow-Bj/view",
+                    "kind": "firmware",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: qin_1s/firmware/qin_1_googled_aiv/system.img\nOriginal file: system.img\nSource size: 326907276 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1hNeUsMLYJu0Hih0DVCuWDJUy8Kyow-Bj/view",
+                    "bytes": 326907276,
+                    "downloadParts": []
+                }
+            ],
+            "subtitle": "DietDroid archive",
+            "icon": "phone"
+        },
+        {
+            "id": "vortex-v3",
+            "name": "Vortex V3",
+            "brand": "Vortex",
+            "form": "unknown",
+            "description": "Phone resources preserved from the DietDroid archive. Match the exact device and hardware revision before using firmware.",
+            "sourceUrl": "https://drive.google.com/drive/folders/1arWq2qizbXKiyZ_uAYWMHI7vJ8mo5Sbz",
+            "resources": [
+                {
+                    "title": "vortexv3dump.rar",
+                    "url": "https://drive.google.com/file/d/1OiovsQ1tB4Nakk98mf_QY1OKv3oUHGJS/view",
+                    "kind": "tool",
+                    "source": "DietDroid",
+                    "license": "Original terms retained",
+                    "mirrorUrl": "",
+                    "sha256": "",
+                    "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: vortex_v3/vortexv3dump.rar\nOriginal file: vortexv3dump.rar\nSource size: 781388119 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+                    "sourceUrl": "https://drive.google.com/file/d/1OiovsQ1tB4Nakk98mf_QY1OKv3oUHGJS/view",
+                    "bytes": 781388119,
+                    "downloadParts": []
+                }
+            ],
+            "subtitle": "DietDroid archive",
+            "icon": "phone"
+        },
+        {
+            "id": "nokia-6300-4g-ta1286",
+            "name": "Nokia 6300 4G TA-1286",
+            "brand": "Nokia",
+            "form": "bar",
+            "description": "The TA-1286 / 695d reference phone for an experimental Android 8.1 and KeyShell port. Other Nokia variants are not implied.",
+            "sourceUrl": "https://github.com/smp971/nokia-6300-android81/blob/ea6d287d7e7db7add7f6537e5abea7dc4dad4977/README.md",
+            "resources": [
+                {
+                    "title": "Android 8.1 + KeyShell — TA-1286 (experimental, 2026-11-16)",
+                    "url": "https://github.com/smp971/nokia-6300-android81/releases/download/leo-dual-install-20261203/leo-fresh-0.14.0-dev-20261116-all-fixes.zip",
+                    "kind": "firmware",
+                    "source": "smp971/nokia-6300-android81",
+                    "license": "Not specified; component terms require review",
+                    "mirrorUrl": "",
+                    "sha256": "781d974523b95f695e28188c347eb1e5ff2644bb4fe86d58c4d9f662e8fabf36",
+                    "notes": "Upstream experimental prerelease for Nokia 6300 4G TA-1286 / device 695d only. This archive uses the matched 16 November firmware base; the separately updated 3 December KeyShell APK is not the same firmware snapshot. Internal clean installation erases userdata. Follow the exact package guide, backup and recovery prerequisites; other Nokia variants, complete stock restoration and QFIL/recovery candidates retain their documented validation limits. The download is hosted by the original source, not JHub. Redistribution rights and component/source obligations remain unreviewed.",
+                    "sourceUrl": "https://github.com/smp971/nokia-6300-android81/releases/tag/leo-dual-install-20261203",
+                    "bytes": 355545233,
+                    "downloadParts": []
+                }
+            ],
+            "subtitle": "The TA-1286 / 695d reference phone for an experimental Android 8.1 and KeyShell port. Other Nokia variants are not implied.",
+            "icon": "bar"
+        },
+        {
+            "id": "kyocera-e4810",
+            "name": "Kyocera E4810 / DuraXV Extreme",
+            "brand": "Kyocera",
+            "form": "flip",
+            "description": "The exact E4810 model covered by the cited recovery and diagnostic projects. Device-specific prerequisites apply.",
+            "sourceUrl": "https://github.com/5E7EN/twrp_e4810/blob/643eeffff9414a15e9943807c44c2450c274d60e/README.md",
+            "resources": [],
+            "subtitle": "The exact E4810 model covered by the cited recovery and diagnostic projects. Device-specific prerequisites apply.",
+            "icon": "flip"
+        },
+        {
+            "id": "sonim-xp5s",
+            "name": "Sonim XP5s / XP5800",
+            "brand": "Sonim",
+            "form": "bar",
+            "description": "The XP5800 / XP5s phone covered by the cited Android root and Device Owner projects. Compatibility is tied to the documented source.",
+            "sourceUrl": "https://github.com/flipphoneguy/root_sonim_xp5s/blob/69228cebc34d0e90d42e7d716bf82fcc1add5772/README.md",
+            "resources": [],
+            "subtitle": "The XP5800 / XP5s phone covered by the cited Android root and Device Owner projects. Compatibility is tied to the documented source.",
+            "icon": "bar"
         }
     ],
     "apps": [
@@ -3834,6 +5042,90 @@
             "iconUrl": "",
             "downloadKind": "apk",
             "noticeUrl": ""
+        },
+        {
+            "id": "github-authenticator",
+            "name": "Authenticator",
+            "description": "Offline TOTP codes with D-pad navigation and QR import.",
+            "category": "Security",
+            "repository": "https://github.com/flipphoneguy/totp_app",
+            "license": "GPL-3.0",
+            "version": "v1.0.3",
+            "downloadUrl": "https://github.com/flipphoneguy/totp_app/releases/download/v1.0.3/TotpApp.apk",
+            "sourceArchive": "https://github.com/flipphoneguy/totp_app/archive/c03b0334652b51908ea5b1898acb0a17262afce8.tar.gz",
+            "sha256": "a681555363e624ce1ac6da0455aa5448a2253059d44aac4a0c04fe40bdf99171",
+            "bytes": 325351,
+            "status": "official-release",
+            "notes": "Android 6.0 / API 23 or newer. The author documents keypad navigation and encrypted local storage; this is not an independent security audit. Codes are generated locally; the app includes an upstream update checker. GPL-3.0 with ZXing 3.5.3 Apache-2.0 attribution. Downloaded from the original release; JHub has not mirrored or independently tested this APK.",
+            "source": "GitHub projects",
+            "sourceUrl": "https://github.com/flipphoneguy/totp_app/releases/tag/v1.0.3",
+            "originalDownloadUrl": "https://github.com/flipphoneguy/totp_app/releases/download/v1.0.3/TotpApp.apk",
+            "iconUrl": "",
+            "downloadKind": "apk",
+            "noticeUrl": ""
+        },
+        {
+            "id": "github-device-owner",
+            "name": "Device Owner App",
+            "description": "Local APK/XAPK installation for supported Sonim phones using Device Owner or Dhizuku.",
+            "category": "Device management",
+            "repository": "https://github.com/flipphoneguy/DeviceOwnerProject",
+            "license": "GPL-3.0",
+            "version": "v2.0.0",
+            "downloadUrl": "https://github.com/flipphoneguy/DeviceOwnerProject/releases/download/v2.0.0/DeviceAdminApp.apk",
+            "sourceArchive": "https://github.com/flipphoneguy/DeviceOwnerProject/archive/3ce1b55e627bcaeea5d8ccc0d1f306f4131419c9.tar.gz",
+            "sha256": "9b1a841cab15e80fd4dff526b7903d091210db40ceb2207f2255b85da55fd388",
+            "bytes": 79385,
+            "status": "official-release",
+            "notes": "Documented for Sonim XP5800 / XP5s and XP3800 on Android 8.1; the source manifest minimum is API 23. Initial ADB provisioning and Device Owner or Dhizuku privileges are required. Keep the author’s SIM/account setup prerequisites. GPL-3.0; bundled Dhizuku dependency source/notices require review before any JHub mirror. This is the original upstream APK, not a JHub-hosted or independently tested build.",
+            "source": "GitHub projects",
+            "sourceUrl": "https://github.com/flipphoneguy/DeviceOwnerProject/releases/tag/v2.0.0",
+            "originalDownloadUrl": "https://github.com/flipphoneguy/DeviceOwnerProject/releases/download/v2.0.0/DeviceAdminApp.apk",
+            "iconUrl": "",
+            "downloadKind": "apk",
+            "noticeUrl": ""
+        },
+        {
+            "id": "github-m5-f21-dialer",
+            "name": "M5 / F21 Dialer",
+            "description": "Dialer project for Tiq M5 and Qin F21, distributed by its original publisher.",
+            "category": "Phone",
+            "repository": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App",
+            "license": "Not specified",
+            "version": "v1.2.52",
+            "downloadUrl": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App/releases/download/v1.2.52/M5-F21-Dialer-1.2.52.apk",
+            "sourceArchive": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App/archive/d11788ee6a0595af1b9c8b10a003f5c15d7350e4.tar.gz",
+            "sha256": "72d880b0b9cea7b1a4d4848fe0719333a0c3b83a1160ec4f5ab7bc66b6a435fe",
+            "bytes": 6647423,
+            "status": "official-release",
+            "notes": "The captured source requires Android 10 / API 29 or newer, targeting API 34. The v1.2.52 release tag points to source whose build.gradle declares versionName 1.2.13; source/binary correspondence remains unverified. No repository redistribution license was found. JHub has not mirrored the APK or certified compatibility. This download remains on the original project’s GitHub release.",
+            "source": "GitHub projects",
+            "sourceUrl": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App/releases/tag/v1.2.52",
+            "originalDownloadUrl": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App/releases/download/v1.2.52/M5-F21-Dialer-1.2.52.apk",
+            "iconUrl": "",
+            "downloadKind": "apk",
+            "noticeUrl": ""
+        },
+        {
+            "id": "github-bands-swap",
+            "name": "Bands Swap (legacy)",
+            "description": "Legacy region-band switching utility for specific rooted F21 Pro and Tiq M5 hardware.",
+            "category": "Device tools",
+            "repository": "https://github.com/flipphoneguy/f21_bands_swap",
+            "license": "GPL-3.0",
+            "version": "v2.0.0",
+            "downloadUrl": "https://github.com/flipphoneguy/f21_bands_swap/releases/download/v2.0.0/BandsSwap.apk",
+            "sourceArchive": "https://github.com/flipphoneguy/f21_bands_swap/archive/1446acf897e6c1b9bb9e98f8ace3ef7d1a5cf942.tar.gz",
+            "sha256": "d9340046a1df6f98146173c6fcc8a0f40dd0541a51191463f9b02939c215d06c",
+            "bytes": 115944,
+            "status": "official-release",
+            "notes": "Legacy tool: the current author documentation recommends duo-bands instead. Intended only for rooted/Magisk DuoQin F21 Pro before v3 (MT6761) and Tiq Mini M5. F21 Pro v3, identified by a red charging port and serial prefix F21PMQC25, is incompatible and the author warns of modem damage. Keep exact device matching, backups and recovery requirements. GPL-3.0 code; stock modem-bundle distribution and corresponding source require review before a JHub mirror. Credit: flipphoneguy, alltechdev / ars18 and testing by farrikt. The file is the original upstream release.",
+            "source": "GitHub projects",
+            "sourceUrl": "https://github.com/flipphoneguy/f21_bands_swap/releases/tag/v2.0.0",
+            "originalDownloadUrl": "https://github.com/flipphoneguy/f21_bands_swap/releases/download/v2.0.0/BandsSwap.apk",
+            "iconUrl": "",
+            "downloadKind": "apk",
+            "noticeUrl": ""
         }
     ],
     "notices": [
@@ -3841,5 +5133,232 @@
         "The Shalom Karr demo contains mock app listings and no APK downloads; these are not imported as real apps.",
         "CFOP community app metadata: cfopuser/app-store, CC-BY-NC-SA-4.0. Third-party APK rights are separate and unverified."
     ],
-    "entries": []
+    "entries": [
+        {
+            "id": "dietdroid-drive-1rrx9cyrt2s_vfhz0ezm7jokix9nyvp5p",
+            "title": "replace-webview.zip",
+            "section": "tools",
+            "summary": "DietDroid archive",
+            "body": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: replace-webview.zip\nOriginal file: replace-webview.zip\nSource size: 114199511 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+            "deviceId": "",
+            "url": "https://drive.google.com/file/d/1RRx9CYrt2s_VFhz0eZm7JOkiX9nYVP5p/view",
+            "source": "DietDroid",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1RRx9CYrt2s_VFhz0eZm7JOkiX9nYVP5p",
+            "sha256": "",
+            "bytes": 114199511,
+            "downloadParts": [],
+            "license": "Original terms retained",
+            "notes": "Files from DietDroid's original archive, listed with its creator's permission. Original files, credits and distribution terms are retained. Compatibility and filtering claims remain those of their original authors.\n\nArchive path: replace-webview.zip\nOriginal file: replace-webview.zip\nSource size: 114199511 bytes\n\nAvailable from the original public Drive source. This file has not been copied to JHub.",
+            "deviceIds": []
+        },
+        {
+            "id": "project-nokia-6300-keyshell",
+            "title": "Nokia 6300 4G: Android 8.1 and KeyShell",
+            "section": "guides",
+            "summary": "Experimental firmware, keypad shell and recovery for TA-1286 / device 695d.",
+            "body": "This project targets the Nokia 6300 4G TA-1286 (device 695d). Nokia 8000 and other variants remain unverified.\n\nThe December release combines an Android 8.1 firmware base dated 16 November with a separately updated KeyShell APK. Its recovery candidates have different validation states; some have only been checked on a PC and still need a handset trial. Internal clean installation erases userdata. Match the exact archive, checksums and installation guide, and preserve a working recovery route.\n\nThe repository does not declare one license covering every firmware and vendor component. Redistribution terms require review.",
+            "deviceId": "nokia-6300-4g-ta1286",
+            "url": "https://github.com/smp971/nokia-6300-android81/blob/ea6d287d7e7db7add7f6537e5abea7dc4dad4977/README.md",
+            "source": "smp971/nokia-6300-android81",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "Not specified",
+            "notes": "Reviewed source snapshot: ea6d287d7e7db7add7f6537e5abea7dc4dad4977.",
+            "deviceIds": [
+                "nokia-6300-4g-ta1286"
+            ]
+        },
+        {
+            "id": "project-bands-swap",
+            "title": "Bands Swap: device and revision requirements",
+            "section": "tools",
+            "summary": "Legacy band-switching app for rooted pre-v3 F21 Pro and Tiq M5.",
+            "body": "Bands Swap v2.0.0 switches region bundles on rooted DuoQin F21 Pro models before v3 and on the Tiq Mini M5. Magisk root and the correct device bundle are required.\n\nThe author warns that F21 Pro v3 hardware, identified by a red charging port and serial prefix F21PMQC25, is incompatible and can suffer modem damage. Keep the documented backups and recovery precautions.\n\nThe current README recommends the newer duo-bands project. This entry documents the older tool. Credit for the live-flash engineering and M5 support belongs to alltechdev / ars18; farrikt is credited for testing.",
+            "deviceId": "f21-pro",
+            "url": "https://github.com/flipphoneguy/f21_bands_swap/blob/452d94b4229d5e87bc3de4665ef00b7cedb9fca4/README.md",
+            "source": "flipphoneguy/f21_bands_swap",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "GPL-3.0",
+            "notes": "Reviewed source snapshot: 452d94b4229d5e87bc3de4665ef00b7cedb9fca4. License: https://github.com/flipphoneguy/f21_bands_swap/blob/452d94b4229d5e87bc3de4665ef00b7cedb9fca4/LICENSE",
+            "deviceIds": [
+                "f21-pro",
+                "tiq-mini-m5"
+            ]
+        },
+        {
+            "id": "project-yapchik",
+            "title": "Yapchik softkey integration",
+            "section": "tools",
+            "summary": "Developer library and labelled demo APKs for keypad Android interfaces.",
+            "body": "Yapchik adds a feature-phone softkey bar to Android keypad and D-pad apps. It requires Android 5.0 / API 21 or newer. Device profiles and calibration handle different physical softkey mappings.\n\nRelease 1.0.2 contains the library AAR and three PareveYapchik demonstration APKs: Material 3, AppCompat Material and DeviceDefault. These APKs demonstrate integration; they are not a general-purpose consumer app.\n\nCopyright and credit belong to theOnionsAreWatching. Distribution must retain the LGPL notice, corresponding source and incorporated GPL terms.",
+            "deviceId": "",
+            "url": "https://github.com/theOnionsAreWatching/yapchik/blob/bf5021c648ae6adff60644a7cf2633c938d70ead/README.md",
+            "source": "theOnionsAreWatching/yapchik",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "LGPL-3.0-or-later",
+            "notes": "Reviewed source snapshot: bf5021c648ae6adff60644a7cf2633c938d70ead. License: https://github.com/theOnionsAreWatching/yapchik/blob/bf5021c648ae6adff60644a7cf2633c938d70ead/LICENSE",
+            "deviceIds": []
+        },
+        {
+            "id": "project-m5-f21-dialer",
+            "title": "M5 / F21 Dialer",
+            "section": "tools",
+            "summary": "Dialer project information and current release review status.",
+            "body": "The project describes an M5 / F21 dialer. The captured source requires Android 10 / API 29 or newer and targets API 34.\n\nIts latest published APK is M5-F21-Dialer-1.2.52.apk, while the source at that release tag declares versionName 1.2.13. That discrepancy needs review before treating the source and binary as a verified pair.\n\nNo README or redistribution license was found in the repository root. This project record preserves the source reference and compatibility information while hosting permission and release correspondence are checked.",
+            "deviceId": "tiq-mini-m5",
+            "url": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App/blob/d11788ee6a0595af1b9c8b10a003f5c15d7350e4/app/build.gradle",
+            "source": "puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "Not specified",
+            "notes": "Reviewed source snapshot: d11788ee6a0595af1b9c8b10a003f5c15d7350e4.",
+            "deviceIds": [
+                "tiq-mini-m5",
+                "f21-pro"
+            ]
+        },
+        {
+            "id": "project-authenticator",
+            "title": "Authenticator for keypad Android",
+            "section": "tools",
+            "summary": "Offline TOTP codes with D-pad navigation and QR import.",
+            "body": "Authenticator v1.0.3 generates TOTP codes locally and supports Android 6.0 / API 23 or newer. The interface supports D-pad and keyboard navigation. Accounts can be entered manually or imported from a QR image or camera scan. The app also includes backup options and a GitHub update checker.\n\nThe source describes encrypted local storage; this is an upstream claim, not an independent security audit.\n\nThe code is GPL-3.0. A mirrored distribution must retain its exact corresponding source and license, along with the Apache-2.0 notices for the ZXing 3.5.3 QR dependency.",
+            "deviceId": "",
+            "url": "https://github.com/flipphoneguy/totp_app/blob/c03b0334652b51908ea5b1898acb0a17262afce8/README.md",
+            "source": "flipphoneguy/totp_app",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "GPL-3.0",
+            "notes": "Reviewed source snapshot: c03b0334652b51908ea5b1898acb0a17262afce8. License: https://github.com/flipphoneguy/totp_app/blob/c03b0334652b51908ea5b1898acb0a17262afce8/LICENSE",
+            "deviceIds": []
+        },
+        {
+            "id": "project-mtk-identifier-tools",
+            "title": "MTK IMEI Switcheroo",
+            "section": "tools",
+            "summary": "Advanced rooted MediaTek utility with exact device requirements.",
+            "body": "This rooted MediaTek utility maintains IMEI, Bluetooth and Wi-Fi identifiers in NVRAM. The author reports testing on single-SIM DuoQin F21 Pro, dual-SIM DuoQin F25, Lom S9 and dual-SIM Tiq M5 / MT6761. It is not a universal MediaTek compatibility claim.\n\nUse the documented device checks, backup and restore workflow. Retain the author’s jurisdiction notice before using identifier-changing features.\n\nThe application credits alltechdev for the original tools and research, bkerler/mtkclient for key derivation, and the referenced modem sources. Its GPL-3.0 source and attribution must accompany a mirrored APK.",
+            "deviceId": "f21-pro",
+            "url": "https://github.com/flipphoneguy/mtk-imei-switcheroo-app/blob/b9bba90851a5d28370ade279a300475589ab2491/README.md",
+            "source": "flipphoneguy/mtk-imei-switcheroo-app",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "GPL-3.0",
+            "notes": "Reviewed source snapshot: b9bba90851a5d28370ade279a300475589ab2491. License: https://github.com/flipphoneguy/mtk-imei-switcheroo-app/blob/b9bba90851a5d28370ade279a300475589ab2491/LICENSE",
+            "deviceIds": [
+                "f21-pro",
+                "tiq-mini-m5"
+            ]
+        },
+        {
+            "id": "project-kyocera-e4810-twrp",
+            "title": "Kyocera E4810 TWRP device tree",
+            "section": "guides",
+            "summary": "Source configuration and build notes for the E4810 recovery project.",
+            "body": "This repository contains a TWRP device tree for the Kyocera E4810 / DuraXV Extreme. It publishes no release image. A device tree is source configuration, not a ready-to-flash recovery download.\n\nThe project requires an already unlocked bootloader and a modified TWRP fork for touchless navigation. Follow its exact build environment and manifest references. The author reports successful recovery entry through ADB and warns against flashing while userdata is pending format after a bootloader lock or unlock.\n\nThe source is AGPL-3.0; keep its license and attribution when redistributing it.",
+            "deviceId": "kyocera-e4810",
+            "url": "https://github.com/5E7EN/twrp_e4810/blob/643eeffff9414a15e9943807c44c2450c274d60e/README.md",
+            "source": "5E7EN/twrp_e4810",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "AGPL-3.0",
+            "notes": "Reviewed source snapshot: 643eeffff9414a15e9943807c44c2450c274d60e. License: https://github.com/5E7EN/twrp_e4810/blob/643eeffff9414a15e9943807c44c2450c274d60e/LICENSE",
+            "deviceIds": [
+                "kyocera-e4810"
+            ]
+        },
+        {
+            "id": "project-qin-doov-guide",
+            "title": "Qin / Doov flashing and recovery",
+            "section": "guides",
+            "summary": "Model-specific overview of backups, flashing and recovery documentation.",
+            "body": "The guide covers backup, bootloader preparation, flashing and recovery for Qin and Doov phones. Guide compatibility is separate from support for a particular ROM.\n\nIts supported list includes Qin F21 Pro, most F22 Pro variants, Doov R77 / R77 Pro and R17 Pro. F25 Pro, R70 Pro and Tiq M5 / M5s are listed without official support. Qin F22 non-Pro is not supported by DumberOS; certain F21 and F22 Pro revisions also have exceptions.\n\nKeep a complete device backup and check the exact variant. The repository has no releases or declared license.",
+            "deviceId": "f21-pro",
+            "url": "https://github.com/xsmh/qin-doov-hacking/blob/96c5d0c7540f5bfa4f119ef08b86e57d57764b72/README.md",
+            "source": "xsmh/qin-doov-hacking",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "Not specified",
+            "notes": "Reviewed source snapshot: 96c5d0c7540f5bfa4f119ef08b86e57d57764b72.",
+            "deviceIds": [
+                "f21-pro",
+                "tiq-mini-m5"
+            ]
+        },
+        {
+            "id": "project-kyocera-diag",
+            "title": "Kyocera Diag Interface",
+            "section": "tools",
+            "summary": "Desktop source tool for Kyocera ADB and diagnostic access.",
+            "body": "Kyocera Diag Interface is a Python desktop GUI for device inspection and diagnostic operations. The author reports testing on E4610 and E4810, and separately on C7642 running Android 5.1.1. Other models are unverified.\n\nLinux setup requires Python, tkinter, ADB and sg3-utils. Windows support is experimental and includes additional USB driver setup. Release v0.2.0 has no prebuilt download assets; the source remains the distribution.\n\nPreserve the author’s warning that writes to protected partitions with a locked bootloader can damage the device. Credits include 5E7EN and LeoBuskin; the source is AGPL-3.0.",
+            "deviceId": "kyocera-e4810",
+            "url": "https://github.com/5E7EN/Kyocera-Diag-Interface/blob/a11dda729913e4258c74c53bcfaf318e43287754/README.md",
+            "source": "5E7EN/Kyocera-Diag-Interface",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "AGPL-3.0",
+            "notes": "Reviewed source snapshot: a11dda729913e4258c74c53bcfaf318e43287754. License: https://github.com/5E7EN/Kyocera-Diag-Interface/blob/a11dda729913e4258c74c53bcfaf318e43287754/LICENSE",
+            "deviceIds": [
+                "kyocera-e4810"
+            ]
+        },
+        {
+            "id": "project-sonim-xp5s-root",
+            "title": "Sonim XP5s root project",
+            "section": "guides",
+            "summary": "Source-specific root and recovery notes for XP5800.",
+            "body": "The project documents the Sonim XP5800 / XP5s. It publishes GPL-3.0 source and has no APK in its GitHub Releases. The source discusses XP3800 as potential future work. Use this record to identify project scope and attribution. For an upstream APK installer on supported Sonim devices, see Device Owner App in the JHub tools catalog.",
+            "deviceId": "sonim-xp5s",
+            "url": "https://github.com/flipphoneguy/root_sonim_xp5s/blob/69228cebc34d0e90d42e7d716bf82fcc1add5772/README.md",
+            "source": "flipphoneguy/root_sonim_xp5s",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "GPL-3.0",
+            "notes": "Reviewed source snapshot: 69228cebc34d0e90d42e7d716bf82fcc1add5772. License: https://github.com/flipphoneguy/root_sonim_xp5s/blob/69228cebc34d0e90d42e7d716bf82fcc1add5772/LICENSE",
+            "deviceIds": [
+                "sonim-xp5s"
+            ]
+        },
+        {
+            "id": "project-device-owner",
+            "title": "Device Owner App for Sonim",
+            "section": "tools",
+            "summary": "Local APK/XAPK installation through Device Owner or Dhizuku.",
+            "body": "Device Owner App targets Sonim XP5800 and XP3800 running Android 8.1. It installs APK and XAPK files locally using Device Owner privileges, or an existing Dhizuku grant. Initial ADB installation and the documented provisioning steps are still required.\n\nThe source notes Sonim SIM and account restrictions during setup. Keep those prerequisites when following the installation guide.\n\nRelease v2.0.0 is GPL-3.0. Before mirroring it, pair the exact source revision with the APK and review the bundled dhizuku-api.jar dependency’s matching source and notices.",
+            "deviceId": "sonim-xp5s",
+            "url": "https://github.com/flipphoneguy/DeviceOwnerProject/blob/7a24ea646a843041a62f6eb9b3c36c6f0037d970/README.md",
+            "source": "flipphoneguy/DeviceOwnerProject",
+            "downloadUrl": "",
+            "sha256": "",
+            "bytes": 0,
+            "downloadParts": [],
+            "license": "GPL-3.0",
+            "notes": "Reviewed source snapshot: 7a24ea646a843041a62f6eb9b3c36c6f0037d970. License: https://github.com/flipphoneguy/DeviceOwnerProject/blob/7a24ea646a843041a62f6eb9b3c36c6f0037d970/LICENSE",
+            "deviceIds": [
+                "sonim-xp5s"
+            ]
+        }
+    ]
 }
