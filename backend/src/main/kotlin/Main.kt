@@ -10,11 +10,13 @@ import kotlinx.serialization.json.Json
 import java.io.File
 
 val catalogJson=Json { ignoreUnknownKeys=true;prettyPrint=true;encodeDefaults=true }
+fun loadBaseCatalog(path:String = System.getenv("CATALOG_PATH")?:"data/catalog.json"):Catalog = loadSectionEntries(catalogJson.decodeFromString<Catalog>(File(path).readText()))
 fun loadCatalog(path:String = System.getenv("CATALOG_PATH")?:"data/catalog.json"):Catalog {
-    val catalog = loadSectionEntries(catalogJson.decodeFromString<Catalog>(File(path).readText()))
+    val catalog = loadBaseCatalog(path)
     val mirrors = File("data/firmware-mirrors.json")
     val withFirmware = if (mirrors.exists()) applyFirmwareMirrors(catalog, catalogJson.decodeFromString<FirmwareMirrorIndex>(mirrors.readText()).assets) else catalog
-    return mergeContributions(mergeCommunityApps(withFirmware))
+    val sources = mergeProjectDownloads(mergeProjectSources(mergeDriveArchive(mergeCommunityApps(withFirmware))))
+    return mergeContentSubmissions(mergeContributions(sources))
 }
 fun Application.module(catalog:Catalog = loadCatalog()) {
     install(ContentNegotiation){json(catalogJson)}
@@ -34,6 +36,9 @@ fun Application.module(catalog:Catalog = loadCatalog()) {
     }
 }
 fun main(args:Array<String>){
+    if("--mcp" in args){runCatalogMcp();return}
+    if("--check-links" in args){checkSourceLinks();return}
+    if("--mirror-drive" in args){mirrorDriveArchive();return}
     if("--sync-community" in args){syncCommunityApps();return}
     if("--mirror-community" in args){mirrorCommunityApps();return}
     if("--mirror-contributions" in args){mirrorContributions();return}
@@ -41,6 +46,6 @@ fun main(args:Array<String>){
     if("--mirror-releases" in args){mirrorReleaseAssets();return}
     if("--sync" in args){syncCatalog();return}
     if("--mirror" in args){mirrorApps();return}
-    if("--export" in args){val output=File("frontend/src/jsMain/resources/catalog.json");output.parentFile.mkdirs();output.writeText(catalogJson.encodeToString(Catalog.serializer(),loadCatalog()));println("Exported catalog for the cookie-free static site.");return}
+    if("--export" in args){val output=File("frontend/src/jsMain/resources/catalog.json");output.parentFile.mkdirs();val catalog=loadCatalog();output.writeText(catalogJson.encodeToString(Catalog.serializer(),catalog));exportAgentDocuments(catalog);File("data/link-health.json").takeIf{it.exists()}?.copyTo(File(output.parentFile,"link-health.json"),overwrite=true);println("Exported public catalog and agent documents.");return}
     embeddedServer(Netty,port=(System.getenv("PORT")?:"8080").toInt(),host="0.0.0.0"){module()}.start(wait=true)
 }

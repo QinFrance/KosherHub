@@ -20,6 +20,12 @@ tasks.register<JavaExec>("validateAppIssue") {
     classpath = sourceSets["main"].runtimeClasspath
     workingDir = rootProject.projectDir
 }
+tasks.register<JavaExec>("reviewContentIssue") {
+    dependsOn("classes")
+    mainClass.set("ContentIssuesKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+}
 tasks.register<JavaExec>("exportCatalog") {
     dependsOn("classes")
     mainClass.set("MainKt")
@@ -27,6 +33,6 @@ tasks.register<JavaExec>("exportCatalog") {
     args("--export")
     workingDir = rootProject.projectDir
     inputs.file(rootProject.file("data/catalog.json"))
-    inputs.files(rootProject.fileTree("data") { include("sections.json", "firmware-mirrors.json", "community-apps.json", "community-mirrors.json", "contribution-mirrors.json", "contributions/*.json") })
+    inputs.files(rootProject.fileTree("data") { include("sections.json", "firmware-mirrors.json", "community-apps.json", "community-mirrors.json", "contribution-mirrors.json", "contributions/*.json", "dietdroid-drive.json", "dietdroid-drive-mirrors.json", "projects.json", "project-downloads.json", "content-submissions/*.json", "link-health.json") })
     outputs.file(rootProject.file("frontend/src/jsMain/resources/catalog.json"))
 }

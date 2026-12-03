@@ -1,0 +1,59 @@
+name: Mirror DietDroid Drive archive
+# Optional manual backup only. Public catalog entries use their original sources by default.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dietdroid-drive-archive
+  cancel-in-progress: false
+jobs:
+  mirror:
+    if: github.repository == 'QinFrance/KosherHub'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Validate archive ingestion, boundaries and reconstruction
+        run: gradle :backend:test --no-daemon --console=plain
+      - name: Optional backup of reviewed files with verified checkpoints
+        id: mirror
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: gradle :backend:run --args='--mirror-drive' --no-daemon --console=plain
+      - name: Save verified archive index, including partial results
+        if: always()
+        run: |
+          if [ ! -f data/dietdroid-drive-mirrors.json ]; then exit 0; fi
+          git config user.name 'jhub-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/dietdroid-drive-mirrors.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Checkpoint verified DietDroid Drive mirrors [skip ci]'
+            pushed=false
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin main; then pushed=true; break; fi
+            done
+            if [ "$pushed" != true ]; then exit 1; fi
+          fi
+      - name: Retain verified transfer checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dietdroid-drive-checkpoint
+          path: data/dietdroid-drive-mirrors.json
+          if-no-files-found: ignore
+          retention-days: 14

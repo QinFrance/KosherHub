@@ -1,0 +1,21 @@
+name: Suggest a website improvement
+description: Report a site problem or suggest a change to JHub.
+title: '[Site] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This opens a discussion for maintainers. It does not automatically change or deploy website code.
+        For catalog content, use the phone, app, ROM or batch form. Do not post private information or credentials.
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Describe the current behavior and the improvement you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Details
+      description: Relevant page URL, browser, phone, screenshots or steps to reproduce, if useful.

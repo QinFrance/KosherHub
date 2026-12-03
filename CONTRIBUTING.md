@@ -1,6 +1,39 @@
-# Contribute an app or ROM
+# Contribute to JHub
 
-Use **Contribute** on [JHub](https://qinfrance.github.io/KosherHub/#contribute), or open an [app proposal](https://github.com/QinFrance/KosherHub/issues/new?template=app.yml) or [ROM proposal](https://github.com/QinFrance/KosherHub/issues/new?template=rom.yml). A GitHub account is required to submit; browsing and downloading from JHub require no account.
+Open [Contribute](https://hub.jtechforums.org/#contribute) or choose a [GitHub issue form](https://github.com/QinFrance/KosherHub/issues/new/choose). Browsing is public. Submitting needs a GitHub account.
+
+- Use **Phone** to add or update a single model. Include its ID, name, brand, subtitle, icon and official source.
+- Use **Batch** to propose up to 100 phone, app, ROM, guide and tool changes in one issue. You can ask your agent to prepare the JSON below and review it before posting.
+- Use **Website improvement** for site feedback or improvements. Code contributions can go through pull requests.
+
+One valid batch produces one review. The maintainer approves it by merging. Batch listings use the original source links, and ROM rows can appear on the first build at least 24 hours after the proposal was prepared. GitHub posts the review link on the issue. Keep personal details and credentials out of public proposals.
+
+## Batch JSON
+
+Each row takes `action` (`add` by default or `update`). Use lowercase stable IDs and public HTTPS sources. For an update, use the existing ID or, for a device resource, its exact original `replacesUrl` and existing section. Leave unused arrays empty.
+
+| Array | Fields |
+|---|---|
+| `phones` | `id`, `name`, `brand`, `subtitle`, `icon`, `sourceUrl`. Icons are `phone`, `bar`, `flip`, `touch`, `rugged`. |
+| `apps` | `id`, `name`, `summary`, `category`, `version`, `downloadUrl`, `sourceUrl`, `license`, `compatibility`, `installation`. |
+| `resources` | `deviceId`, `title`, `section` (`roms`, `guides`, `tools`), `url`, `sourceUrl`, `license`, `notes`. Add `replacesUrl` for updates. |
+| `entries` | `id`, `title`, `section` (`guides`, `tools`), `summary`, `body`, `deviceIds`, `sourceUrl`, `license`. |
+
+```json
+{
+  "schemaVersion": 1,
+  "phones": [],
+  "apps": [],
+  "resources": [],
+  "entries": []
+}
+```
+
+Paste the completed object into **Batch JSON**. Supply the exact variant and compatibility notes for firmware. A missing required field or conflicting ID sends the whole batch back for correction. Review the latest issue revision and its single record under `data/content-submissions/` before merging.
+
+## Individual file proposals for JHub hosting
+
+The [app](https://github.com/QinFrance/KosherHub/issues/new?template=app.yml) and [ROM](https://github.com/QinFrance/KosherHub/issues/new?template=rom.yml) forms also support review for hosting a single approved release file. ROM transfers wait at least 24 hours after the proposal is prepared.
 
 Provide an exact file from a public GitHub release, its version, source, redistribution terms, compatibility and installation instructions. For updates, identify the existing app ID or the exact device ID and original ROM URL. App detail and ROM detail pages can prefill these identifiers. The form's request type must still be selected.
 

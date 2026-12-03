@@ -43,6 +43,7 @@ fun deviceFormLabel(form: String): String = when (form.lowercase()) {
     "flip" -> "Flip phone"
     "touch", "touchscreen" -> "Touchscreen"
     "qwerty" -> "QWERTY"
+    "rugged" -> "Rugged phone"
     else -> "Phone"
 }
 
@@ -103,14 +104,23 @@ fun DeviceVisual(device: Device, modifier: Modifier = Modifier, featured: Boolea
         } else {
             val body = colors.primary
             val screen = colors.primaryContainer
+            val style = device.icon.ifBlank { device.form }
             Canvas(Modifier.fillMaxSize().padding(20.dp).semantics { contentDescription = label }) {
                 val height = minOf(size.height, size.width * 1.65f)
                 val width = height * 0.56f
                 val left = (size.width - width) / 2f
                 val top = (size.height - height) / 2f
-                drawRoundRect(body, Offset(left, top), Size(width, height), CornerRadius(width * 0.14f))
-                drawRoundRect(screen, Offset(left + width * 0.1f, top + height * 0.13f), Size(width * 0.8f, height * 0.68f), CornerRadius(width * 0.05f))
-                drawCircle(screen, width * 0.045f, Offset(size.width / 2f, top + height * 0.9f))
+                val keypad = style in setOf("bar", "flip", "rugged")
+                val radius = width * if (style == "rugged") 0.07f else 0.14f
+                drawRoundRect(body, Offset(left, top), Size(width, height), CornerRadius(radius))
+                drawRoundRect(screen, Offset(left + width * 0.1f, top + height * 0.10f), Size(width * 0.8f, height * if (keypad) 0.35f else 0.72f), CornerRadius(width * 0.05f))
+                if (keypad) {
+                    if (style == "flip") drawRect(screen.copy(alpha = 0.55f), Offset(left, top + height * 0.48f), Size(width, height * 0.025f))
+                    drawCircle(screen, width * 0.07f, Offset(size.width / 2f, top + height * 0.57f))
+                    repeat(4) { row -> repeat(3) { column ->
+                        drawRoundRect(screen, Offset(left + width * (0.17f + column * 0.24f), top + height * (0.66f + row * 0.07f)), Size(width * 0.16f, height * 0.033f), CornerRadius(width * 0.035f))
+                    } }
+                } else drawCircle(screen, width * 0.045f, Offset(size.width / 2f, top + height * 0.9f))
             }
         }
     }

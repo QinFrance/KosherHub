@@ -60,7 +60,7 @@ private fun checkedArchive(url: String, expectedSha: String, cache: File): ByteA
 }
 
 fun mirrorApps() {
-    val catalog = loadCatalog()
+    val catalog = loadBaseCatalog()
     val registry = sources().associateBy { it.id }
     val root = File("frontend/src/jsMain/resources/downloads").apply { mkdirs() }
     val apps = catalog.apps.map { app ->

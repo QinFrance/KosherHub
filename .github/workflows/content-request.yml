@@ -1,0 +1,36 @@
+name: Review catalog content issues
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: content-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'QinFrance/KosherHub' && github.event.issue.state == 'open' && (startsWith(github.event.issue.title, '[Batch]') || startsWith(github.event.issue.title, '[Phone]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Test atomic catalog validation and cooldown
+        run: gradle :backend:test --no-daemon --console=plain
+      - name: Prepare one reviewed content proposal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: gradle :backend:reviewContentIssue --no-daemon --console=plain

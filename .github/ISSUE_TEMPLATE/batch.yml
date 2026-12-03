@@ -1,0 +1,28 @@
+name: Submit several catalog changes
+description: Propose phones, apps, ROMs, guides and tools together in one reviewed batch.
+title: '[Batch] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit one JSON object with schemaVersion: 1 and arrays named phones, apps, resources and entries.
+        Up to 100 changes are checked together. A maintainer reviews one proposal; nothing is automatically merged or hosted.
+        ROM resources wait 24 hours after the proposal is prepared. Other approved content can appear after merge.
+        Phone entries require an ID, name, brand, subtitle, built-in icon and public source URL.
+        See CONTRIBUTING.md for the fields and examples. Issues are public: do not include private information or credentials.
+  - type: textarea
+    id: batch
+    attributes:
+      label: Batch JSON
+      description: Complete JSON only. Use action add or update on each entry. Unknown fields, duplicate identities and incomplete phones reject the entire batch.
+      render: json
+      placeholder: |
+        {
+          "schemaVersion": 1,
+          "phones": [],
+          "apps": [],
+          "resources": [],
+          "entries": []
+        }
+    validations:
+      required: true

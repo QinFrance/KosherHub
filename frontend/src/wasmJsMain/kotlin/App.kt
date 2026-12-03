@@ -29,6 +29,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -61,6 +63,10 @@ private const val repository = "https://github.com/QinFrance/KosherHub"
 private val json = Json { ignoreUnknownKeys = true }
 private val sections = listOf("phones", "roms", "guides", "tools")
 private val appReturnSections = mutableMapOf<String,String>()
+@kotlinx.serialization.Serializable private data class SourceLinkState(val url:String,val status:String,val httpStatus:Int?=null,val checkedAt:String="",val reason:String="",val finalUrl:String="")
+@kotlinx.serialization.Serializable private data class SourceLinkSnapshot(val updated:String="",val results:List<SourceLinkState> = emptyList())
+private val sourceLinkStates = mutableStateMapOf<String,SourceLinkState>()
+private fun Resource.hosted() = mirrorUrl.isNotBlank() || downloadParts.isNotEmpty()
 private data class Route(val section: String = "home", val id: String = "", val resource: Int? = null, val entry: Boolean = false) {
     val hash: String get() = buildString {
         append("#"); append(section)
@@ -83,7 +89,7 @@ private fun go(route: Route) {
 }
 private fun activeSection(section: String) = if(section=="apps") "tools" else section
 private fun open(url: String) {
-    if (url.startsWith("https://") || url.startsWith("downloads/")) window.open(url, "_blank", "noopener,noreferrer")
+    if (url.startsWith("https://") || url.startsWith("downloads/") || url in setOf("llms.txt","agents.json","index.md","phones.md","roms.md","apps.md","guides.md","tools.md")) window.open(url, "_blank", "noopener,noreferrer")
 }
 private fun queryValue(value:String):String = buildString {
     value.encodeToByteArray().forEach { byte ->
@@ -174,6 +180,13 @@ fun startCatalog() {
             val response=window.fetch("catalog.json").await<org.w3c.fetch.Response>()
             check(response.ok)
             catalog=json.decodeFromString<Catalog>(response.text().await<kotlin.js.JsString>().toString())
+            try {
+                val health=window.fetch("link-health.json").await<org.w3c.fetch.Response>()
+                if(health.ok) {
+                    val snapshot=json.decodeFromString<SourceLinkSnapshot>(health.text().await<kotlin.js.JsString>().toString())
+                    sourceLinkStates.clear();sourceLinkStates.putAll(snapshot.results.associateBy {it.url})
+                }
+            } catch (_:Exception) { /* Link checks are optional; the catalog remains usable. */ }
         } catch (_: Exception) { failed=true } finally { loading=false }
     }
     LaunchedEffect(route) { document.title = "${title(route.section)} · JHub" }
@@ -197,7 +210,7 @@ fun startCatalog() {
                                         current.entry && entry!=null -> EntryDetail(entry,catalog,compact)
                                         !current.entry && current.id.isNotEmpty() && current.section=="apps" && app!=null -> AppDetail(app, compact, { overlay="app:${app.id}" })
                                         !current.entry && current.id.isNotEmpty() && device!=null && current.resource!=null -> ResourceDetail(device, current.resource, compact)
-                                        !current.entry && current.id.isNotEmpty() && device!=null -> PhoneDetail(device, current.section, compact)
+                                        !current.entry && current.id.isNotEmpty() && device!=null -> PhoneDetail(device, current.section, compact, catalog.entries)
                                         current.id.isNotEmpty() -> EmptyState(KosherSymbols.Search, "Not found") { TextButton(onClick={go(current.parent)}) { Text("Back") } }
                                         current.section=="home" -> Home(catalog, compact)
                                         current.section=="contribute" -> Contribute(compact)
@@ -326,7 +339,7 @@ fun startCatalog() {
         item {
             Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
                 listOf("roms","guides").forEach {section ->
-                    sectionResources(catalog,section).sortedBy {if(it.resource.mirrorUrl.isNotEmpty())0 else 1}.firstOrNull()?.let {reference ->
+                    sectionResources(catalog,section).sortedBy {if(it.resource.hosted())0 else 1}.firstOrNull()?.let {reference ->
                         Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {SectionHeading(title(section),{go(Route(section))});SectionResourceTile(reference,section)}
                     }
                 }
@@ -337,30 +350,33 @@ fun startCatalog() {
             val top=catalog.apps.filter {it.status=="mirrored"}.take(2).ifEmpty{catalog.apps.take(2)}
             Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {top.forEach{AppTile(it)}}
         }
-        item { TextButton(onClick={go(Route("contribute"))}) {Glyph(KosherSymbols.Github,null,18);Spacer(Modifier.width(8.dp));Text("Suggest an app or ROM")} }
+        item { Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            TextButton(onClick={go(Route("contribute"))}) {Glyph(KosherSymbols.Github,null,18);Spacer(Modifier.width(8.dp));Text("Contribute")}
+            TextButton(onClick={open("llms.txt")}) {Glyph(KosherSymbols.Code,null,18);Spacer(Modifier.width(8.dp));Text("For agents")}
+        } }
     }
 }
 
 @Composable private fun Contribute(compact:Boolean) {
     DetailLayout(compact) {
         IconTile(KosherSymbols.Github,56)
-        Text("Add something useful.",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
-        Text("Propose an app, a ROM, or an update through GitHub.",style=MaterialTheme.typography.bodyLarge)
-        val options=listOf(Triple("app","App",KosherSymbols.Apps),Triple("rom","ROM",KosherSymbols.Firmware))
-        options.forEach { (template,label,icon) ->
-            Card(onClick={open("$repository/issues/new?template=$template.yml")},shape=RoundedCornerShape(24.dp),modifier=Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
-                Row(Modifier.padding(22.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
-                    Glyph(icon,null,28,MaterialTheme.colorScheme.onPrimaryContainer)
-                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
-                        Text("Submit $label",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onPrimaryContainer)
-                        Text("New file or update",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+        Text("Make JHub better.",style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
+        Text("Add a phone, share resources, or improve the site.",style=MaterialTheme.typography.bodyLarge)
+        val options=listOf(Triple("phone","Phone",KosherSymbols.Phone),Triple("batch","Apps & ROMs",KosherSymbols.Apps),Triple("batch","Guides & tools",KosherSymbols.Document),Triple("site-improvement","Website",KosherSymbols.Code))
+        options.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) { row.forEach { (template,label,icon) ->
+                Card(onClick={open("$repository/issues/new?template=$template.yml")},shape=RoundedCornerShape(24.dp),modifier=Modifier.weight(1f),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.primaryContainer)) {
+                    Column(Modifier.padding(20.dp).heightIn(min=94.dp),verticalArrangement=Arrangement.SpaceBetween) {
+                        Glyph(icon,null,28,MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text(label,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onPrimaryContainer)
                     }
-                    Glyph(KosherSymbols.External,"Opens GitHub",18,MaterialTheme.colorScheme.onPrimaryContainer)
                 }
-            }
+            } }
         }
-        Text("Submit → automatic checks → maintainer review → hosted here.",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Several additions? Send one batch, or ask your agent to prepare the issue.",style=MaterialTheme.typography.bodyMedium)
+        Text("Automatic checks → maintainer approval → publication. ROM additions also have a 24-hour waiting period.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         Text("A GitHub account is needed to submit. Browsing and downloading stay open to everyone.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(onClick={open("$repository/blob/main/CONTRIBUTING.md")}) {Glyph(KosherSymbols.Code,null,18);Spacer(Modifier.width(8.dp));Text("Contribution guide & batch format")}
         TextButton(onClick={open("$repository/issues")}) {Glyph(KosherSymbols.Github,null,18);Spacer(Modifier.width(8.dp));Text("Track proposals")}
     }
 }
@@ -395,8 +411,13 @@ fun startCatalog() {
             val apps=sectionApps(catalog,section).filter {
                 section!="tools" || filter!="downloads"
             }.filter { (filter!="hosted"||it.status=="mirrored")&&(filter!="cfop"||it.id.startsWith("cfop-"))&&(filter!="jtech"||it.source=="JTech Forums")&&(it.name+it.category).contains(query,true) }
-            val resources=if(section=="apps"||(section=="tools"&&filter=="apps"))emptyList() else sectionResources(catalog,section).filter {(filter!="hosted"||it.resource.mirrorUrl.isNotEmpty())&&(it.device.name+it.resource.title).contains(query,true)}
-            val entries=if(section=="apps"||(section=="tools"&&filter in listOf("apps","downloads","hosted")))emptyList() else sectionEntries(catalog,section).filter {(it.title+it.summary+it.body).contains(query,true)}
+            val resources=if(section=="apps"||(section=="tools"&&filter=="apps"))emptyList() else sectionResources(catalog,section).filter {(filter!="hosted"||it.resource.hosted())&&(it.device.name+it.resource.title).contains(query,true)}
+            val entries=if(section=="apps"||(section=="tools"&&filter=="apps"))emptyList() else sectionEntries(catalog,section).filter { entry ->
+                val hasDownload = entry.downloadUrl.isNotBlank() || entry.downloadParts.isNotEmpty()
+                val hosted = entry.downloadParts.isNotEmpty() || entry.downloadUrl.startsWith("$repository/releases/download/") || entry.downloadUrl.startsWith("downloads/")
+                val matchesFilter = section!="tools" || when(filter) { "downloads" -> hasDownload; "hosted" -> hosted; else -> true }
+                matchesFilter && (entry.title+entry.summary+entry.body).contains(query,true)
+            }
             if(apps.isEmpty()&&resources.isEmpty()&&entries.isEmpty()) {
                 EmptyState(symbol(section),if(query.isNotEmpty()||filter!="all")"No results" else when(section){"filters"->"No filters yet";"reviews"->"No reviews yet";else->"No content yet"})
             } else LazyVerticalGrid(state=gridState,columns=GridCells.Adaptive(if(compact)300.dp else 330.dp),contentPadding=PaddingValues(bottom=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp),horizontalArrangement=Arrangement.spacedBy(16.dp)) {
@@ -412,7 +433,7 @@ fun startCatalog() {
         Row(Modifier.padding(18.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {
             IconTile(symbol(section))
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(5.dp)) {Text(reference.resource.title,style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,maxLines=2,overflow=TextOverflow.Ellipsis);Text(reference.device.name,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
-            Glyph(if(reference.resource.mirrorUrl.isNotEmpty())KosherSymbols.Download else KosherSymbols.Chevron,null,20,MaterialTheme.colorScheme.primary)
+            Glyph(if(reference.resource.hosted())KosherSymbols.Download else KosherSymbols.Chevron,null,20,MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -429,8 +450,12 @@ fun startCatalog() {
         Text(entry.title,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
         if(entry.summary.isNotEmpty())Text(entry.summary,style=MaterialTheme.typography.bodyLarge)
         if(entry.body.isNotEmpty())SelectionContainer{Text(entry.body)}
-        catalog.devices.find{it.id==entry.deviceId}?.let{device->FilledTonalButton(onClick={go(Route("phones",device.id))}){Glyph(KosherSymbols.Phone,null);Spacer(Modifier.width(8.dp));Text(device.name)}}
-        if(entry.url.isNotEmpty())TextButton(onClick={open(entry.url)}){Glyph(KosherSymbols.External,null);Spacer(Modifier.width(8.dp));Text("Website")}
+        if(entry.downloadUrl.isNotBlank() || entry.downloadParts.isNotEmpty()) DownloadBlock(entry.title,entry.downloadUrl,entry.bytes,entry.sha256,entry.downloadParts)
+        (entry.deviceIds+entry.deviceId).filter(String::isNotBlank).distinct().forEach { id ->catalog.devices.find{it.id==id}?.let{device->FilledTonalButton(onClick={go(Route("phones",device.id))}){Glyph(KosherSymbols.Phone,null);Spacer(Modifier.width(8.dp));Text(device.name)}} }
+        SourceStatus(entry.downloadUrl.ifBlank{entry.url})
+        if(entry.license.isNotBlank())Text(entry.license,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(entry.notes.isNotBlank() && entry.notes!=entry.body)Text(entry.notes,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(entry.url.isNotEmpty())TextButton(onClick={open(entry.url)}){Glyph(KosherSymbols.External,null);Spacer(Modifier.width(8.dp));Text("Original source")}
         if(entry.source.isNotEmpty())Text(entry.source,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -538,7 +563,7 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
         Column(Modifier.fillMaxWidth().padding(start=16.dp,end=16.dp,top=10.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
             Text(device.brand.uppercase(),style=MaterialTheme.typography.labelSmall,letterSpacing=1.2.sp,color=MaterialTheme.colorScheme.onSurfaceVariant)
             Text(deviceLabel(device),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold,maxLines=2,overflow=TextOverflow.Ellipsis,modifier=Modifier.heightIn(min=48.dp))
-            if(deviceVariant(device).isNotBlank())Text(deviceVariant(device),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+            if(deviceVariant(device).isNotBlank() || device.subtitle.isNotBlank())Text(deviceVariant(device).ifBlank{device.subtitle},style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant,maxLines=2,overflow=TextOverflow.Ellipsis)
             Row(Modifier.fillMaxWidth().padding(top=3.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween) {
                 PhoneCounts(device)
                 Surface(shape=RoundedCornerShape(50),color=MaterialTheme.colorScheme.surfaceContainerHigh,modifier=Modifier.size(29.dp)) {Box(contentAlignment=Alignment.Center){Glyph(KosherSymbols.Chevron,null,18,MaterialTheme.colorScheme.primary)}}
@@ -573,6 +598,7 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {Meta(app.version.ifBlank{"Release"});Meta(if(app.status=="mirrored")"Hosted" else "Community");if(app.bytes>0)Meta("${kotlin.math.round(app.bytes / 100_000.0) / 10} MB")}
         if(app.downloadUrl.isNotEmpty()) Button(onClick={open(app.downloadUrl)},contentPadding=PaddingValues(horizontal=24.dp,vertical=16.dp),shape=RoundedCornerShape(20.dp)) {Glyph(KosherSymbols.Download,null);Spacer(Modifier.width(10.dp));Text(if(app.downloadKind=="zip")"Download ZIP" else "Download APK");if(app.status!="mirrored"){Spacer(Modifier.width(10.dp));Glyph(KosherSymbols.External,null,16)}}
         if(app.status!="mirrored") Text(if(app.downloadUrl.isEmpty())"File not hosted yet" else "Hosted by ${if(app.id.startsWith("cfop-"))"CFOP" else "the original project"}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        SourceStatus(app.originalDownloadUrl.ifBlank{app.downloadUrl})
         Text(app.description,style=MaterialTheme.typography.bodyLarge)
         if(app.source in setOf("JTech Forums","GitHub contributions") && app.notes.isNotBlank()) {
             var expanded by remember(app.id) { mutableStateOf(false) }
@@ -585,19 +611,21 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
         Text("Check device compatibility and permissions before installing.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
-@Composable private fun PhoneDetail(device:Device,section:String,compact:Boolean) {
+@Composable private fun PhoneDetail(device:Device,section:String,compact:Boolean,entries:List<ContentEntry>) {
     DetailLayout(compact) {
         DeviceVisual(device,Modifier.fillMaxWidth().height(if(compact)260.dp else 320.dp),featured=device.id=="f21-pro")
         Text(device.brand.uppercase(),color=MaterialTheme.colorScheme.onSurfaceVariant,style=MaterialTheme.typography.labelMedium,letterSpacing=1.3.sp)
         Text(deviceLabel(device),style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
         Text(listOf(deviceVariant(device),if(section!="phones")title(section) else deviceFormLabel(device)).filter{it.isNotBlank()}.joinToString(" · "),color=MaterialTheme.colorScheme.onSurfaceVariant)
+        if(device.subtitle.isNotBlank())Text(device.subtitle,style=MaterialTheme.typography.titleMedium)
         if(section=="phones")Text(device.description,style=MaterialTheme.typography.bodyLarge)
         val resources=device.resources.withIndex().filter{section=="phones"||resourceSection(it.value)?.key==section}
         resources.forEach{(index,r)->
-            Card(onClick={go(Route(section,device.id,index))},shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow),modifier=Modifier.fillMaxWidth()) {Row(Modifier.padding(18.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {Glyph(symbol(resourceSection(r)?.key ?: "guides"),null);Column(Modifier.weight(1f)){Text(r.title,fontWeight=FontWeight.Medium);Text(if(r.mirrorUrl.isNotEmpty())"Hosted" else title(resourceSection(r)?.key ?: "guides"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)};Glyph(KosherSymbols.Chevron,null,20)}}
+            Card(onClick={go(Route(section,device.id,index))},shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surfaceContainerLow),modifier=Modifier.fillMaxWidth()) {Row(Modifier.padding(18.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {Glyph(symbol(resourceSection(r)?.key ?: "guides"),null);Column(Modifier.weight(1f)){Text(r.title,fontWeight=FontWeight.Medium);Text(if(r.hosted())"Hosted" else title(resourceSection(r)?.key ?: "guides"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)};Glyph(KosherSymbols.Chevron,null,20)}}
         }
         if(resources.isEmpty())Text("No files yet.",color=MaterialTheme.colorScheme.onSurfaceVariant)
-        if(section in listOf("phones","roms"))TextButton(onClick={open(contributionUrl("rom","device" to device.id))}) {Glyph(KosherSymbols.Github,null,18);Spacer(Modifier.width(8.dp));Text("Submit a ROM")}
+        entries.filter { (it.deviceIds+it.deviceId).contains(device.id) && (section=="phones" || it.section==section) }.forEach { EntryTile(it) }
+        TextButton(onClick={go(Route("contribute"))}) {Glyph(KosherSymbols.Github,null,18);Spacer(Modifier.width(8.dp));Text("Add or update a resource")}
         if(section=="roms")Text("Match the exact model. Back up before flashing.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -609,9 +637,9 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
         Glyph(symbol(section),null,44,MaterialTheme.colorScheme.primary)
         Text(r.title,style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
         Text(device.name,color=MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){Meta(title(section));Meta(if(r.mirrorUrl.isNotEmpty())"Hosted" else "Source reference")}
-        Button(onClick={open(r.mirrorUrl.ifEmpty{r.url})},shape=RoundedCornerShape(20.dp),contentPadding=PaddingValues(20.dp,16.dp)) {Glyph(if(section=="guides")KosherSymbols.Document else KosherSymbols.Download,null);Spacer(Modifier.width(10.dp));Text(if(section=="guides")"Read guide" else "Download");if(r.mirrorUrl.isEmpty()){Spacer(Modifier.width(8.dp));Glyph(KosherSymbols.External,null,16)}}
-        if(r.sha256.isNotBlank())SelectionContainer{Text("SHA-256\n${r.sha256}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){Meta(title(section));Meta(if(r.hosted())"Hosted" else "Source reference")}
+        DownloadBlock(r.title,r.mirrorUrl.ifEmpty{r.url},r.bytes,r.sha256,r.downloadParts)
+        SourceStatus(r.url)
         if(section=="roms")TextButton(onClick={open(contributionUrl("rom","device" to device.id,"existing_rom" to r.url,"name" to r.title,"title" to "[ROM] Update ${r.title}"))}) {Glyph(KosherSymbols.Github,null,18);Spacer(Modifier.width(8.dp));Text("Suggest an update")}
         Text("Source: ${r.source}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
         if(r.notes.isNotBlank())SelectionContainer{Text(r.notes,style=MaterialTheme.typography.bodyMedium)}
@@ -623,4 +651,56 @@ private fun phoneResourceCount(device:Device,section:String):Int = device.resour
     Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=800.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal=if(compact)22.dp else 36.dp,vertical=if(compact)12.dp else 26.dp),verticalArrangement=Arrangement.spacedBy(24.dp),content=body)}
 }
 @Composable private fun Meta(text:String){Surface(shape=RoundedCornerShape(10.dp),color=MaterialTheme.colorScheme.surfaceContainerHigh){Text(text,Modifier.padding(horizontal=10.dp,vertical=6.dp),style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}}
+private fun fileSize(bytes:Long):String = when {
+    bytes>=1_000_000_000 -> "${kotlin.math.round(bytes/100_000_000.0)/10} GB"
+    bytes>=1_000_000 -> "${kotlin.math.round(bytes/100_000.0)/10} MB"
+    bytes>=1_000 -> "${kotlin.math.round(bytes/100.0)/10} KB"
+    else -> "$bytes bytes"
+}
+@Composable private fun SourceStatus(url:String) {
+    val state=sourceLinkStates[url] ?: return
+    val message=when(state.status) {
+        "missing" -> "Original source not found"
+        "blocked" -> "Source blocks automated checks"
+        "needs-access" -> "Source may require access"
+        "rate-limited" -> "Source is limiting automated checks"
+        "temporary-error" -> "Source temporarily unavailable"
+        else -> return
+    }
+    Surface(shape=RoundedCornerShape(16.dp),color=MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Row(Modifier.padding(14.dp),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+            Glyph(KosherSymbols.Info,null,18,MaterialTheme.colorScheme.primary)
+            Text(message+state.checkedAt.takeIf{it.length>=10}?.let{" · ${it.take(10)}"}.orEmpty(),style=MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+@Composable private fun DownloadBlock(name:String,url:String,bytes:Long,hash:String,parts:List<DownloadPart>) {
+    if(bytes>0)Meta(fileSize(bytes))
+    if(parts.isEmpty()) {
+        if(url.isNotBlank()) {
+            val hosted=url.startsWith("downloads/") || url.startsWith("$repository/releases/download/")
+            Button(onClick={open(url)},shape=RoundedCornerShape(20.dp),contentPadding=PaddingValues(20.dp,16.dp)) {
+                Glyph(if(hosted)KosherSymbols.Download else KosherSymbols.External,null);Spacer(Modifier.width(10.dp));Text(if(hosted)"Download" else "Open original source")
+            }
+        }
+    } else {
+        Text("Download all ${parts.size} parts",style=MaterialTheme.typography.titleMedium)
+        parts.forEachIndexed { index,part ->
+            FilledTonalButton(onClick={open(part.url)},modifier=Modifier.fillMaxWidth()) {Glyph(KosherSymbols.Download,null,18);Spacer(Modifier.width(10.dp));Text("Part ${index+1} · ${fileSize(part.bytes)}")}
+        }
+        var windows by remember(name){mutableStateOf(false)}
+        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected=!windows,onClick={windows=false},label={Text("macOS / Linux")})
+            FilterChip(selected=windows,onClick={windows=true},label={Text("Windows")})
+        }
+        val command=remember(name,parts,windows){runCatching{joinDownloadParts(name,parts,windows)}.getOrDefault("")}
+        Text("Place every part in one folder, then run this there to restore the original file.",style=MaterialTheme.typography.bodySmall)
+        if(command.isNotBlank()) {
+            SelectionContainer{Text(command,style=MaterialTheme.typography.bodySmall,modifier=Modifier.fillMaxWidth())}
+            val clipboard=LocalClipboardManager.current
+            TextButton(onClick={clipboard.setText(AnnotatedString(command))}) {Glyph(KosherSymbols.Code,null,18);Spacer(Modifier.width(8.dp));Text("Copy command")}
+        }
+    }
+    if(hash.isNotBlank())SelectionContainer{Text("SHA-256\n$hash",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)}
+}
 @Composable private fun EmptyState(icon:SymbolPath,label:String,action:@Composable ()->Unit={}) {Column(Modifier.fillMaxSize().padding(24.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally){Glyph(icon,null,36,MaterialTheme.colorScheme.onSurfaceVariant);Spacer(Modifier.height(16.dp));Text(label,style=MaterialTheme.typography.titleMedium);Spacer(Modifier.height(12.dp));action()}}

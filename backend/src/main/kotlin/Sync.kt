@@ -25,8 +25,8 @@ fun githubJson(url:String):JsonObject = catalogJson.parseToJsonElement(request(u
 @Serializable data class AppSource(val id:String,val repository:String,val license:String,val assetPattern:String,val mirrorApproved:Boolean=false,val attribution:String="",val version:String="",val assetName:String="",val sourceReviewVersion:String="",val binarySha256:String="",val sourceBundleUrl:String="",val sourceBundleSha256:String="",val auxiliarySources:List<ReviewedSource> = emptyList())
 fun sources():List<AppSource> = catalogJson.decodeFromString(File("data/app-sources.json").readText())
 fun syncCatalog(){
- val previous=loadCatalog();var successes=0
- val devices=previous.devices.map{device->try{
+ val previous=loadBaseCatalog();var successes=0
+ val devices=previous.devices.map{device->if(URI(device.sourceUrl).host!="dietdroid.com")return@map device;try{
    val doc=Jsoup.parse(request(device.sourceUrl).decodeToString(),device.sourceUrl);var kind="";val resources=mutableListOf<Resource>()
    for(element in doc.body().allElements){
     if(element.tagName().matches(Regex("h[1-6]"))){val heading=element.text().trim().uppercase();kind=when{heading.contains("FIRMWARE")->"firmware";heading=="APKS"||heading=="APPS"->"apps";heading.contains("GUIDE")->"guide";heading.contains("TOOLS")||heading.contains("DRIVER")->"tools";else->""}}

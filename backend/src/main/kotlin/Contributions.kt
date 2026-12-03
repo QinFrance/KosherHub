@@ -45,7 +45,8 @@ private val contributionDownloadHosts = setOf("github.com", "release-assets.gith
     val license: String,
     val redistribution: String,
     val compatibility: String,
-    val installation: String
+    val installation: String,
+    val releasesAfter: String = ""
 )
 
 @Serializable data class ContributionMirror(
@@ -89,6 +90,10 @@ internal fun validateContributionRecord(record: ContributionRecord) {
     require(record.issueUrl == "https://github.com/$CONTRIBUTION_REPOSITORY/issues/${record.issue}")
     require(contributionHashPattern.matches(record.bodySha256))
     require(record.kind in setOf("app", "rom") && record.request in setOf("add", "update"))
+    if (record.releasesAfter.isNotBlank()) {
+        require(record.kind == "rom")
+        Instant.parse(record.releasesAfter)
+    }
     require(Regex("[a-z0-9][a-z0-9._-]{0,99}").matches(record.entryId))
     val location = contributionReleaseLocation(record.downloadUrl)
     require(location.repository.equals(record.repository, true) && location.asset == record.assetName)
@@ -353,6 +358,7 @@ fun mirrorContributions() {
     records.forEach { record ->
         if (mirrors.any { it.record == record && validMirror(it) }) return@forEach
         try {
+            require(record.releasesAfter.isBlank() || !Instant.now().isBefore(Instant.parse(record.releasesAfter))) { "ROM review waiting period ends at ${record.releasesAfter}" }
             require(mirrors.filter { it.record.issue == record.issue }.all { it.record.kind == record.kind && it.record.entryId == record.entryId && it.record.deviceId == record.deviceId }) { "An existing contribution cannot change its catalog identity; use a new issue" }
             mirrors += mirrorContribution(record, transport)
             println("Verified contribution #${record.issue} mirrored with SHA-256 provenance")

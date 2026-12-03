@@ -7,6 +7,7 @@ import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.charset.StandardCharsets
 import java.time.Duration
+import java.time.Instant
 import java.util.Base64
 
 // Issue text is data: this command only reads metadata and prepares a review branch.
@@ -43,7 +44,7 @@ internal fun githubIssueHttpRequest(token: String, repository: String, path: Str
     return builder.method(method, body?.let { HttpRequest.BodyPublishers.ofString(it.toString()) }
         ?: HttpRequest.BodyPublishers.noBody()).build()
 }
-private class GitHubAppIssueApi(private val token: String, private val repository: String) : AppIssueApi {
+internal class GitHubAppIssueApi(private val token: String, private val repository: String) : AppIssueApi {
     private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15))
         .followRedirects(HttpClient.Redirect.NEVER).build()
     override fun request(path: String, method: String, body: JsonObject?): JsonObject {
@@ -163,7 +164,8 @@ internal fun validateAppIssue(event: JsonObject, repository: String, api: AppIss
             "repository" to upstream.repository.json(), "sourceUrl" to source.json(), "downloadUrl" to download.json(),
             "assetId" to JsonPrimitive(assetId), "assetName" to upstream.asset.json(), "assetUpdatedAt" to assetUpdated.json(),
             "bytes" to JsonPrimitive(bytes), "sha256" to digest.removePrefix("sha256:").lowercase().json(),
-            "license" to license.json(), "redistribution" to redistribution.json(), "compatibility" to compatibility.json(), "installation" to installation.json()
+            "license" to license.json(), "redistribution" to redistribution.json(), "compatibility" to compatibility.json(), "installation" to installation.json(),
+            "releasesAfter" to (if (kind == "rom") Instant.now().plus(Duration.ofHours(24)).toString() else "").json()
         )
         validateContributionRecord(catalogJson.decodeFromJsonElement<ContributionRecord>(record))
         val mainSha = api.request("repos/$repository/git/ref/heads/main")["object"]!!.jsonObject.text("sha")

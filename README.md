@@ -35,7 +35,16 @@ The approved firmware sources are DietDroid and Noochtech, requested by the owne
 
 Simple Keyboard is an unmodified Apache-2.0 APK with its license, notices and source archive. Fossify Calculator 1.4.0 is hosted with its exact reviewed F-Droid corresponding-source package, Fossify Commons 6.1.0 sources, GPL license and notices. New GPL versions require a corresponding-source review before mirroring. CFOP contributes 14 factual app records under its separate CC-BY-NC-SA-4.0 metadata license; unverified third-party binary rights are not inferred from that catalog license. Their original release downloads remain available until redistribution requirements are established.
 
-App and ROM contributions use [GitHub Issue forms](https://github.com/QinFrance/KosherHub/issues/new/choose), available through the site's **Contribute** page. Kotlin validates the exact public GitHub release asset and prepares an immutable review branch and pull request. A maintainer reviews the source, redistribution terms, compatibility and installation notes before merging. Only merged records under `data/contributions/` can enter the separate mirror step; the current issue body and exact upstream asset metadata are rechecked before downloading. Files are never executed. A successful, size- and SHA-256-verified transfer to JHub Releases is required before the contribution appears in the public catalog. Failed updates retain the previous published version. Regular source refreshes do not depend on contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete process.
+Phone, app, ROM, guide and tool contributions use [GitHub Issue forms](https://github.com/QinFrance/KosherHub/issues/new/choose), available through the site's **Contribute** page. Kotlin validates the exact public GitHub release asset and prepares an immutable review branch and pull request. A maintainer reviews the source, redistribution terms, compatibility and installation notes before merging. Only merged records under `data/contributions/` can enter the separate mirror step; the current issue body and exact upstream asset metadata are rechecked before downloading. Files are never executed. A successful, size- and SHA-256-verified transfer to JHub Releases is required before the contribution appears in the public catalog. Failed updates retain the previous published version. Regular source refreshes do not depend on contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete process.
+
+
+## Archive and source availability
+
+The reviewed DietDroid Drive inventory contains 81 files across nine phones and shared tools. JHub lists the original sources and uses a verified backup when one matches the same file revision. The archive backup workflow is available on demand. The scheduled source check distinguishes missing files, access restrictions and temporary failures, and updates one GitHub issue for links that need attention.
+
+Contributors can submit a phone or a batch of up to 100 catalog changes. A maintainer reviews the complete batch. Approved batch ROMs are eligible for publication after a 24-hour waiting period. Website improvements use their own issue form. See [the contribution guide](CONTRIBUTING.md).
+
+The public Markdown index, `llms.txt` and `catalog.json` are generated from the same catalog as the UI. A read-only MCP server runs locally over stdio. See [agent access](docs/AGENT_ACCESS.md).
 
 ## Community
 

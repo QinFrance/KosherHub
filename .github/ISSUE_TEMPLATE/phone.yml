@@ -1,0 +1,59 @@
+name: Add or update a phone
+description: Propose a phone with its required name, subtitle, icon and source.
+title: '[Phone] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer reviews this phone before it appears. To submit a phone together with ROMs, apps or guides, use the batch form instead.
+        Issues are public. Do not include private contact details, credentials or private download links.
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options: [add, update]
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: ID
+      description: Permanent lowercase phone ID. For an update, use the exact existing ID from its detail URL.
+      placeholder: phone-model
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Actual manufacturer and model name.
+    validations:
+      required: true
+  - type: input
+    id: brand
+    attributes:
+      label: Brand
+    validations:
+      required: true
+  - type: input
+    id: subtitle
+    attributes:
+      label: Subtitle
+      description: A short factual description; include the hardware variant when relevant.
+    validations:
+      required: true
+  - type: dropdown
+    id: icon
+    attributes:
+      label: Icon
+      description: Choose the built-in illustration that best represents the phone. Every phone requires an icon.
+      options: [phone, bar, flip, touch, rugged]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Public HTTPS model documentation or original project page, without credentials.
+    validations:
+      required: true

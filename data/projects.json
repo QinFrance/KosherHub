@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "devices": [
+    {
+      "id": "nokia-6300-4g-ta1286",
+      "name": "Nokia 6300 4G TA-1286",
+      "brand": "Nokia",
+      "form": "bar",
+      "description": "The TA-1286 / 695d reference phone for an experimental Android 8.1 and KeyShell port. Other Nokia variants are not implied.",
+      "sourceUrl": "https://github.com/smp971/nokia-6300-android81/blob/ea6d287d7e7db7add7f6537e5abea7dc4dad4977/README.md"
+    },
+    {
+      "id": "kyocera-e4810",
+      "name": "Kyocera E4810 / DuraXV Extreme",
+      "brand": "Kyocera",
+      "form": "flip",
+      "description": "The exact E4810 model covered by the cited recovery and diagnostic projects. Device-specific prerequisites apply.",
+      "sourceUrl": "https://github.com/5E7EN/twrp_e4810/blob/643eeffff9414a15e9943807c44c2450c274d60e/README.md"
+    },
+    {
+      "id": "sonim-xp5s",
+      "name": "Sonim XP5s / XP5800",
+      "brand": "Sonim",
+      "form": "bar",
+      "description": "The XP5800 / XP5s phone covered by the cited Android root and Device Owner projects. Compatibility is tied to the documented source.",
+      "sourceUrl": "https://github.com/flipphoneguy/root_sonim_xp5s/blob/69228cebc34d0e90d42e7d716bf82fcc1add5772/README.md"
+    }
+  ],
+  "projects": [
+    {
+      "id": "nokia-6300-keyshell",
+      "name": "Nokia 6300 4G: Android 8.1 and KeyShell",
+      "summary": "Experimental firmware, keypad shell and recovery for TA-1286 / device 695d.",
+      "section": "guides",
+      "body": "This project targets the Nokia 6300 4G TA-1286 (device 695d). Nokia 8000 and other variants remain unverified.\n\nThe December release combines an Android 8.1 firmware base dated 16 November with a separately updated KeyShell APK. Its recovery candidates have different validation states; some have only been checked on a PC and still need a handset trial. Internal clean installation erases userdata. Match the exact archive, checksums and installation guide, and preserve a working recovery route.\n\nThe repository does not declare one license covering every firmware and vendor component. Redistribution terms require review.",
+      "sourceUrl": "https://github.com/smp971/nokia-6300-android81/blob/ea6d287d7e7db7add7f6537e5abea7dc4dad4977/README.md",
+      "sourceCommit": "ea6d287d7e7db7add7f6537e5abea7dc4dad4977",
+      "license": "Not specified",
+      "licenseUrl": "",
+      "deviceIds": [
+        "nokia-6300-4g-ta1286"
+      ]
+    },
+    {
+      "id": "bands-swap",
+      "name": "Bands Swap: device and revision requirements",
+      "summary": "Legacy band-switching app for rooted pre-v3 F21 Pro and Tiq M5.",
+      "section": "tools",
+      "body": "Bands Swap v2.0.0 switches region bundles on rooted DuoQin F21 Pro models before v3 and on the Tiq Mini M5. Magisk root and the correct device bundle are required.\n\nThe author warns that F21 Pro v3 hardware, identified by a red charging port and serial prefix F21PMQC25, is incompatible and can suffer modem damage. Keep the documented backups and recovery precautions.\n\nThe current README recommends the newer duo-bands project. This entry documents the older tool. Credit for the live-flash engineering and M5 support belongs to alltechdev / ars18; farrikt is credited for testing.",
+      "sourceUrl": "https://github.com/flipphoneguy/f21_bands_swap/blob/452d94b4229d5e87bc3de4665ef00b7cedb9fca4/README.md",
+      "sourceCommit": "452d94b4229d5e87bc3de4665ef00b7cedb9fca4",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/flipphoneguy/f21_bands_swap/blob/452d94b4229d5e87bc3de4665ef00b7cedb9fca4/LICENSE",
+      "deviceIds": [
+        "f21-pro",
+        "tiq-mini-m5"
+      ]
+    },
+    {
+      "id": "yapchik",
+      "name": "Yapchik softkey integration",
+      "summary": "Developer library and labelled demo APKs for keypad Android interfaces.",
+      "section": "tools",
+      "body": "Yapchik adds a feature-phone softkey bar to Android keypad and D-pad apps. It requires Android 5.0 / API 21 or newer. Device profiles and calibration handle different physical softkey mappings.\n\nRelease 1.0.2 contains the library AAR and three PareveYapchik demonstration APKs: Material 3, AppCompat Material and DeviceDefault. These APKs demonstrate integration; they are not a general-purpose consumer app.\n\nCopyright and credit belong to theOnionsAreWatching. Distribution must retain the LGPL notice, corresponding source and incorporated GPL terms.",
+      "sourceUrl": "https://github.com/theOnionsAreWatching/yapchik/blob/bf5021c648ae6adff60644a7cf2633c938d70ead/README.md",
+      "sourceCommit": "bf5021c648ae6adff60644a7cf2633c938d70ead",
+      "license": "LGPL-3.0-or-later",
+      "licenseUrl": "https://github.com/theOnionsAreWatching/yapchik/blob/bf5021c648ae6adff60644a7cf2633c938d70ead/LICENSE",
+      "deviceIds": []
+    },
+    {
+      "id": "m5-f21-dialer",
+      "name": "M5 / F21 Dialer",
+      "summary": "Dialer project information and current release review status.",
+      "section": "tools",
+      "body": "The project describes an M5 / F21 dialer. The captured source requires Android 10 / API 29 or newer and targets API 34.\n\nIts latest published APK is M5-F21-Dialer-1.2.52.apk, while the source at that release tag declares versionName 1.2.13. That discrepancy needs review before treating the source and binary as a verified pair.\n\nNo README or redistribution license was found in the repository root. This project record preserves the source reference and compatibility information while hosting permission and release correspondence are checked.",
+      "sourceUrl": "https://github.com/puretech10952/TiQ-M5---QIN-F21-T9-Dialer-App/blob/d11788ee6a0595af1b9c8b10a003f5c15d7350e4/app/build.gradle",
+      "sourceCommit": "d11788ee6a0595af1b9c8b10a003f5c15d7350e4",
+      "license": "Not specified",
+      "licenseUrl": "",
+      "deviceIds": [
+        "tiq-mini-m5",
+        "f21-pro"
+      ]
+    },
+    {
+      "id": "authenticator",
+      "name": "Authenticator for keypad Android",
+      "summary": "Offline TOTP codes with D-pad navigation and QR import.",
+      "section": "tools",
+      "body": "Authenticator v1.0.3 generates TOTP codes locally and supports Android 6.0 / API 23 or newer. The interface supports D-pad and keyboard navigation. Accounts can be entered manually or imported from a QR image or camera scan. The app also includes backup options and a GitHub update checker.\n\nThe source describes encrypted local storage; this is an upstream claim, not an independent security audit.\n\nThe code is GPL-3.0. A mirrored distribution must retain its exact corresponding source and license, along with the Apache-2.0 notices for the ZXing 3.5.3 QR dependency.",
+      "sourceUrl": "https://github.com/flipphoneguy/totp_app/blob/c03b0334652b51908ea5b1898acb0a17262afce8/README.md",
+      "sourceCommit": "c03b0334652b51908ea5b1898acb0a17262afce8",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/flipphoneguy/totp_app/blob/c03b0334652b51908ea5b1898acb0a17262afce8/LICENSE",
+      "deviceIds": []
+    },
+    {
+      "id": "mtk-identifier-tools",
+      "name": "MTK IMEI Switcheroo",
+      "summary": "Advanced rooted MediaTek utility with exact device requirements.",
+      "section": "tools",
+      "body": "This rooted MediaTek utility maintains IMEI, Bluetooth and Wi-Fi identifiers in NVRAM. The author reports testing on single-SIM DuoQin F21 Pro, dual-SIM DuoQin F25, Lom S9 and dual-SIM Tiq M5 / MT6761. It is not a universal MediaTek compatibility claim.\n\nUse the documented device checks, backup and restore workflow. Retain the author’s jurisdiction notice before using identifier-changing features.\n\nThe application credits alltechdev for the original tools and research, bkerler/mtkclient for key derivation, and the referenced modem sources. Its GPL-3.0 source and attribution must accompany a mirrored APK.",
+      "sourceUrl": "https://github.com/flipphoneguy/mtk-imei-switcheroo-app/blob/b9bba90851a5d28370ade279a300475589ab2491/README.md",
+      "sourceCommit": "b9bba90851a5d28370ade279a300475589ab2491",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/flipphoneguy/mtk-imei-switcheroo-app/blob/b9bba90851a5d28370ade279a300475589ab2491/LICENSE",
+      "deviceIds": [
+        "f21-pro",
+        "tiq-mini-m5"
+      ]
+    },
+    {
+      "id": "kyocera-e4810-twrp",
+      "name": "Kyocera E4810 TWRP device tree",
+      "summary": "Source configuration and build notes for the E4810 recovery project.",
+      "section": "guides",
+      "body": "This repository contains a TWRP device tree for the Kyocera E4810 / DuraXV Extreme. It publishes no release image. A device tree is source configuration, not a ready-to-flash recovery download.\n\nThe project requires an already unlocked bootloader and a modified TWRP fork for touchless navigation. Follow its exact build environment and manifest references. The author reports successful recovery entry through ADB and warns against flashing while userdata is pending format after a bootloader lock or unlock.\n\nThe source is AGPL-3.0; keep its license and attribution when redistributing it.",
+      "sourceUrl": "https://github.com/5E7EN/twrp_e4810/blob/643eeffff9414a15e9943807c44c2450c274d60e/README.md",
+      "sourceCommit": "643eeffff9414a15e9943807c44c2450c274d60e",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/5E7EN/twrp_e4810/blob/643eeffff9414a15e9943807c44c2450c274d60e/LICENSE",
+      "deviceIds": [
+        "kyocera-e4810"
+      ]
+    },
+    {
+      "id": "qin-doov-guide",
+      "name": "Qin / Doov flashing and recovery",
+      "summary": "Model-specific overview of backups, flashing and recovery documentation.",
+      "section": "guides",
+      "body": "The guide covers backup, bootloader preparation, flashing and recovery for Qin and Doov phones. Guide compatibility is separate from support for a particular ROM.\n\nIts supported list includes Qin F21 Pro, most F22 Pro variants, Doov R77 / R77 Pro and R17 Pro. F25 Pro, R70 Pro and Tiq M5 / M5s are listed without official support. Qin F22 non-Pro is not supported by DumberOS; certain F21 and F22 Pro revisions also have exceptions.\n\nKeep a complete device backup and check the exact variant. The repository has no releases or declared license.",
+      "sourceUrl": "https://github.com/xsmh/qin-doov-hacking/blob/96c5d0c7540f5bfa4f119ef08b86e57d57764b72/README.md",
+      "sourceCommit": "96c5d0c7540f5bfa4f119ef08b86e57d57764b72",
+      "license": "Not specified",
+      "licenseUrl": "",
+      "deviceIds": [
+        "f21-pro",
+        "tiq-mini-m5"
+      ]
+    },
+    {
+      "id": "kyocera-diag",
+      "name": "Kyocera Diag Interface",
+      "summary": "Desktop source tool for Kyocera ADB and diagnostic access.",
+      "section": "tools",
+      "body": "Kyocera Diag Interface is a Python desktop GUI for device inspection and diagnostic operations. The author reports testing on E4610 and E4810, and separately on C7642 running Android 5.1.1. Other models are unverified.\n\nLinux setup requires Python, tkinter, ADB and sg3-utils. Windows support is experimental and includes additional USB driver setup. Release v0.2.0 has no prebuilt download assets; the source remains the distribution.\n\nPreserve the author’s warning that writes to protected partitions with a locked bootloader can damage the device. Credits include 5E7EN and LeoBuskin; the source is AGPL-3.0.",
+      "sourceUrl": "https://github.com/5E7EN/Kyocera-Diag-Interface/blob/a11dda729913e4258c74c53bcfaf318e43287754/README.md",
+      "sourceCommit": "a11dda729913e4258c74c53bcfaf318e43287754",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/5E7EN/Kyocera-Diag-Interface/blob/a11dda729913e4258c74c53bcfaf318e43287754/LICENSE",
+      "deviceIds": [
+        "kyocera-e4810"
+      ]
+    },
+    {
+      "id": "sonim-xp5s-root",
+      "name": "Sonim XP5s root project",
+      "summary": "Source-specific root and recovery notes for XP5800.",
+      "section": "guides",
+      "body": "The project documents the Sonim XP5800 / XP5s. It publishes GPL-3.0 source and has no APK in its GitHub Releases. The source discusses XP3800 as potential future work. Use this record to identify project scope and attribution. For an upstream APK installer on supported Sonim devices, see Device Owner App in the JHub tools catalog.",
+      "sourceUrl": "https://github.com/flipphoneguy/root_sonim_xp5s/blob/69228cebc34d0e90d42e7d716bf82fcc1add5772/README.md",
+      "sourceCommit": "69228cebc34d0e90d42e7d716bf82fcc1add5772",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/flipphoneguy/root_sonim_xp5s/blob/69228cebc34d0e90d42e7d716bf82fcc1add5772/LICENSE",
+      "deviceIds": [
+        "sonim-xp5s"
+      ]
+    },
+    {
+      "id": "device-owner",
+      "name": "Device Owner App for Sonim",
+      "summary": "Local APK/XAPK installation through Device Owner or Dhizuku.",
+      "section": "tools",
+      "body": "Device Owner App targets Sonim XP5800 and XP3800 running Android 8.1. It installs APK and XAPK files locally using Device Owner privileges, or an existing Dhizuku grant. Initial ADB installation and the documented provisioning steps are still required.\n\nThe source notes Sonim SIM and account restrictions during setup. Keep those prerequisites when following the installation guide.\n\nRelease v2.0.0 is GPL-3.0. Before mirroring it, pair the exact source revision with the APK and review the bundled dhizuku-api.jar dependency’s matching source and notices.",
+      "sourceUrl": "https://github.com/flipphoneguy/DeviceOwnerProject/blob/7a24ea646a843041a62f6eb9b3c36c6f0037d970/README.md",
+      "sourceCommit": "7a24ea646a843041a62f6eb9b3c36c6f0037d970",
+      "license": "GPL-3.0",
+      "licenseUrl": "https://github.com/flipphoneguy/DeviceOwnerProject/blob/7a24ea646a843041a62f6eb9b3c36c6f0037d970/LICENSE",
+      "deviceIds": [
+        "sonim-xp5s"
+      ]
+    }
+  ]
+}
