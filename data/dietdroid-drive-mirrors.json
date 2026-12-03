@@ -1,9 +1,334 @@
 {
-  "schemaVersion": 1,
-  "repository": "QinFrance/KosherHub",
-  "sourceFolderId": "1LuJlDJ37bZuQDFDIwAXzOE7FHwJoLPul",
-  "updated": "",
-  "status": "not-requested",
-  "mirrors": [],
-  "pending": []
+    "schemaVersion": 1,
+    "repository": "QinFrance/KosherHub",
+    "sourceFolderId": "1LuJlDJ37bZuQDFDIwAXzOE7FHwJoLPul",
+    "updated": "2026-12-03T17:51:54.180861489Z",
+    "status": "partial",
+    "mirrors": [],
+    "pending": [
+        {
+            "id": "1iZi38stUtLd1MfGi9lg3QNjm85-TTtTZ",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1B_Wdvl5HNa4vfH6u_SMFGnoO-jRDpJPB",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1ck1oTfkf9ZnKI6kXZrix_FP_mvsU348w",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1Us0shQTVNWKhpXorLM6bcOwdC53tGmBO",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1gHcu29Q_Gt2d996XylbsZM1Ix5LPeekh",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1MO5HDX5UnnrjXB6QKU64nwCswFpLB5J5",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1PvHlP69-kZ2IA3DED2zifuNxbXL5_C2z",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1NGdlWgpkWaV5POEKeIvTXgvb7beE4VDh",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1sedbaxYNJiJMqHVkGHjQU_QZiHOK4rRW",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "17S3x9x8jopU2u-17co70TcfiOtCp6VjS",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1B_Yu8hPqlbN-sQnrRjt77JRrG4bcb5Yj",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1vLLl8s_XWbYEfUMK-LbAl1uyYjK5GOr2",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1SSVBENpk9gXkaff19eiTgLk_ljTeHKVs",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1T9pnlPNKXD8Oe4ONi9CvUT5JGZXQBys1",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1NBcIJN-VXJJONVZ65W3ojxg3EfdqdyxA",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1L1B9e4YVIdnFHg9bAxrHX4T7y8RqpggS",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1p57UuvS7l09wWMjcTOMJQgrLf7Cejp-i",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1c_y7EK3NxlNuez380AfVnIJ1SFBpoDyx",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1cwoOdjJp1BssqJelKciVLHeZc0bqF7ZC",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "14rW-alSaD5RLDOmBnJnDfsFGZJZVGzIs",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1j5v7znlp58GEveUmAwYNkFkUNYSyis68",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1HcH6sEFBOCNy-23h30W4mJ9CNpSaOjca",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1Mni-ZD5pA3dpHfhkjTyO0W4ifZsZw8oe",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1Annvj0zVSIGGHNFHZPmEktAKJloc4hXz",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "10UbJVAfe9obKn6o82jqh8wOfULy1KmEa",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1f_YWWWV5u44hRKdeV_8AKkWLuZAW1xJX",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1BUCV7Imu4A4VWMLNT8moTlpsJkceFJkV",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1nlRoeRoxnPxfbO5nHqe_w3Twpc3ZnXSC",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1sT9sSPNnQZhLDbtJRGeI07taVfQSbgCd",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1FjvYF8HPBXEAXTkyhbGs0_3cVAOjjj19",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1KGTAJEBn4UJD1TqcBdueK9xot0fP8Lj-",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "194u-EdFSNlfZ9Kk-SLLcyJSQYN89pOes",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1KjsYdo9n0ynITVhOG86SQfAL-C7ZDhco",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1Zeht4r7lBGeKDrP2wf9_Uwcg5IbwzAg3",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1r0iNR51dxTlIoN4oHTDrTDNTrzLotMSn",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1ZSb1getjvE1GHEfreslmUeeL5PentXOB",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1lkTuDhuZKN12r91cGk6Zi0ihYzl1_qUo",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1P8_VOgthM4sMMkXtYemR5cGuRcnV1Ad4",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "10aV3_2CCw12YFL-DQHhMLzGOYDE8dyQG",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1TKi4yy-bpE_tespwx7TLsc_ncYBajraT",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1-cyhItfnEK2j7J_H1O7Ehd_PMs6_lA_v",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1-aw5yl5hYJiQm7vCUru0pM8ltUh_lDZt",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1-NhoClT1eqfzZC7ONnKjAbHEh2cfPg67",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1NCS4ox84aaPP7UerpKnf5vsKMvq3xrhq",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1Ywv5l5DtSSh3LyDHfO6lDSRXIqO5MuaB",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1G2cbNS7zwKusxb1O8XJKL81rvzZL2wly",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1-eMC8I8CwdYrJjxWVhrPr4X5xmJ0c3kq",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1hNeUsMLYJu0Hih0DVCuWDJUy8Kyow-Bj",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "189-H_y6Av-NJKkcF1WFE8vPE3a6f4zGh",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1RRx9CYrt2s_VFhz0eZm7JOkiX9nYVP5p",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1olpjsYHe5Ehovh-4lsuqZU4BCZ2tCS13",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1LjUtRG8cvm6Zk0hGIVfrbaDHBkrwjuZu",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1u7BIg8XHO6H1ujBUpwR1pDYSQLb6GMPU",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1WMst1W-FhPkxm8BfH2lVkTzrNHc-XVau",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1yTiwEKzBqSfif71-WsOh1ZSfjPFSr1L4",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1WVZE8kbUo_oJHRbA21AxBKEL1lDuvtIs",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1pyNHW5q5A3sBb6nlDlVG6VoItupHul5s",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1tv-ODnIeLuiG5neqQsy1K7z01uerteBm",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1nYpmmLunYNsmEUCp-rxyFJgLjUe2RXrb",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1AkII1nIgswYv2WuIe0-6tO9_D2sCG8FJ",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1FJvodMyplrJoROkpwTr9AUe5Ik_LPqmu",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1rwH6h83IGpJKyrq4Wi11_xnTs6REK268",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "14PBnhFmus3qlUni0WABziLKLp_CwI9t_",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "15vQ-oCMkqEFFwsBPQ6sEdHPdoZYlTD8i",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1Bv7_NfqmeBbu9iKcDCXnzGnbYrcWTxWB",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1I7gFb0WCI6IKgNZfURDj9OGZgWQ2E9zR",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1hW2O407A2ubFIGhys2pMoAu33oeLcsZC",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1xf0WZtKOS_4h708W-qPZGvcc8Xe--F-U",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1moNs21AeMJ2fNulepdDmzLQPXV8Bv7WZ",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1HQgddAeGNaCwwNlshOl85ILVBlFd0z_7",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1diE5wv86G5rv3hFY39BP3WV3f25ddbFY",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1a9BNoIvLYXz3C7_Mv-eur5JfF--3aEHx",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1d50yaHhjgniI5V51cLkGHWYtnYosfSPS",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1vLbqoQ2iEL_CWwdrl-UMN0w2NqFLOv_s",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1IcNXlnJG_TxewCe_2CPatl2ayMgN2g74",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "16iArqYhBi-P0-XE7I9NACxTlEliodTW_",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "140FgqxSrkis8bsb190NQ5AiGZrkFYmzQ",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "16nPcJ7sw-rCvDYGQ2JD1NMqeLE9w-iUO",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1jymCdNkkYkm8cOmgtjaoTmuB9xEVT8k3",
+            "reason": "Awaiting verified transfer"
+        },
+        {
+            "id": "1OiovsQ1tB4Nakk98mf_QY1OKv3oUHGJS",
+            "reason": "Awaiting verified transfer"
+        }
+    ]
 }
