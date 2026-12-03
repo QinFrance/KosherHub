@@ -18,10 +18,14 @@ fun loadCatalog(path:String = System.getenv("CATALOG_PATH")?:"data/catalog.json"
     val sources = mergeProjectDownloads(mergeProjectSources(mergeDriveArchive(mergeCommunityApps(withFirmware))))
     return mergeContentSubmissions(mergeContributions(sources))
 }
-fun Application.module(catalog:Catalog = loadCatalog()) {
+fun Application.module(
+    catalog:Catalog = loadCatalog(),
+    downloadManifest:DownloadManifest = buildDownloadManifest(),
+    driveClient:GoogleDriveClient? = GoogleDriveConfig.fromEnvOrNull()?.let(::GoogleDriveClient)
+) {
     install(ContentNegotiation){json(catalogJson)}
     routing {
-        get("/health"){call.respond(mapOf("status" to "ok","stack" to "Kotlin/Ktor","cookies" to "none"))}
+        get("/health"){call.respond(mapOf("status" to "ok","stack" to "Kotlin/Ktor","cookies" to "none","gdrive" to (driveClient != null).toString()))}
         get("/api/catalog"){call.respond(catalog)}
         get("/api/devices"){call.respond(catalog.devices)}
         get("/api/apps"){call.respond(catalog.apps)}
@@ -32,6 +36,7 @@ fun Application.module(catalog:Catalog = loadCatalog()) {
         get("/api/filters"){call.respond(sectionEntries(catalog,"filters"))}
         get("/api/reviews"){call.respond(sectionEntries(catalog,"reviews"))}
         get("/catalog.json"){call.respond(catalog)}
+        installDownloadProxy(downloadManifest, driveClient)
         staticFiles("/",File(System.getenv("FRONTEND_PATH")?:"frontend/build/dist/wasmJs/productionExecutable"))
     }
 }
@@ -46,6 +51,16 @@ fun main(args:Array<String>){
     if("--mirror-releases" in args){mirrorReleaseAssets();return}
     if("--sync" in args){syncCatalog();return}
     if("--mirror" in args){mirrorApps();return}
-    if("--export" in args){val output=File("frontend/src/jsMain/resources/catalog.json");output.parentFile.mkdirs();val catalog=loadCatalog();output.writeText(catalogJson.encodeToString(Catalog.serializer(),catalog));exportAgentDocuments(catalog);File("data/link-health.json").takeIf{it.exists()}?.copyTo(File(output.parentFile,"link-health.json"),overwrite=true);println("Exported public catalog and agent documents.");return}
+    if("--export" in args){
+        val output=File("frontend/src/jsMain/resources/catalog.json")
+        output.parentFile.mkdirs()
+        val catalog=loadCatalog()
+        output.writeText(catalogJson.encodeToString(Catalog.serializer(),catalog))
+        exportAgentDocuments(catalog)
+        File("data/link-health.json").takeIf{it.exists()}?.copyTo(File(output.parentFile,"link-health.json"),overwrite=true)
+        File(output.parentFile,"dl-manifest.json").writeText(catalogJson.encodeToString(DownloadManifest.serializer(),buildDownloadManifest()))
+        println("Exported public catalog, download manifest, and agent documents.")
+        return
+    }
     embeddedServer(Netty,port=(System.getenv("PORT")?:"8080").toInt(),host="0.0.0.0"){module()}.start(wait=true)
 }

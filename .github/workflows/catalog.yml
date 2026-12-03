@@ -43,8 +43,11 @@ jobs:
         run: gradle :backend:run --args='--mirror' --no-daemon
       - name: Mirror reviewed app and ROM contributions
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          DOWNLOAD_BASE_URL: ${{ vars.DOWNLOAD_BASE_URL || 'https://hub.jtechforums.org/dl' }}
         run: gradle :backend:run --args='--mirror-contributions' --no-daemon
       - name: Reconstruct pinned local logos and font
         run: gradle :backend:run --args='--assets' --no-daemon
@@ -58,7 +61,7 @@ jobs:
         run: |
           git config user.name 'kosherhub-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/catalog.json data/cfop-catalog.json data/contribution-mirrors.json frontend/src/jsMain/resources/catalog.json
+          git add data/catalog.json data/cfop-catalog.json data/contribution-mirrors.json frontend/src/jsMain/resources/catalog.json frontend/src/jsMain/resources/dl-manifest.json
           git add frontend/src/jsMain/resources/llms.txt frontend/src/jsMain/resources/llms-full.txt frontend/src/jsMain/resources/agents.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified catalog [skip ci]'

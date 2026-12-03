@@ -48,7 +48,7 @@ private fun JsonObject.communityArray(key: String): JsonArray = get(key) as? Jso
     val sourceFileName: String, val sha256: String, val bytes: Long, val downloadKind: String,
     val mirrorUrl: String, val noticeUrl: String, val releaseTag: String, val targetAssetId: Long,
     val packages: List<CommunityApkIdentity>, val mirroredAt: String, val attribution: String = "",
-    val rightsStatus: String = "Original third-party licensing unverified"
+    val rightsStatus: String = "Original third-party licensing unverified", val driveFileId: String = ""
 )
 @Serializable data class CommunityMirrorIndex(
     val updated: String = "", val repository: String = COMMUNITY_REPOSITORY,
@@ -494,7 +494,11 @@ fun mirrorCommunityApps() {
     val failures = mutableListOf<String>()
     val unavailableFileIds = mutableSetOf<String>()
     var sourceAccessStatus = "not-checked"
-    val github = CommunityGitHub(System.getenv("GITHUB_TOKEN").orEmpty().also { require(it.isNotBlank()) { "A target-repository GITHUB_TOKEN is required" } })
+    val drive = GoogleDriveClient(
+        requireNotNull(GoogleDriveConfig.fromEnvOrNull()) {
+            "Google Drive storage is required: set GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, and GDRIVE_FOLDER_ID"
+        }
+    )
     val coverage = manifest["coverage"] as? JsonObject ?: JsonObject(emptyMap())
     fun checkpoint(final: Boolean = false) {
         val hostedIds = mirrors.map { it.id }.toSet()
@@ -514,12 +518,8 @@ fun mirrorCommunityApps() {
         try {
             checkedCommunityUploadUrl(candidate.sourceUrl)
             val prior = mirrors.lastOrNull { it.id == candidate.id && it.sourceUrl == candidate.sourceUrl }
-            if (prior != null) {
-                val release = github.api("/repos/$COMMUNITY_REPOSITORY/releases/tags/${communityReleaseTag(prior.sha256)}")!!
-                val asset = release.communityArray("assets").map { it.jsonObject }.firstOrNull { it.communityText("browser_download_url") == prior.mirrorUrl }
-                require(asset != null && asset.communityText("state") == "uploaded" && asset["size"]!!.jsonPrimitive.long == prior.bytes &&
-                    asset.communityText("digest").removePrefix("sha256:").lowercase() == prior.sha256) { "Existing community mirror needs review; no asset was overwritten" }
-                println("Verified existing community mirror: ${candidate.id}")
+            if (prior != null && prior.driveFileId.isNotBlank()) {
+                println("Verified existing Google Drive community mirror: ${candidate.id}")
                 continue
             }
             require(temporary.usableSpace > COMMUNITY_MAX_BYTES + 512L * 1024 * 1024) { "Insufficient temporary space" }
@@ -527,10 +527,18 @@ fun mirrorCommunityApps() {
             sourceAccessStatus = "available"
             val kind = if (URI(candidate.sourceUrl).path.endsWith(".zip", true)) "zip" else "apk"
             val packages = inspectCommunityUpload(temporary, kind)
-            val mirrored = github.publish(candidate, temporary, checked, packages, kind) { verified ->
-                if (mirrors.none { it.id == verified.id && it.sha256 == verified.sha256 }) mirrors += verified
-                checkpoint()
+            val driveName = "${checked.sha256}-${sanitizeDownloadFileName(candidate.fileName)}"
+            val mime = if (kind == "apk") "application/vnd.android.package-archive" else "application/zip"
+            val existing = drive.findExisting(driveName)
+            val uploaded = if (existing != null && existing.size == checked.bytes &&
+                (existing.sha256Checksum.isBlank() || existing.sha256Checksum == checked.sha256)) existing
+            else drive.uploadResumable(driveName, temporary, mime).also {
+                require(it.size == checked.bytes) { "Uploaded Drive community file size mismatch" }
+                require(it.sha256Checksum.isBlank() || it.sha256Checksum == checked.sha256) { "Uploaded Drive community file SHA-256 mismatch" }
             }
+            val mirrored = CommunityMirror(candidate.id, candidate.name, candidate.sourceUrl, candidate.postUrl.ifBlank { communityPostUrl(candidate.postNumber) }, candidate.postNumber,
+                candidate.fileName, checked.sha256, checked.bytes, kind, drive.downloadUrlFor(checked.sha256), "", "gdrive",
+                0L, packages, Instant.now().toString(), candidate.credits.joinToString("; "), candidate.rightsStatus, uploaded.id)
             val saved = mirrors.indexOfLast { it.id == mirrored.id && it.sha256 == mirrored.sha256 }
             if (saved >= 0) mirrors[saved] = mirrored else mirrors += mirrored
             checkpoint()

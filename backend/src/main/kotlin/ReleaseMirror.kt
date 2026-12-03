@@ -51,7 +51,8 @@ internal fun releaseApiUsesToken(path: String): Boolean {
     val mirrorUrl: String,
     val mirroredAt: String,
     val deviceIds: List<String> = emptyList(),
-    val notice: String = ""
+    val notice: String = "",
+    val driveFileId: String = ""
 )
 @Serializable data class FirmwareMirrorIndex(
     val updated: String = "",
@@ -261,12 +262,15 @@ object ReleaseMirrorCli {
 }
 
 fun mirrorReleaseAssets() {
-    val token = System.getenv("GITHUB_TOKEN").orEmpty()
-    require(token.isNotBlank()) { "GITHUB_TOKEN with repository contents write permission is required" }
+    val drive = GoogleDriveClient(
+        requireNotNull(GoogleDriveConfig.fromEnvOrNull()) {
+            "Google Drive storage is required: set GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, and GDRIVE_FOLDER_ID"
+        }
+    )
     val sources = catalogJson.decodeFromString<List<ReleaseSource>>(File("data/release-sources.json").readText())
     require(sources.isNotEmpty() && sources.all { it.repository in releaseRepositories && it.permission.isNotBlank() && it.notice.isNotBlank() })
     require(sources.map { it.repository }.distinct().size == sources.size)
-    val github = ReleaseGitHub(token)
+    val github = ReleaseGitHub("")
     val indexFile = File("data/firmware-mirrors.json")
     val previous = if (indexFile.exists()) catalogJson.decodeFromString<FirmwareMirrorIndex>(indexFile.readText()) else FirmwareMirrorIndex()
     require(previous.repository == MIRROR_REPOSITORY)
@@ -297,52 +301,40 @@ fun mirrorReleaseAssets() {
         println("Checking ${source.repository}: ${releases.size} public releases, ${releases.sumOf { it.assets.size }} assets")
         for (release in releases) {
             if (release.assets.isEmpty()) continue
-            val target = targetRelease(github, source, release)
             for (asset in release.assets) {
                 try {
                     require(asset.state == "uploaded") { "Source asset upload is incomplete" }
-                    require(asset.size in 1..MAX_RELEASE_ASSET_BYTES) { "Asset exceeds GitHub's individual release asset limit" }
+                    require(asset.size in 1..MAX_RELEASE_ASSET_BYTES) { "Asset exceeds the individual release asset limit" }
                     checkedPublicAssetUrl(source.repository, asset.url)
                     val sourceHash = releaseDigest(asset.digest)
                     val targetName = mirroredAssetName(asset.id, asset.name)
-                    val found = target.assets.firstOrNull { it.name == targetName }
-                    require(found == null || found.state == "uploaded") { "An incomplete existing asset needs maintainer review; it will not be deleted automatically" }
+                    val device = source.deviceRules.firstOrNull { release.tag.startsWith(it.releaseTagPrefix, true) }?.deviceId ?: source.defaultDeviceId
+                    val previousRecord = mirrors[source.repository to asset.id]
+                    val existingDrive = drive.findExisting(targetName)
                     var hash = sourceHash
-                    val remote: ReleaseAsset
-                    if (found != null && verifiedExistingRelease(sourceHash, asset.size, releaseDigest(found.digest), found.size)) {
-                        remote = found
-                        println("Verified existing mirror: ${asset.name}")
+                    val driveFile = if (existingDrive != null && existingDrive.size == asset.size &&
+                        (sourceHash.isBlank() || existingDrive.sha256Checksum.isBlank() || existingDrive.sha256Checksum == sourceHash)) {
+                        if (hash.isBlank()) hash = existingDrive.sha256Checksum.ifBlank { previousRecord?.sha256.orEmpty() }
+                        println("Verified existing Google Drive mirror: ${asset.name}")
+                        existingDrive
                     } else {
                         val temporary = Files.createTempFile("kosherhub-release-", ".download").toFile()
                         try {
                             require(temporary.usableSpace > asset.size + 512L * 1024 * 1024) { "Not enough temporary disk space for this asset" }
                             val checked = github.download(source.repository, asset, temporary)
                             hash = checked.sha256
-                            if (found != null) {
-                                val targetTemporary = Files.createTempFile("kosherhub-existing-", ".download").toFile()
-                                try {
-                                    require(targetTemporary.usableSpace > found.size + 256L * 1024 * 1024)
-                                    val existingHash = github.download(MIRROR_REPOSITORY, found, targetTemporary).sha256
-                                    require(verifiedExistingRelease(hash, checked.bytes, existingHash, found.size))
-                                    remote = found
-                                } finally { targetTemporary.delete() }
-                            } else {
-                                val uploaded = github.upload(target.id, targetName, temporary, asset.contentType)
-                                require(uploaded.name == targetName && uploaded.size == checked.bytes && uploaded.state == "uploaded") { "Uploaded release metadata differs from the verified file" }
-                                val uploadedHash = releaseDigest(uploaded.digest)
-                                require(uploadedHash.isBlank() || uploadedHash == hash) { "Uploaded release digest differs from the verified file" }
-                                target.assets += uploaded
-                                remote = uploaded
-                                println("Mirrored ${asset.name} (${checked.bytes} bytes), SHA-256 $hash")
-                            }
+                            val uploaded = drive.uploadResumable(targetName, temporary, asset.contentType)
+                            require(uploaded.size == checked.bytes) { "Uploaded Drive file size differs from verified file" }
+                            require(uploaded.sha256Checksum.isBlank() || uploaded.sha256Checksum == hash) { "Uploaded Drive SHA-256 differs from verified file" }
+                            println("Mirrored to Google Drive: ${asset.name} (${checked.bytes} bytes), SHA-256 $hash")
+                            uploaded
                         } finally { temporary.delete() }
                     }
-                    checkedPublicAssetUrl(MIRROR_REPOSITORY, remote.url)
-                    val device = source.deviceRules.firstOrNull { release.tag.startsWith(it.releaseTagPrefix, true) }?.deviceId ?: source.defaultDeviceId
-                    val previousRecord = mirrors[source.repository to asset.id]
+                    require(hash.isNotBlank()) { "Could not determine SHA-256 for ${asset.name}" }
+                    val mirrorUrl = drive.downloadUrlFor(hash)
                     mirrors[source.repository to asset.id] = FirmwareMirror(source.repository, release.tag, release.htmlUrl,
-                        asset.id, asset.name, asset.url, asset.digest, asset.size, hash, target.tag, remote.id, remote.name, remote.url,
-                        previousRecord?.mirroredAt ?: Instant.now().toString(), listOfNotNull(device.takeIf { it.isNotBlank() }), source.notice)
+                        asset.id, asset.name, asset.url, asset.digest, asset.size, hash, "gdrive", 0L, driveFile.name, mirrorUrl,
+                        previousRecord?.mirroredAt ?: Instant.now().toString(), listOfNotNull(device.takeIf { it.isNotBlank() }), source.notice, driveFile.id)
                     checkpoint()
                 } catch (error: Exception) {
                     val description = "${source.repository} / ${release.tag} / ${asset.name}: ${error.message}"

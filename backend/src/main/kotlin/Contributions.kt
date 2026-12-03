@@ -57,7 +57,9 @@ private val contributionDownloadHosts = setOf("github.com", "release-assets.gith
     val mirroredAt: String,
     val sourceArchive: String = "",
     val sourceSha256: String = "",
-    val sourceBytes: Long = 0
+    val sourceBytes: Long = 0,
+    val driveFileId: String = "",
+    val sourceDriveFileId: String = ""
 )
 @Serializable data class ContributionPending(val issue: Int, val bodySha256: String, val reason: String)
 @Serializable data class ContributionMirrorIndex(
@@ -140,9 +142,11 @@ private fun validMirror(mirror: ContributionMirror): Boolean = runCatching {
     validateContributionRecord(mirror.record)
     require(mirror.bytes == mirror.record.bytes && contributionHashPattern.matches(mirror.sha256))
     require(mirror.record.sha256.isEmpty() || mirror.sha256 == mirror.record.sha256)
-    require(contributionReleaseLocation(mirror.mirrorUrl).repository == CONTRIBUTION_REPOSITORY)
+    require((mirror.driveFileId.isNotBlank() && isDriveMirrorUrl(mirror.mirrorUrl)) ||
+        contributionReleaseLocation(mirror.mirrorUrl).repository == CONTRIBUTION_REPOSITORY)
     if (copyleftSource(mirror.record) != null) {
-        require(contributionReleaseLocation(mirror.sourceArchive).repository == CONTRIBUTION_REPOSITORY)
+        require((mirror.sourceDriveFileId.isNotBlank() && isDriveMirrorUrl(mirror.sourceArchive)) ||
+            contributionReleaseLocation(mirror.sourceArchive).repository == CONTRIBUTION_REPOSITORY)
         require(contributionHashPattern.matches(mirror.sourceSha256) && mirror.sourceBytes > 0)
     }
     true
@@ -185,11 +189,15 @@ internal fun mergeContributions(catalog: Catalog, directory: File = File("data/c
     return applyContributionMirrors(catalog, records, index.mirrors)
 }
 
+internal data class UploadedContribution(val url: String, val driveFileId: String = "")
+
 internal interface ContributionMirrorTransport {
     fun metadata(path: String): JsonObject
     fun download(url: String, destination: File, expectedBytes: Long, expectedSha256: String): CheckedTransfer
     fun inspect(record: ContributionRecord, file: File)
     fun upload(record: ContributionRecord, file: File, checked: CheckedTransfer, source: Boolean = false): String
+    fun uploadFile(record: ContributionRecord, file: File, checked: CheckedTransfer, source: Boolean = false): UploadedContribution =
+        UploadedContribution(upload(record, file, checked, source))
 }
 
 internal fun mirrorContribution(record: ContributionRecord, transport: ContributionMirrorTransport): ContributionMirror {
@@ -223,12 +231,18 @@ internal fun mirrorContribution(record: ContributionRecord, transport: Contribut
         // Both transfers can be slow. Recheck the issue and every frozen asset field again
         // after all downloads and immediately before any upload becomes public.
         recheckReviewedMetadata()
-        val sourceUrl = if (sourceChecked != null) transport.upload(record, sourceFile!!, sourceChecked, true) else ""
-        val url = transport.upload(record, temporary, checked)
-        require(contributionReleaseLocation(url).repository == CONTRIBUTION_REPOSITORY)
+        val sourceUpload = if (sourceChecked != null) transport.uploadFile(record, sourceFile!!, sourceChecked, true) else null
+        val binaryUpload = transport.uploadFile(record, temporary, checked)
+        val url = binaryUpload.url
+        require((binaryUpload.driveFileId.isNotBlank() && isDriveMirrorUrl(url)) ||
+            contributionReleaseLocation(url).repository == CONTRIBUTION_REPOSITORY)
         // Uploads can also be slow. Do not emit a catalog checkpoint if approval metadata changed.
         recheckReviewedMetadata()
-        return ContributionMirror(record, url, checked.sha256, checked.bytes, Instant.now().toString(), sourceUrl, sourceChecked?.sha256.orEmpty(), sourceChecked?.bytes ?: 0)
+        return ContributionMirror(
+            record, url, checked.sha256, checked.bytes, Instant.now().toString(),
+            sourceUpload?.url.orEmpty(), sourceChecked?.sha256.orEmpty(), sourceChecked?.bytes ?: 0,
+            binaryUpload.driveFileId, sourceUpload?.driveFileId.orEmpty()
+        )
     } finally { temporary.delete(); sourceFile?.delete() }
 }
 
@@ -245,24 +259,21 @@ internal fun contributionHttpBuilder(uri: URI, token: String, write: Boolean = f
     return request
 }
 
-private class GitHubContributionTransport(private val token: String) : ContributionMirrorTransport {
+private class GoogleDriveContributionTransport(private val drive: GoogleDriveClient) : ContributionMirrorTransport {
     private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(30)).followRedirects(HttpClient.Redirect.NEVER).build()
-    private fun builder(uri: URI, write: Boolean = false): HttpRequest.Builder = contributionHttpBuilder(uri, token, write)
-    private fun api(path: String, body: JsonObject? = null, missing: Boolean = false): JsonObject? {
+    private fun builder(uri: URI): HttpRequest.Builder = contributionHttpBuilder(uri, "", false)
+    private fun api(path: String): JsonObject {
         require(path.startsWith("/repos/") && !path.contains("..") && !path.contains('#') && !path.contains('%'))
-        if (body != null) require(path.startsWith("/repos/$CONTRIBUTION_REPOSITORY/"))
-        val request = builder(URI("https://api.github.com$path"), body != null).header("Accept", "application/vnd.github+json")
-        if (body == null) request.GET() else request.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body.toString()))
+        val request = builder(URI("https://api.github.com$path")).header("Accept", "application/vnd.github+json").GET()
         val response = client.send(request.build(), HttpResponse.BodyHandlers.ofInputStream())
         response.body().use { input ->
-            if (missing && response.statusCode() == 404) return null
             require(response.statusCode() in 200..299) { "GitHub metadata unavailable (HTTP ${response.statusCode()})" }
             val bytes = input.readNBytes(2_000_001)
             require(bytes.size <= 2_000_000)
             return catalogJson.parseToJsonElement(bytes.decodeToString()).jsonObject
         }
     }
-    override fun metadata(path: String): JsonObject = api(path)!!
+    override fun metadata(path: String): JsonObject = api(path)
     override fun inspect(record: ContributionRecord, file: File) {
         if (record.kind == "app") inspectCommunityApk(file)
     }
@@ -302,39 +313,24 @@ private class GitHubContributionTransport(private val token: String) : Contribut
         }
         error("Too many download redirects")
     }
-    override fun upload(record: ContributionRecord, file: File, checked: CheckedTransfer, source: Boolean): String {
-        val tag = "contribution-${record.issue}-${record.bodySha256.take(16)}"
-        val release = api("/repos/$CONTRIBUTION_REPOSITORY/releases/tags/$tag", missing = true) ?: api("/repos/$CONTRIBUTION_REPOSITORY/releases", buildJsonObject {
-            put("tag_name", tag); put("target_commitish", "main"); put("name", "${record.name} · ${record.version}")
-            put("body", "Reviewed contribution: ${record.issueUrl}\n\nOriginal file: ${record.downloadUrl}\nSource: ${record.sourceUrl}\nLicense: ${record.license}\nRedistribution: ${record.redistribution}\n\nCompatibility: ${record.compatibility}\n\nInstallation: ${record.installation}\n\nUnmodified files. Provenance and SHA-256: https://github.com/$CONTRIBUTION_REPOSITORY/blob/main/data/contribution-mirrors.json")
-            put("draft", false); put("prerelease", false); put("make_latest", "false")
-        })!!
-        val releaseId = release["id"]!!.jsonPrimitive.long.also { require(it > 0) }
+    override fun upload(record: ContributionRecord, file: File, checked: CheckedTransfer, source: Boolean): String =
+        uploadFile(record, file, checked, source).url
+    override fun uploadFile(record: ContributionRecord, file: File, checked: CheckedTransfer, source: Boolean): UploadedContribution {
         val suffix = if (source) ".source.tar.gz" else ".${record.assetName.substringAfterLast('.').lowercase()}"
-        val name = "${checked.sha256}$suffix"
-        val assets = release["assets"]?.jsonArray?.map { it.jsonObject }.orEmpty()
-        val found = assets.firstOrNull { it["name"]?.jsonPrimitive?.content == name }
-        val uploaded = if (found != null) found else {
-            val uri = URI("https://uploads.github.com/repos/$CONTRIBUTION_REPOSITORY/releases/$releaseId/assets?name=$name")
-            val response = client.send(builder(uri, true).header("Content-Type", "application/octet-stream").header("Accept", "application/vnd.github+json")
-                .POST(HttpRequest.BodyPublishers.ofFile(file.toPath())).build(), HttpResponse.BodyHandlers.ofInputStream())
-            response.body().use { input ->
-                require(response.statusCode() == 201) { "Mirror upload unavailable (HTTP ${response.statusCode()}); existing files were not overwritten" }
-                val bytes = input.readNBytes(1_000_001); require(bytes.size <= 1_000_000)
-                catalogJson.parseToJsonElement(bytes.decodeToString()).jsonObject
-            }
+        val name = "contribution-${record.issue}-${checked.sha256}$suffix"
+        val mime = when {
+            source -> "application/gzip"
+            record.assetName.endsWith(".apk", true) -> "application/vnd.android.package-archive"
+            else -> "application/octet-stream"
         }
-        require(uploaded["name"]?.jsonPrimitive?.content == name && uploaded["size"]?.jsonPrimitive?.longOrNull == checked.bytes && uploaded["state"]?.jsonPrimitive?.content == "uploaded")
-        val targetUrl = uploaded["browser_download_url"]!!.jsonPrimitive.content
-        require(contributionReleaseLocation(targetUrl).repository == CONTRIBUTION_REPOSITORY)
-        val digest = uploaded["digest"]?.jsonPrimitive?.contentOrNull.orEmpty()
-        if (digest.isNotBlank()) require(releaseDigest(digest) == checked.sha256) { "Uploaded digest mismatch" }
-        else {
-            // Older assets may lack GitHub digests: verify bytes rather than trusting a filename.
-            val verify = Files.createTempFile("kosherhub-contribution-verify-", ".download").toFile()
-            try { require(download(targetUrl, verify, checked.bytes, checked.sha256).sha256 == checked.sha256) } finally { verify.delete() }
+        val existing = drive.findExisting(name)
+        val uploaded = if (existing != null && existing.size == checked.bytes &&
+            (existing.sha256Checksum.isBlank() || existing.sha256Checksum == checked.sha256)) existing
+        else drive.uploadResumable(name, file, mime).also {
+            require(it.size == checked.bytes) { "Uploaded Drive contribution size mismatch" }
+            require(it.sha256Checksum.isBlank() || it.sha256Checksum == checked.sha256) { "Uploaded Drive contribution SHA-256 mismatch" }
         }
-        return targetUrl
+        return UploadedContribution(drive.downloadUrlFor(checked.sha256), uploaded.id)
     }
 }
 
@@ -345,9 +341,13 @@ fun mirrorContributions() {
     require(previous.schemaVersion == 1 && previous.repository == CONTRIBUTION_REPOSITORY)
     val mirrors = previous.mirrors.toMutableList()
     val pending = mutableListOf<ContributionPending>()
-    val token = System.getenv("GITHUB_TOKEN").orEmpty()
-    require(records.isEmpty() || (System.getenv("GITHUB_REPOSITORY") == CONTRIBUTION_REPOSITORY && token.isNotBlank())) { "Contribution mirroring must run in the target repository with its scoped workflow token" }
-    val transport = GitHubContributionTransport(token)
+    if (records.isEmpty()) return
+    val drive = GoogleDriveClient(
+        requireNotNull(GoogleDriveConfig.fromEnvOrNull()) {
+            "Google Drive storage is required for contribution mirroring: set GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, and GDRIVE_FOLDER_ID"
+        }
+    )
+    val transport = GoogleDriveContributionTransport(drive)
     fun checkpoint() {
         val next = ContributionMirrorIndex(updated = Instant.now().toString(), mirrors = mirrors, pending = pending)
         indexFile.parentFile.mkdirs()
