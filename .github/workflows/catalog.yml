@@ -53,9 +53,7 @@ jobs:
       - name: Compile Kotlin WebAssembly and Material 3 Expressive
         run: gradle :frontend:wasmJsBrowserDistribution --no-daemon
       - name: Prepare Pages artifact
-        run: |
-          touch frontend/build/dist/wasmJs/productionExecutable/.nojekyll
-          find frontend/build/dist/wasmJs/productionExecutable -name '*.map' -delete
+        run: python3 tools/prepare_pages.py frontend/build/dist/wasmJs/productionExecutable
       - name: Save refreshed catalog
         run: |
           git config user.name 'kosherhub-bot'
