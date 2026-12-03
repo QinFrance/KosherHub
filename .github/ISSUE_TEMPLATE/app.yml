@@ -1,33 +1,91 @@
-name: Add or update an Android app
-description: Propose a real upstream app or a new release. CI validates the source and prepares a review request.
+name: Add or update an app
+description: Propose an Android APK for review and hosting on KosherHub.
 title: '[App] '
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are public. Please leave out passwords, private contact details and access tokens.
+        Automatic checks prepare a review; a maintainer must approve publication. Files are never executed by this process.
   - type: dropdown
     id: request
     attributes:
       label: Request type
-      options: [Add an app, Update an existing app]
+      options:
+        - Add an app
+        - Update an existing app
     validations:
       required: true
   - type: input
-    id: repository
+    id: entry
     attributes:
-      label: Upstream repository
-      description: Official public GitHub repository, not an APK attachment or shortened link.
-      placeholder: https://github.com/owner/project
+      label: Existing entry ID
+      description: Required for an update. Use the app ID from its KosherHub detail URL; leave blank for a new app.
+      placeholder: simple-keyboard
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: App name
     validations:
       required: true
   - type: textarea
-    id: use
+    id: description
     attributes:
-      label: Why is it useful?
-      description: Describe purpose, network access, filtering requirements and device compatibility. Do not include personal details or credentials.
+      label: Description
+      description: Briefly describe what this app does.
     validations:
       required: true
-  - type: checkboxes
-    id: rights
+  - type: input
+    id: version
     attributes:
-      label: Source and rights
-      options:
-        - label: I linked the original project and understand that a listing is not kosher certification.
-          required: true
+      label: Version
+      description: Exact version of the APK you are proposing.
+      placeholder: '1.2.3'
+    validations:
+      required: true
+  - type: input
+    id: download
+    attributes:
+      label: Download URL
+      description: Exact APK asset from a public GitHub release. No latest, shortened, private or temporary links. APKs must be no larger than 512 MiB.
+      placeholder: https://github.com/owner/project/releases/download/v1.2.3/app.apk
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Official source and license evidence. For copyleft APKs, use https://github.com/owner/project/archive/FULL_40_CHARACTER_COMMIT.tar.gz and document any additional source obligations below.
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: License identifier or the author's specific redistribution terms.
+      placeholder: Apache-2.0
+    validations:
+      required: true
+  - type: textarea
+    id: redistribution
+    attributes:
+      label: Redistribution permission
+      description: Explain why KosherHub may host this APK. Link the license or public permission and include required credits and notices. Permission to copy a catalog does not establish APK rights.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Supported Android versions and phones, keypad support, network access and filtering requirements. Clearly mark anything untested.
+    validations:
+      required: true
+  - type: textarea
+    id: installation
+    attributes:
+      label: Installation instructions
+      description: Include installation steps and any dependencies. For an ordinary APK, say standard Android APK installation.
+    validations:
+      required: true

@@ -1,0 +1,96 @@
+name: Add or update a ROM
+description: Propose firmware for an exact phone model, with source and installation details.
+title: '[ROM] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are public. Please leave out passwords, private contact details and access tokens.
+        Automatic checks prepare a review; a maintainer must approve publication. Firmware is never flashed or executed by this process.
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request type
+      options:
+        - Add a ROM
+        - Update an existing ROM
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device ID
+      description: 'Exact KosherHub device ID: cat-s22-flip, nokia-800-tough, nokia-3210-4g, tcl-flip-2, tiq-mini-m5, f21-pro, or f21-pro-plus-unisoc-t310. Include the hardware revision below.'
+      placeholder: f21-pro
+    validations:
+      required: true
+  - type: input
+    id: existing_rom
+    attributes:
+      label: Existing ROM URL
+      description: Required for an update. Use the existing ROM's original source URL from the catalog, not its KosherHub mirror URL. Leave blank for a new ROM.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: ROM name and variant
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Briefly describe the ROM and its restrictions or modifications.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Exact firmware build or release version.
+    validations:
+      required: true
+  - type: input
+    id: download
+    attributes:
+      label: Download URL
+      description: Exact firmware archive or image asset from a public GitHub release. No latest, shortened, private or temporary links. Files must be smaller than 2 GiB.
+      placeholder: https://github.com/owner/project/releases/download/v1.0/firmware.zip
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: Official release documentation, source code or public author page supporting this build.
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Applicable license or specific distribution terms. Do not assume all firmware components share one license.
+    validations:
+      required: true
+  - type: textarea
+    id: redistribution
+    attributes:
+      label: Redistribution permission
+      description: Explain why KosherHub may host this file. Link the license or public permission and include required author credits, notices and source obligations.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility
+      description: Exact model, chipset, hardware revision, storage variant, base firmware and tested features. Clearly mark anything untested.
+    validations:
+      required: true
+  - type: textarea
+    id: installation
+    attributes:
+      label: Installation instructions
+      description: Include backup requirements, tools, flashing steps and a recovery method. Commands are preserved as documentation and never run by the importer.
+    validations:
+      required: true

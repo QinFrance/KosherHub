@@ -1,0 +1,29 @@
+name: Check contribution changes
+on:
+  pull_request:
+    paths:
+      - 'data/contributions/**'
+      - 'backend/**'
+      - 'shared/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/app-request.yml'
+      - '.github/workflows/contribution-checks.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Test proposal validation and canonical catalog overlays
+        run: gradle :backend:test :backend:exportCatalog --no-daemon --console=plain

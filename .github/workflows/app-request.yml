@@ -1,12 +1,15 @@
-name: Validate app issue
+name: Review app and ROM contributions
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, reopened]
 permissions:
   contents: read
+concurrency:
+  group: contribution-${{ github.event.issue.number }}
+  cancel-in-progress: false
 jobs:
   validate:
-    if: startsWith(github.event.issue.title, '[App]')
+    if: github.repository == 'QinFrance/KosherHub' && github.event.issue.state == 'open' && (startsWith(github.event.issue.title, '[App]') || startsWith(github.event.issue.title, '[ROM]'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -23,7 +26,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
-      - name: Validate upstream metadata and prepare review
+      - name: Validate contribution parser and publication rules
+        run: gradle :backend:test --no-daemon --console=plain
+      - name: Validate exact release metadata and prepare review
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gradle :backend:validateAppIssue --console=plain

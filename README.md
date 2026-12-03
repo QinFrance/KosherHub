@@ -8,7 +8,7 @@ The interface uses **Compose Multiplatform UI on Kotlin/Wasm**, real Material 3 
 
 The palette has exactly two families: blue and achromatic neutrals. Every Material color role is explicitly set for light and dark themes. Genuine app logos are bundled locally and rendered in monochrome. Google Material Symbols Rounded are bundled locally under Apache 2.0. Noto Sans Hebrew supports both English and Hebrew names and is bundled under the SIL Open Font License. Sources and hashes are in `resources/`.
 
-Desktop uses a compact side navigation and adaptive grids. Mobile uses a bottom navigation bar. App, phone and file details have their own shareable hash routes, parent Back controls, and native browser Back/Forward support. Search/filter state survives returning from a detail page. There are no accounts, cookies, trackers, ads, or saved preferences.
+Desktop uses a compact side navigation and adaptive grids. Mobile uses a bottom navigation bar. App, phone and file details have their own shareable hash routes, parent Back controls, and native browser Back/Forward support. Search/filter state survives returning from a detail page. Browsing and downloading require no account; the site sets no cookies and includes no trackers, ads, or saved preferences. Submitting a contribution opens GitHub and requires a GitHub account.
 
 ## Build
 
@@ -35,7 +35,7 @@ The approved firmware sources are DietDroid and Noochtech, requested by the owne
 
 Simple Keyboard is an unmodified Apache-2.0 APK with its license, notices and source archive. Fossify Calculator 1.4.0 is hosted with its exact reviewed F-Droid corresponding-source package, Fossify Commons 6.1.0 sources, GPL license and notices. New GPL versions require a corresponding-source review before mirroring. CFOP contributes 14 factual app records under its separate CC-BY-NC-SA-4.0 metadata license; unverified third-party binary rights are not inferred from that catalog license. Their original release downloads remain available until redistribution requirements are established.
 
-GitHub app issues are processed entirely in Kotlin. They produce a review branch or metadata-only PR; untrusted issue text is never executed and cannot approve or download a new APK. Regular source refreshes do not depend on contributions.
+App and ROM contributions use [GitHub Issue forms](https://github.com/QinFrance/KosherHub/issues/new/choose), available through the site's **Contribute** page. Kotlin validates the exact public GitHub release asset and prepares an immutable review branch and pull request. A maintainer reviews the source, redistribution terms, compatibility and installation notes before merging. Only merged records under `data/contributions/` can enter the separate mirror step; the current issue body and exact upstream asset metadata are rechecked before downloading. Files are never executed. A successful, size- and SHA-256-verified transfer to KosherHub Releases is required before the contribution appears in the public catalog. Failed updates retain the previous published version. Regular source refreshes do not depend on contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for the complete process.
 
 ## Community
 
@@ -43,11 +43,11 @@ Contact uses GitHub issues. The coffee icon opens a support dialog; no payment d
 
 Application code is MIT licensed. Data, font, icon, APK and source-archive licenses remain separate and retain their attribution. Never commit credentials, private chat content, private contact details, or runtime files.
 
-## Six sections
+## Catalog sections
 
-Main navigation: Phones, ROMs, Guides, Tools, Filters, Reviews. The app catalog is a subgroup in Tools; existing `#apps` and app detail links remain valid. Guide and tool downloads retain their original device/resource indices, so saved links keep working.
+Main navigation: Phones, ROMs, Guides and Tools. The app catalog is a subgroup in Tools; existing `#apps` and app detail links remain valid. Guide and tool downloads retain their original device/resource indices, so saved links keep working.
 
-`data/sections.json` is the canonical list for additional entries, including filter listings and authored reviews. It starts empty: no provider claims, ratings, or reviews are fabricated. Each entry has a unique slug `id`, `title`, one of the six section keys in `section`, and optional `summary`, `body`, `deviceId`, `url`, and `source`. Edit this file and push to rebuild the public catalog. Removing an entry here removes it from the next export.
+`data/sections.json` is the canonical list for additional entries. It starts empty: no provider claims, ratings, or reviews are fabricated. Each entry has a unique slug `id`, `title`, a section key in `section`, and optional `summary`, `body`, `deviceId`, `url`, and `source`. Legacy filter/review keys remain supported by the data model, without adding them to public navigation. Edit this file and push to rebuild the public catalog. Removing an entry here removes it from the next export.
 
 The Ktor API also exposes section counts at `/api/sections`, device resource lists at `/api/guides` and `/api/tools`, and published entries at `/api/filters` and `/api/reviews`.
 

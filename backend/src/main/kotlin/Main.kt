@@ -14,7 +14,7 @@ fun loadCatalog(path:String = System.getenv("CATALOG_PATH")?:"data/catalog.json"
     val catalog = loadSectionEntries(catalogJson.decodeFromString<Catalog>(File(path).readText()))
     val mirrors = File("data/firmware-mirrors.json")
     val withFirmware = if (mirrors.exists()) applyFirmwareMirrors(catalog, catalogJson.decodeFromString<FirmwareMirrorIndex>(mirrors.readText()).assets) else catalog
-    return mergeCommunityApps(withFirmware)
+    return mergeContributions(mergeCommunityApps(withFirmware))
 }
 fun Application.module(catalog:Catalog = loadCatalog()) {
     install(ContentNegotiation){json(catalogJson)}
@@ -36,6 +36,7 @@ fun Application.module(catalog:Catalog = loadCatalog()) {
 fun main(args:Array<String>){
     if("--sync-community" in args){syncCommunityApps();return}
     if("--mirror-community" in args){mirrorCommunityApps();return}
+    if("--mirror-contributions" in args){mirrorContributions();return}
     if("--assets" in args){prepareUiAssets();return}
     if("--mirror-releases" in args){mirrorReleaseAssets();return}
     if("--sync" in args){syncCatalog();return}
