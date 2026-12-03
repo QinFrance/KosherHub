@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "devices": [
         {
             "id": "cat-s22-flip",
@@ -554,11 +554,11 @@
             "category": "Communication",
             "repository": "https://github.com/cfopuser/app-store",
             "license": "Binary rights unverified",
-            "version": "bezeq-v74.1.42",
-            "downloadUrl": "https://github.com/cfopuser/app-store/releases/download/bezeq-v74.1.42/bezeq-patched-74.1.42.apk",
+            "version": "bezeq-v74.2.60",
+            "downloadUrl": "https://github.com/cfopuser/app-store/releases/download/bezeq-v74.2.60/bezeq-patched-74.2.60.apk",
             "sourceArchive": "",
             "sha256": "",
-            "bytes": 52119888,
+            "bytes": 52082985,
             "status": "community-release",
             "notes": "CFOP community-modified build, not an official publisher release. Kosher suitability and binary redistribution rights have not been verified by KosherHub. Factual catalog metadata is attributed to cfopuser/app-store (CC-BY-NC-SA-4.0); that catalog license does not establish rights to third-party APKs. This APK is not mirrored by KosherHub.",
             "source": "",
