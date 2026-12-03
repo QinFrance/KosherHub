@@ -53,13 +53,17 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.ComposeViewport
 import kotlinx.browser.document
 import kotlinx.browser.window
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.await
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.kosherhub.resources.*
 
 private const val repository = "https://github.com/QinFrance/KosherHub"
+private const val textCatalog = "https://raw.githubusercontent.com/QinFrance/KosherHub/main/frontend/src/jsMain/resources/llms-full.txt"
 private val json = Json { ignoreUnknownKeys = true }
 private val sections = listOf("phones", "roms", "guides", "tools")
 private val appReturnSections = mutableMapOf<String,String>()
@@ -137,7 +141,7 @@ private fun palette(dark: Boolean): ColorScheme {
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun startCatalog() {
-    document.getElementById("loading")?.remove()
+    if (window.location.protocol == "file:") return
     ComposeViewport(document.body!!, configure = { isA11YEnabled = true }) { CatalogApp() }
 }
 
@@ -170,24 +174,49 @@ fun startCatalog() {
     val filters = remember { mutableStateMapOf<String,String>() }
     val gridStates = remember { mutableMapOf<String,LazyGridState>() }
     DisposableEffect(Unit) {
+        document.getElementById("loading")?.remove()
         val listener: (org.w3c.dom.events.Event) -> Unit = { route=routeFromHash(); overlay="" }
         window.addEventListener("hashchange", listener)
         onDispose { window.removeEventListener("hashchange", listener) }
     }
     LaunchedEffect(retry) {
-        loading=true; failed=false
+        loading = true
+        failed = false
         try {
-            val response=window.fetch("catalog.json").await<org.w3c.fetch.Response>()
-            check(response.ok)
-            catalog=json.decodeFromString<Catalog>(response.text().await<kotlin.js.JsString>().toString())
-            try {
-                val health=window.fetch("link-health.json").await<org.w3c.fetch.Response>()
-                if(health.ok) {
-                    val snapshot=json.decodeFromString<SourceLinkSnapshot>(health.text().await<kotlin.js.JsString>().toString())
-                    sourceLinkStates.clear();sourceLinkStates.putAll(snapshot.results.associateBy {it.url})
-                }
-            } catch (_:Exception) { /* Link checks are optional; the catalog remains usable. */ }
-        } catch (_: Exception) { failed=true } finally { loading=false }
+            catalog = withTimeout(20_000) {
+                val response = window.fetch("catalog.json").await<org.w3c.fetch.Response>()
+                check(response.ok)
+                json.decodeFromString<Catalog>(response.text().await<kotlin.js.JsString>().toString())
+            }
+        } catch (_: TimeoutCancellationException) {
+            failed = true
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            failed = true
+        } finally {
+            loading = false
+        }
+    }
+    LaunchedEffect(loading, failed) {
+        if (loading || failed) return@LaunchedEffect
+        try {
+            val snapshot = withTimeout(10_000) {
+                val response = window.fetch("link-health.json").await<org.w3c.fetch.Response>()
+                if (!response.ok) return@withTimeout null
+                json.decodeFromString<SourceLinkSnapshot>(response.text().await<kotlin.js.JsString>().toString())
+            }
+            if (snapshot != null) {
+                sourceLinkStates.clear()
+                sourceLinkStates.putAll(snapshot.results.associateBy { it.url })
+            }
+        } catch (_: TimeoutCancellationException) {
+            // Link checks can be unavailable independently of the catalog.
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // The catalog can still be browsed without source status.
+        }
     }
     LaunchedEffect(route) { document.title = "${title(route.section)} · JHub" }
     MaterialExpressiveTheme(colorScheme=palette(dark), typography=catalogTypography()) {
@@ -201,7 +230,10 @@ fun startCatalog() {
                         Box(Modifier.weight(1f).fillMaxWidth()) {
                             when {
                                 loading -> Box(Modifier.fillMaxSize(), contentAlignment=Alignment.Center) { CircularProgressIndicator(Modifier.size(32.dp)) }
-                                failed -> EmptyState(KosherSymbols.Refresh, "Couldn’t load the catalog") { FilledTonalButton(onClick={ retry++ }) { Text("Retry") } }
+                                failed -> EmptyState(KosherSymbols.Refresh, "Couldn’t load the catalog") {
+                                    FilledTonalButton(onClick={ retry++ }) { Text("Retry") }
+                                    TextButton(onClick={open(textCatalog)}) { Text("Browse the text catalog") }
+                                }
                                 else -> AnimatedContent(route, transitionSpec={ androidx.compose.animation.fadeIn(tween(130)) togetherWith androidx.compose.animation.fadeOut(tween(90)) }, label="page") { current ->
                                     val device=catalog.devices.find { it.id==current.id }
                                     val app=catalog.apps.find { it.id==current.id }
