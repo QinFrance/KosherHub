@@ -105,7 +105,7 @@ fun mirrorApps() {
             File(root, "$slug.NOTICE.txt").writeText(buildString {
                 appendLine(app.name); appendLine("Upstream: ${app.repository}"); appendLine("Version: $tag")
                 appendLine(source.attribution); appendLine("License: ${source.license}")
-                appendLine("Unmodified upstream APK, redistributed by KosherHub. Original in-APK licenses, notices, and signing certificate are retained.")
+                appendLine("Unmodified upstream APK, redistributed by JHub. Original in-APK licenses, notices, and signing certificate are retained.")
                 appendLine("No kosher certification is asserted."); appendLine("APK SHA-256: $hash")
                 appendLine("Source: $slug.SOURCE.tar.gz"); appendLine("Source provenance: $sourceUrl")
                 appendLine("Source SHA-256: ${sha256(sourceBytes)}")

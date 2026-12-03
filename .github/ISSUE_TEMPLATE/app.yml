@@ -1,5 +1,5 @@
 name: Add or update an app
-description: Propose an Android APK for review and hosting on KosherHub.
+description: Propose an Android APK for review and hosting on JHub.
 title: '[App] '
 body:
   - type: markdown
@@ -20,7 +20,7 @@ body:
     id: entry
     attributes:
       label: Existing entry ID
-      description: Required for an update. Use the app ID from its KosherHub detail URL; leave blank for a new app.
+      description: Required for an update. Use the app ID from its JHub detail URL; leave blank for a new app.
       placeholder: simple-keyboard
   - type: input
     id: name
@@ -72,7 +72,7 @@ body:
     id: redistribution
     attributes:
       label: Redistribution permission
-      description: Explain why KosherHub may host this APK. Link the license or public permission and include required credits and notices. Permission to copy a catalog does not establish APK rights.
+      description: Explain why JHub may host this APK. Link the license or public permission and include required credits and notices. Permission to copy a catalog does not establish APK rights.
     validations:
       required: true
   - type: textarea

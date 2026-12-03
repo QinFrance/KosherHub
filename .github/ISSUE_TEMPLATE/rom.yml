@@ -20,7 +20,7 @@ body:
     id: device
     attributes:
       label: Device ID
-      description: 'Exact KosherHub device ID: cat-s22-flip, nokia-800-tough, nokia-3210-4g, tcl-flip-2, tiq-mini-m5, f21-pro, or f21-pro-plus-unisoc-t310. Include the hardware revision below.'
+      description: 'Exact JHub device ID: cat-s22-flip, nokia-800-tough, nokia-3210-4g, tcl-flip-2, tiq-mini-m5, f21-pro, or f21-pro-plus-unisoc-t310. Include the hardware revision below.'
       placeholder: f21-pro
     validations:
       required: true
@@ -28,7 +28,7 @@ body:
     id: existing_rom
     attributes:
       label: Existing ROM URL
-      description: Required for an update. Use the existing ROM's original source URL from the catalog, not its KosherHub mirror URL. Leave blank for a new ROM.
+      description: Required for an update. Use the existing ROM's original source URL from the catalog, not its JHub mirror URL. Leave blank for a new ROM.
   - type: input
     id: name
     attributes:
@@ -77,7 +77,7 @@ body:
     id: redistribution
     attributes:
       label: Redistribution permission
-      description: Explain why KosherHub may host this file. Link the license or public permission and include required author credits, notices and source obligations.
+      description: Explain why JHub may host this file. Link the license or public permission and include required author credits, notices and source obligations.
     validations:
       required: true
   - type: textarea

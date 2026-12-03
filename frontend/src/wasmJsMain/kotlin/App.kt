@@ -176,7 +176,7 @@ fun startCatalog() {
             catalog=json.decodeFromString<Catalog>(response.text().await<kotlin.js.JsString>().toString())
         } catch (_: Exception) { failed=true } finally { loading=false }
     }
-    LaunchedEffect(route) { document.title = "${title(route.section)} · KosherHub" }
+    LaunchedEffect(route) { document.title = "${title(route.section)} · JHub" }
     MaterialExpressiveTheme(colorScheme=palette(dark), typography=catalogTypography()) {
         Surface(Modifier.fillMaxSize(), color=MaterialTheme.colorScheme.background) {
             BoxWithConstraints {
@@ -252,7 +252,7 @@ fun startCatalog() {
         Surface(shape=RoundedCornerShape(12.dp),color=MaterialTheme.colorScheme.primary,modifier=Modifier.size(if(compact)32.dp else 38.dp)) {
             Box(contentAlignment=Alignment.Center) {Glyph(KosherSymbols.Logo,null,if(compact)23 else 28,MaterialTheme.colorScheme.onPrimary)}
         }
-        Text("kosherhub",fontSize=if(compact)20.sp else 23.sp,fontWeight=FontWeight.Bold,letterSpacing=(-0.8).sp)
+        Text("JHub",fontSize=if(compact)20.sp else 23.sp,fontWeight=FontWeight.Bold,letterSpacing=(-0.8).sp)
     }
 }
 @Composable private fun Sidebar(route: Route,catalog: Catalog,navigate:(Route)->Unit,overlay:(String)->Unit) {

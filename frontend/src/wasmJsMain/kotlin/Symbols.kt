@@ -1,7 +1,7 @@
 // Material Symbols Rounded by Google, Apache-2.0.
 // Source: https://github.com/google/material-design-icons
 // Modified only for Kotlin representation. Keep MATERIAL-LICENSE.txt with distribution.
-// Original KosherHub mark uses a 48×48 viewport; Material paths use a 960×960 viewport and translateY=960.
+// Original JHub mark uses a 48×48 viewport; Material paths use a 960×960 viewport and translateY=960.
 data class SymbolPath(val viewport: Float, val translateY: Float, val paths: List<String>)
 object KosherSymbols {
     val Phone = SymbolPath(960f, 960f, listOf("M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm228.5-611.5Q520-743 520-760t-11.5-28.5Q497-800 480-800t-28.5 11.5Q440-777 440-760t11.5 28.5Q463-720 480-720t28.5-11.5Z"))
@@ -30,6 +30,6 @@ object KosherSymbols {
     val Code = SymbolPath(960f, 960f, listOf("m193-479 155 155q11 11 11 28t-11 28q-11 11-28 11t-28-11L108-452q-6-6-8.5-13T97-480q0-8 2.5-15t8.5-13l184-184q12-12 28.5-12t28.5 12q12 12 12 28.5T349-635L193-479Zm574-2L612-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L668-268q-12 12-28 11.5T612-269q-12-12-12-28.5t12-28.5l155-155Z"))
     val Mail = SymbolPath(960f, 960f, listOf("M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z"))
     val Bookmark = SymbolPath(960f, 960f, listOf("m480-240-168 72q-40 17-76-6.5T200-241v-519q0-33 23.5-56.5T280-840h400q33 0 56.5 23.5T760-760v519q0 43-36 66.5t-76 6.5l-168-72Zm0-88 200 86v-518H280v518l200-86Zm0-432H280h400-200Z"))
-    val Logo = SymbolPath(48f, 0f, listOf("M10 6h6a2 2 0 0 1 2 2v11.2L30.8 6.6A2 2 0 0 1 32.2 6H39a1 1 0 0 1 .7 1.7L24 23.4l16 16.9A1 1 0 0 1 39.3 42h-7a2 2 0 0 1-1.4-.6L18 27.7V40a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"))
+    val Logo = SymbolPath(48f, 0f, listOf("M15 6h22a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5v14c0 9-5 14-13 14S6 37 6 30v-2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v2c0 3 1.5 4.5 4 4.5s4-1.5 4-5V14h-8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"))
     val Github = SymbolPath(24f, 0f, listOf("M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.3.8-.5v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.5 5.8.4.4.8 1.1.8 2.2v3c0 .3.2.7.8.5A11.4 11.4 0 0 0 12 .8Z"))
 }
