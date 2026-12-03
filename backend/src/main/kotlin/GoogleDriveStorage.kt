@@ -117,6 +117,13 @@ internal fun buildDownloadManifest(dataDir: File = File("data")): DownloadManife
         }
     }
 
+    val dietDroidFile = File(dataDir, "dietdroid-drive-mirrors.json")
+    if (dietDroidFile.exists()) {
+        runCatching { catalogJson.decodeFromString<DriveArchiveIndex>(dietDroidFile.readText()) }.getOrNull()?.mirrors?.forEach {
+            register(it.sha256, it.driveFileId, it.file.name, it.bytes, it.file.mimeType)
+        }
+    }
+
     val extraFile = File(dataDir, "gdrive-files.json")
     if (extraFile.exists()) {
         runCatching { catalogJson.decodeFromString<DownloadManifest>(extraFile.readText()) }.getOrNull()?.entries?.values?.forEach {

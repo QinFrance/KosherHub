@@ -31,7 +31,7 @@ private const val DRIVE_NOTICE = "Files from DietDroid's original archive, liste
 @Serializable data class DriveArchiveFolder(val id: String, val path: String, val parentId: String = "")
 @Serializable data class DriveArchiveFile(val id: String, val name: String, val path: String, val parentId: String, val bytes: Long, val modifiedAt: Long, val deviceId: String = "", val kind: String, val mimeType: String, val sourceUrl: String)
 @Serializable data class DriveArchiveSource(val schemaVersion: Int = 1, val sourceFolderId: String = DRIVE_ROOT, val sourceUrl: String = "https://drive.google.com/drive/folders/$DRIVE_ROOT", val folders: List<DriveArchiveFolder>, val files: List<DriveArchiveFile>)
-@Serializable data class DriveArchiveMirror(val file: DriveArchiveFile, val sha256: String, val bytes: Long, val mirrorUrl: String = "", val parts: List<DownloadPart> = emptyList(), val mirroredAt: String)
+@Serializable data class DriveArchiveMirror(val file: DriveArchiveFile, val sha256: String, val bytes: Long, val mirrorUrl: String = "", val parts: List<DownloadPart> = emptyList(), val mirroredAt: String, val driveFileId: String = "")
 @Serializable data class DriveArchivePending(val id: String, val reason: String)
 @Serializable data class DriveArchiveIndex(val schemaVersion: Int = 1, val repository: String = DRIVE_TARGET, val sourceFolderId: String = DRIVE_ROOT, val updated: String = "", val status: String = "not-requested", val mirrors: List<DriveArchiveMirror> = emptyList(), val pending: List<DriveArchivePending> = emptyList())
 internal data class DrivePublicMetadata(val id: String, val name: String, val bytes: Long, val modifiedAt: Long)
@@ -173,8 +173,14 @@ private fun validDriveMirror(mirror: DriveArchiveMirror): Boolean = runCatching 
         val uri = URI(url)
         require(uri.scheme == "https" && uri.host == "github.com" && uri.userInfo == null && uri.port == -1 && uri.rawQuery == null && uri.fragment == null && uri.rawPath.startsWith("/$DRIVE_TARGET/releases/download/"))
     }
-    if (mirror.parts.isEmpty()) { require(mirror.bytes <= MAX_RELEASE_ASSET_BYTES); own(mirror.mirrorUrl) }
-    else {
+    if (mirror.parts.isEmpty()) {
+        if (mirror.driveFileId.isNotBlank() && isDriveMirrorUrl(mirror.mirrorUrl)) {
+            require(mirror.bytes in 1..DRIVE_MAX_BYTES)
+        } else {
+            require(mirror.bytes <= MAX_RELEASE_ASSET_BYTES)
+            own(mirror.mirrorUrl)
+        }
+    } else {
         require(mirror.mirrorUrl.isBlank() && mirror.parts.size >= 2 && mirror.parts.sumOf { it.bytes } == mirror.bytes)
         require(mirror.parts.map { it.name }.distinct().size == mirror.parts.size)
         mirror.parts.forEach { require(it.bytes in 1..DRIVE_PART_BYTES && driveSha.matches(it.sha256) && it.name.isNotBlank()); own(it.url) }
@@ -183,12 +189,22 @@ private fun validDriveMirror(mirror: DriveArchiveMirror): Boolean = runCatching 
     true
 }.getOrDefault(false)
 
+internal data class UploadedDriveArchive(val url: String, val driveFileId: String = "")
+
 internal interface DriveArchiveTransport {
     fun metadata(file: DriveArchiveFile): DrivePublicMetadata
     fun download(file: DriveArchiveFile, destination: File): CheckedTransfer
     fun upload(file: DriveArchiveFile, assetName: String, data: File, checked: CheckedTransfer): String
+    fun uploadFile(file: DriveArchiveFile, assetName: String, data: File, checked: CheckedTransfer): UploadedDriveArchive =
+        UploadedDriveArchive(upload(file, assetName, data, checked))
 }
-internal fun mirrorDriveFile(file: DriveArchiveFile, transport: DriveArchiveTransport, existing: List<DriveArchiveMirror> = emptyList(), partBytes: Long = DRIVE_PART_BYTES): DriveArchiveMirror {
+internal fun mirrorDriveFile(
+    file: DriveArchiveFile,
+    transport: DriveArchiveTransport,
+    existing: List<DriveArchiveMirror> = emptyList(),
+    partBytes: Long = DRIVE_PART_BYTES,
+    allowSingleFileAboveReleaseLimit: Boolean = false
+): DriveArchiveMirror {
     require(partBytes in 1..DRIVE_PART_BYTES)
     fun checkSource() { require(transport.metadata(file) == DrivePublicMetadata(file.id, file.name, file.bytes, file.modifiedAt)) { "Drive file changed; review a fresh inventory before transferring it" } }
     checkSource()
@@ -199,11 +215,11 @@ internal fun mirrorDriveFile(file: DriveArchiveFile, transport: DriveArchiveTran
         checkSource()
         val duplicate = existing.firstOrNull { it.bytes == checked.bytes && it.sha256 == checked.sha256 && validDriveMirror(it) }
         if (duplicate != null) return duplicate.copy(file = file, mirroredAt = Instant.now().toString())
-        val split = file.bytes > MAX_RELEASE_ASSET_BYTES || (partBytes != DRIVE_PART_BYTES && file.bytes > partBytes)
+        val split = !allowSingleFileAboveReleaseLimit && (file.bytes > MAX_RELEASE_ASSET_BYTES || (partBytes != DRIVE_PART_BYTES && file.bytes > partBytes))
         val mirror = if (!split) {
             val name = "${checked.sha256}--${driveSafeName(file.name)}"
-            val url = transport.upload(file, name, temporary, checked)
-            DriveArchiveMirror(file, checked.sha256, checked.bytes, url, mirroredAt = Instant.now().toString())
+            val uploaded = transport.uploadFile(file, name, temporary, checked)
+            DriveArchiveMirror(file, checked.sha256, checked.bytes, uploaded.url, mirroredAt = Instant.now().toString(), driveFileId = uploaded.driveFileId)
         } else {
             val parts = mutableListOf<DownloadPart>()
             temporary.inputStream().buffered().use { input ->
@@ -281,9 +297,8 @@ fun mergeDriveArchive(catalog: Catalog): Catalog {
     return applyDriveArchive(catalog, source, index.mirrors)
 }
 
-private class PublicDriveTransport(private val token: String) : DriveArchiveTransport {
+private class PublicDriveTransport(private val drive: GoogleDriveClient) : DriveArchiveTransport {
     private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(30)).followRedirects(HttpClient.Redirect.NEVER).build()
-    private val releases = mutableMapOf<String, JsonObject>()
     private fun getFollowing(start: URI, hosts: Set<String>): HttpResponse<InputStream> {
         var uri = start
         repeat(9) {
@@ -316,58 +331,18 @@ private class PublicDriveTransport(private val token: String) : DriveArchiveTran
         try { return input.use { copyDriveBytes(it, destination, file.bytes) } }
         finally { deadline.cancel(false); timer.shutdownNow() }
     }
-    private fun api(path: String, body: JsonObject? = null, missing: Boolean = false): JsonObject? {
-        require(path.startsWith("/repos/$DRIVE_TARGET/") && !path.contains("..") && '%' !in path.substringBefore('?') && '#' !in path)
-        val request = driveHttpBuilder(URI("https://api.github.com$path"), token, true).header("Accept", "application/vnd.github+json")
-        if (body == null) request.GET() else request.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body.toString()))
-        val response = client.send(request.build(), HttpResponse.BodyHandlers.ofInputStream())
-        if (missing && response.statusCode() == 404) { response.body().close(); return null }
-        require(response.statusCode() in 200..299) { response.body().close(); "Target GitHub API unavailable (HTTP ${response.statusCode()})" }
-        return catalogJson.parseToJsonElement(bounded(response.body(), 2_000_000)).jsonObject
-    }
-    override fun upload(file: DriveArchiveFile, assetName: String, data: File, checked: CheckedTransfer): String {
-        require(data.length() == checked.bytes && checked.bytes in 1..MAX_RELEASE_ASSET_BYTES && driveSha.matches(checked.sha256))
-        val tag = "dietdroid-drive-${file.id}"
-        var release = releases.getOrPut(tag) {
-            api("/repos/$DRIVE_TARGET/releases/tags/$tag", missing = true) ?: api("/repos/$DRIVE_TARGET/releases", buildJsonObject {
-                put("tag_name", tag); put("target_commitish", "main"); put("name", "DietDroid · ${file.name.take(150)}")
-                put("body", "$DRIVE_NOTICE\n\nSource: ${file.sourceUrl}\nArchive path: ${file.path}\nOriginal bytes: ${file.bytes}\n\nLarge files are stored in ordered byte-preserving parts. Full-file and part SHA-256 values are recorded at https://github.com/$DRIVE_TARGET/blob/main/data/dietdroid-drive-mirrors.json . Join every part in order and verify the full hash before use.")
-                put("draft", false); put("prerelease", false); put("make_latest", "false")
-            })!!
+    override fun upload(file: DriveArchiveFile, assetName: String, data: File, checked: CheckedTransfer): String =
+        uploadFile(file, assetName, data, checked).url
+    override fun uploadFile(file: DriveArchiveFile, assetName: String, data: File, checked: CheckedTransfer): UploadedDriveArchive {
+        require(data.length() == checked.bytes && checked.bytes in 1..DRIVE_MAX_BYTES && driveSha.matches(checked.sha256))
+        val existing = drive.findExisting(assetName)
+        val uploaded = if (existing != null && existing.size == checked.bytes &&
+            (existing.sha256Checksum.isBlank() || existing.sha256Checksum == checked.sha256)) existing
+        else drive.uploadResumable(assetName, data, file.mimeType).also {
+            require(it.size == checked.bytes) { "Uploaded Drive archive size mismatch" }
+            require(it.sha256Checksum.isBlank() || it.sha256Checksum == checked.sha256) { "Uploaded Drive archive SHA-256 mismatch" }
         }
-        val releaseId = release["id"]!!.jsonPrimitive.long.also { require(it > 0) }
-        val assets = release["assets"]?.jsonArray.orEmpty().toMutableList()
-        val found = assets.map { it.jsonObject }.singleOrNull { driveText(it["name"]) == assetName }
-        val uploaded = found ?: run {
-            val url = URI("https://uploads.github.com/repos/$DRIVE_TARGET/releases/$releaseId/assets?name=${URLEncoder.encode(assetName, StandardCharsets.UTF_8)}")
-            val request = driveHttpBuilder(url, token, true).header("Content-Type", "application/octet-stream").header("Accept", "application/vnd.github+json").POST(HttpRequest.BodyPublishers.ofFile(data.toPath())).build()
-            val response = client.send(request, HttpResponse.BodyHandlers.ofInputStream())
-            require(response.statusCode() == 201) { response.body().close(); "Target upload unavailable (HTTP ${response.statusCode()}); existing assets were not overwritten" }
-            catalogJson.parseToJsonElement(bounded(response.body(), 1_000_000)).jsonObject.also { assets += it; release = JsonObject(release + ("assets" to JsonArray(assets))); releases[tag] = release }
-        }
-        require(driveText(uploaded["name"]) == assetName && uploaded["size"]?.jsonPrimitive?.longOrNull == checked.bytes && driveText(uploaded["state"]) == "uploaded")
-        val target = driveText(uploaded["browser_download_url"])
-        val uri = URI(target)
-        require(uri.scheme == "https" && uri.host == "github.com" && uri.rawPath == "/$DRIVE_TARGET/releases/download/$tag/$assetName" && uri.userInfo == null && uri.port == -1 && uri.rawQuery == null && uri.fragment == null)
-        val digest = driveText(uploaded["digest"])
-        if (digest.isNotBlank()) require(releaseDigest(digest) == checked.sha256) { "Target upload SHA-256 mismatch" }
-        else {
-            // A content-addressed name alone is insufficient evidence for an old asset without an API digest.
-            val response = getFollowing(uri, driveGitHubDownloadHosts)
-            require(response.statusCode() == 200) { response.body().close(); "Target verification download failed" }
-            val actual = response.body().use { input ->
-                val hash = MessageDigest.getInstance("SHA-256"); var count = 0L
-                val buffer = ByteArray(256 * 1024)
-                while (true) {
-                    val read = input.read(buffer); if (read < 0) break; if (read == 0) continue
-                    count += read; require(count <= checked.bytes); hash.update(buffer, 0, read)
-                }
-                require(count == checked.bytes)
-                hash.digest().joinToString("") { "%02x".format(it) }
-            }
-            require(actual == checked.sha256) { "Target verification SHA-256 mismatch" }
-        }
-        return target
+        return UploadedDriveArchive(drive.downloadUrlFor(checked.sha256), uploaded.id)
     }
 }
 
@@ -376,10 +351,13 @@ fun mirrorDriveArchive() {
     val indexFile = File("data/dietdroid-drive-mirrors.json")
     val previous = if (indexFile.exists()) catalogJson.decodeFromString<DriveArchiveIndex>(indexFile.readText()) else DriveArchiveIndex()
     require(previous.schemaVersion == 1 && previous.repository == DRIVE_TARGET && previous.sourceFolderId == DRIVE_ROOT)
-    val token = System.getenv("GITHUB_TOKEN").orEmpty()
-    require(System.getenv("GITHUB_REPOSITORY") == DRIVE_TARGET && token.isNotBlank()) { "Archive transfer must use the target repository's scoped workflow token" }
-    val transport = PublicDriveTransport(token)
-    // Previously verified own-release assets are only reused after reading the entire Drive file
+    val drive = GoogleDriveClient(
+        requireNotNull(GoogleDriveConfig.fromEnvOrNull()) {
+            "Google Drive storage is required for DietDroid archive mirroring: set GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, and GDRIVE_FOLDER_ID"
+        }
+    )
+    val transport = PublicDriveTransport(drive)
+    // Previously verified Drive assets are only reused after reading the entire source file
     // and matching its actual SHA-256 and byte count. Source names alone never establish equality.
     val firmwareFile = File("data/firmware-mirrors.json")
     val firmware = if (firmwareFile.exists()) catalogJson.decodeFromString<FirmwareMirrorIndex>(firmwareFile.readText()).also {
@@ -401,13 +379,13 @@ fun mirrorDriveArchive() {
         if (mirrors.any { it.file == file && validDriveMirror(it) }) return@forEach
         try {
             val space = Files.getFileStore(File(System.getProperty("java.io.tmpdir")).toPath()).usableSpace
-            require(space > file.bytes + minOf(file.bytes, DRIVE_PART_BYTES) + 256L * 1024 * 1024) { "Insufficient temporary disk space for this original and one upload part" }
+            require(space > file.bytes + 256L * 1024 * 1024) { "Insufficient temporary disk space for this file" }
             val existingFirmware = firmware.filter { it.bytes == file.bytes && driveSha.matches(it.sha256) }.map { asset ->
-                DriveArchiveMirror(file, asset.sha256, asset.bytes, asset.mirrorUrl, mirroredAt = asset.mirroredAt)
+                DriveArchiveMirror(file, asset.sha256, asset.bytes, asset.mirrorUrl, mirroredAt = asset.mirroredAt, driveFileId = asset.driveFileId)
             }.filter(::validDriveMirror)
-            val mirror = mirrorDriveFile(file, transport, mirrors + existingFirmware)
+            val mirror = mirrorDriveFile(file, transport, mirrors + existingFirmware, allowSingleFileAboveReleaseLimit = true)
             mirrors += mirror; pending.remove(file.id)
-            println("Verified archive file ${file.id}: ${file.bytes} bytes, ${mirror.parts.size} parts, SHA-256 ${mirror.sha256}")
+            println("Verified archive file ${file.id} mirrored to Google Drive: ${file.bytes} bytes, SHA-256 ${mirror.sha256}")
         } catch (error: Exception) {
             val message = error.message.orEmpty().replace(Regex("https?://\\S+"), "[source URL]").take(240).ifBlank { "Transfer needs another attempt" }
             pending[file.id] = DriveArchivePending(file.id, message)
