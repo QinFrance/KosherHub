@@ -2,333 +2,1614 @@
     "schemaVersion": 1,
     "repository": "QinFrance/KosherHub",
     "sourceFolderId": "1LuJlDJ37bZuQDFDIwAXzOE7FHwJoLPul",
-    "updated": "2026-12-03T17:51:54.180861489Z",
+    "updated": "2026-12-04T05:15:21.244254257Z",
     "status": "partial",
-    "mirrors": [],
+    "mirrors": [
+        {
+            "file": {
+                "id": "1-eMC8I8CwdYrJjxWVhrPr4X5xmJ0c3kq",
+                "name": "description.txt",
+                "path": "nokia_800_tough/description.txt",
+                "parentId": "1woX8mN_vl6wH3-9jKb8wIuKMsJcDT16I",
+                "bytes": 34,
+                "modifiedAt": 1747884622000,
+                "deviceId": "nokia-800-tough",
+                "kind": "guide",
+                "mimeType": "text/plain",
+                "sourceUrl": "https://drive.google.com/file/d/1-eMC8I8CwdYrJjxWVhrPr4X5xmJ0c3kq/view"
+            },
+            "sha256": "47145fad542ede32fd0484a9ecf81a7feb627efdedd08e344037de5d25dc7990",
+            "bytes": 34,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/47145fad542ede32fd0484a9ecf81a7feb627efdedd08e344037de5d25dc7990",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:48:53.568088621Z",
+            "driveFileId": "14p_khsv0Hf6zaHty9i9H9ihudzZNcgAK"
+        },
+        {
+            "file": {
+                "id": "14rW-alSaD5RLDOmBnJnDfsFGZJZVGzIs",
+                "name": "instructions.txt",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/instructions.txt",
+                "parentId": "1BVO4cC7zic_7f65XztGPXgRsYqEvMTWn",
+                "bytes": 87,
+                "modifiedAt": 1757704999000,
+                "deviceId": "f21-pro",
+                "kind": "guide",
+                "mimeType": "text/plain",
+                "sourceUrl": "https://drive.google.com/file/d/14rW-alSaD5RLDOmBnJnDfsFGZJZVGzIs/view"
+            },
+            "sha256": "b9505adfc161f4b31198d9d2c2e3e7012846015a480571412e0f9d14616f3a15",
+            "bytes": 87,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/b9505adfc161f4b31198d9d2c2e3e7012846015a480571412e0f9d14616f3a15",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:48:57.543019080Z",
+            "driveFileId": "1YXuWaZSc_EeCE5YKlpHg1s-mllxiQGdk"
+        },
+        {
+            "file": {
+                "id": "10UbJVAfe9obKn6o82jqh8wOfULy1KmEa",
+                "name": "instructions.txt",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/instructions.txt",
+                "parentId": "1JLvVTn0bQYUa5nJuBFkyR1AsMsvM0Aev",
+                "bytes": 87,
+                "modifiedAt": 1757704999000,
+                "deviceId": "f21-pro",
+                "kind": "guide",
+                "mimeType": "text/plain",
+                "sourceUrl": "https://drive.google.com/file/d/10UbJVAfe9obKn6o82jqh8wOfULy1KmEa/view"
+            },
+            "sha256": "b9505adfc161f4b31198d9d2c2e3e7012846015a480571412e0f9d14616f3a15",
+            "bytes": 87,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/b9505adfc161f4b31198d9d2c2e3e7012846015a480571412e0f9d14616f3a15",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:00.034585447Z",
+            "driveFileId": "1YXuWaZSc_EeCE5YKlpHg1s-mllxiQGdk"
+        },
+        {
+            "file": {
+                "id": "1SSVBENpk9gXkaff19eiTgLk_ljTeHKVs",
+                "name": "description.txt",
+                "path": "f21_pro/firmware/f21_a.i.v._kosher/description.txt",
+                "parentId": "1cr2YsxcFH9A-xJAfTxhYYWdt1dwPKDDP",
+                "bytes": 500,
+                "modifiedAt": 1747884500000,
+                "deviceId": "f21-pro",
+                "kind": "guide",
+                "mimeType": "text/plain",
+                "sourceUrl": "https://drive.google.com/file/d/1SSVBENpk9gXkaff19eiTgLk_ljTeHKVs/view"
+            },
+            "sha256": "bbe56cf23064984ff7b07f697195b2c46fffa786e6545459d58051d3b3eecd03",
+            "bytes": 500,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/bbe56cf23064984ff7b07f697195b2c46fffa786e6545459d58051d3b3eecd03",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:03.253277824Z",
+            "driveFileId": "12_RoLIwMY0bBal7NtIyVNt4FUQV-y7f4"
+        },
+        {
+            "file": {
+                "id": "10aV3_2CCw12YFL-DQHhMLzGOYDE8dyQG",
+                "name": "aw87xxx_acf_aw87359.bin",
+                "path": "f21_pro/speaker-fix/aw87xxx_acf_aw87359.bin",
+                "parentId": "1-NTWMBq3B966YCJjXOTASDj-26B4h4Ek",
+                "bytes": 592,
+                "modifiedAt": 1757567949000,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/10aV3_2CCw12YFL-DQHhMLzGOYDE8dyQG/view"
+            },
+            "sha256": "c9b51f923ca2f6ee4e41c57bfaa6df030834a8670ab017e5ba82d6258ed40534",
+            "bytes": 592,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c9b51f923ca2f6ee4e41c57bfaa6df030834a8670ab017e5ba82d6258ed40534",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:08.098808837Z",
+            "driveFileId": "17YUJAt4Zhd518581J1qCsju29-_UEpA4"
+        },
+        {
+            "file": {
+                "id": "1TKi4yy-bpE_tespwx7TLsc_ncYBajraT",
+                "name": "aw87xxx_acf_aw87391.bin",
+                "path": "f21_pro/speaker-fix/aw87xxx_acf_aw87391.bin",
+                "parentId": "1-NTWMBq3B966YCJjXOTASDj-26B4h4Ek",
+                "bytes": 818,
+                "modifiedAt": 1757567949000,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1TKi4yy-bpE_tespwx7TLsc_ncYBajraT/view"
+            },
+            "sha256": "d1bc9c4198ce253fd627b961c1c74a7dabf990c568320a63e39ee62b1741e853",
+            "bytes": 818,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/d1bc9c4198ce253fd627b961c1c74a7dabf990c568320a63e39ee62b1741e853",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:12.012597862Z",
+            "driveFileId": "1SQ1Ocqc3S-fPz24ntIcFllj9BXdnpQWv"
+        },
+        {
+            "file": {
+                "id": "1P8_VOgthM4sMMkXtYemR5cGuRcnV1Ad4",
+                "name": "aw87xxx_acf.bin",
+                "path": "f21_pro/speaker-fix/aw87xxx_acf.bin",
+                "parentId": "1-NTWMBq3B966YCJjXOTASDj-26B4h4Ek",
+                "bytes": 850,
+                "modifiedAt": 1757567949000,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1P8_VOgthM4sMMkXtYemR5cGuRcnV1Ad4/view"
+            },
+            "sha256": "e117ccb04b52d2893ad73fb98d639a5bb0185e3ab8cc48f9d2538dc15539f77a",
+            "bytes": 850,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/e117ccb04b52d2893ad73fb98d639a5bb0185e3ab8cc48f9d2538dc15539f77a",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:16.029146361Z",
+            "driveFileId": "1j_91Q2hvPK472L_uDIZUD3VrrVAkYfgy"
+        },
+        {
+            "file": {
+                "id": "1a9BNoIvLYXz3C7_Mv-eur5JfF--3aEHx",
+                "name": "vbmeta.zip",
+                "path": "tcl_flip_2/firmware/darth_roms/vbmeta.zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 15308,
+                "modifiedAt": 1749739871000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1a9BNoIvLYXz3C7_Mv-eur5JfF--3aEHx/view"
+            },
+            "sha256": "82f7281de877ea75384aa9cf2268e8025d716619a3485591f115fecbee9e9ba8",
+            "bytes": 15308,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/82f7281de877ea75384aa9cf2268e8025d716619a3485591f115fecbee9e9ba8",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:20.264551833Z",
+            "driveFileId": "1Nu0avPkI2uGDGpn_MYQT6SxJhJQbWC69"
+        },
+        {
+            "file": {
+                "id": "16iArqYhBi-P0-XE7I9NACxTlEliodTW_",
+                "name": "ns-vMouse2.zip",
+                "path": "tcl_flip_2/magisk_modules/ns-vMouse2.zip",
+                "parentId": "1jaDwVD36nAnWaYwTbMwG2_qcxZtOpzza",
+                "bytes": 29541,
+                "modifiedAt": 1747894231000,
+                "deviceId": "tcl-flip-2",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/16iArqYhBi-P0-XE7I9NACxTlEliodTW_/view"
+            },
+            "sha256": "c71ef4321eac419bd16385302b6ce4b081d2926ec6209afd20e4db69f843248d",
+            "bytes": 29541,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c71ef4321eac419bd16385302b6ce4b081d2926ec6209afd20e4db69f843248d",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:24.345692141Z",
+            "driveFileId": "1__M90MXMgEl0M1oASmtA5e1GYv3a4Lkj"
+        },
+        {
+            "file": {
+                "id": "1diE5wv86G5rv3hFY39BP3WV3f25ddbFY",
+                "name": "rom_descriptions.jpg",
+                "path": "tcl_flip_2/firmware/darth_roms/rom_descriptions.jpg",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 39547,
+                "modifiedAt": 1749749099853,
+                "deviceId": "tcl-flip-2",
+                "kind": "guide",
+                "mimeType": "image/jpeg",
+                "sourceUrl": "https://drive.google.com/file/d/1diE5wv86G5rv3hFY39BP3WV3f25ddbFY/view"
+            },
+            "sha256": "3e26bd047496be6e6d555c7afe37aefe05ad215c44a9166ed7f7a0fef0ed4119",
+            "bytes": 39547,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/3e26bd047496be6e6d555c7afe37aefe05ad215c44a9166ed7f7a0fef0ed4119",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:28.102702164Z",
+            "driveFileId": "1XhzNcMaKdp_QnHbJ54upjQb8SdXFenhs"
+        },
+        {
+            "file": {
+                "id": "1AkII1nIgswYv2WuIe0-6tO9_D2sCG8FJ",
+                "name": "rom_info.png",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/rom_info.png",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 84928,
+                "modifiedAt": 1751373440000,
+                "deviceId": "tcl-flip-2",
+                "kind": "guide",
+                "mimeType": "image/png",
+                "sourceUrl": "https://drive.google.com/file/d/1AkII1nIgswYv2WuIe0-6tO9_D2sCG8FJ/view"
+            },
+            "sha256": "9d928556a6b2fd841fc67d6349a9ce38e51a2f92fac3cea05ea78e8f6ba7cefa",
+            "bytes": 84928,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/9d928556a6b2fd841fc67d6349a9ce38e51a2f92fac3cea05ea78e8f6ba7cefa",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:32.217447968Z",
+            "driveFileId": "1ZTKWSFeq2a9ay62Y4fAz7iu1-Fu_AUKE"
+        },
+        {
+            "file": {
+                "id": "1Ywv5l5DtSSh3LyDHfO6lDSRXIqO5MuaB",
+                "name": "Screenshot_20250522-013118_com.reddit.frontpage.png",
+                "path": "nokia_3210_4g/Screenshot_20250522-013118_com.reddit.frontpage.png",
+                "parentId": "171j2jG5Oc2H4AM0NhhAXQBGcp_D9s8Qw",
+                "bytes": 483230,
+                "modifiedAt": 1747891878000,
+                "deviceId": "nokia-3210-4g",
+                "kind": "guide",
+                "mimeType": "image/png",
+                "sourceUrl": "https://drive.google.com/file/d/1Ywv5l5DtSSh3LyDHfO6lDSRXIqO5MuaB/view"
+            },
+            "sha256": "6de6b891d7b4e54315812bc1de9f22d26eeb85cc579dbc7ef31e4a05f3cbe401",
+            "bytes": 483230,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/6de6b891d7b4e54315812bc1de9f22d26eeb85cc579dbc7ef31e4a05f3cbe401",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:36.469895801Z",
+            "driveFileId": "1BnZyQioLxX45SxTnZFJNJblMQTh-BiZX"
+        },
+        {
+            "file": {
+                "id": "1B_Wdvl5HNa4vfH6u_SMFGnoO-jRDpJPB",
+                "name": "aa4cat.zip",
+                "path": "cat_s22_flip/magisk_modules/aa4cat/aa4cat.zip",
+                "parentId": "1NBDiUbSGnkh8rzP9cusv6ClvvjNz8KEG",
+                "bytes": 3912748,
+                "modifiedAt": 1748449033985,
+                "deviceId": "cat-s22-flip",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1B_Wdvl5HNa4vfH6u_SMFGnoO-jRDpJPB/view"
+            },
+            "sha256": "bad40594278855b48f644527c8bd5627b82a157fa7f024e7d87e3e3f00be134f",
+            "bytes": 3912748,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/bad40594278855b48f644527c8bd5627b82a157fa7f024e7d87e3e3f00be134f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:42.425024966Z",
+            "driveFileId": "1Mu6005aZNg21xICm1ErgjqgqO9PpZxYf"
+        },
+        {
+            "file": {
+                "id": "1NGdlWgpkWaV5POEKeIvTXgvb7beE4VDh",
+                "name": "DocumentsUI.apk",
+                "path": "f21_pro/firmware/1.1.1/DocumentsUI/DocumentsUI.apk",
+                "parentId": "1XUbhODdbtTkrvR1euowVDhoby8ut4ujE",
+                "bytes": 4809026,
+                "modifiedAt": 1752381699000,
+                "deviceId": "f21-pro",
+                "kind": "app",
+                "mimeType": "application/vnd.android.package-archive",
+                "sourceUrl": "https://drive.google.com/file/d/1NGdlWgpkWaV5POEKeIvTXgvb7beE4VDh/view"
+            },
+            "sha256": "7afebd5795fe75755fe87e585770157fc1b878c933d0f140b56b03292c2a3aca",
+            "bytes": 4809026,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/7afebd5795fe75755fe87e585770157fc1b878c933d0f140b56b03292c2a3aca",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:49.659518117Z",
+            "driveFileId": "1ivUN14E8iAyPoaJqkc7VBHLAQed9zLR6"
+        },
+        {
+            "file": {
+                "id": "1MO5HDX5UnnrjXB6QKU64nwCswFpLB5J5",
+                "name": "f21services.zip",
+                "path": "f21_pro/f21services.zip",
+                "parentId": "1CR7jYn5LdyksCy_8OGFdAu-2qaiMAs0i",
+                "bytes": 6436855,
+                "modifiedAt": 1795413336667,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/x-zip-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1MO5HDX5UnnrjXB6QKU64nwCswFpLB5J5/view"
+            },
+            "sha256": "a24c7129908140b9185e690f4e50bdbf61e6511af633f1b836620a7b6a065efa",
+            "bytes": 6436855,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/a24c7129908140b9185e690f4e50bdbf61e6511af633f1b836620a7b6a065efa",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:49:59.221291709Z",
+            "driveFileId": "1hJlyJNb_ocjAOhMimSYsivJFu8RlPW3K"
+        },
+        {
+            "file": {
+                "id": "1c_y7EK3NxlNuez380AfVnIJ1SFBpoDyx",
+                "name": "dtbo_a.bin",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/dtbo_a.bin",
+                "parentId": "1BVO4cC7zic_7f65XztGPXgRsYqEvMTWn",
+                "bytes": 8388608,
+                "modifiedAt": 1757628385000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1c_y7EK3NxlNuez380AfVnIJ1SFBpoDyx/view"
+            },
+            "sha256": "8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "bytes": 8388608,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:03.437268549Z",
+            "driveFileId": "1q9QOsYethbb19Ym5AJG6zsw9_teIFqFF"
+        },
+        {
+            "file": {
+                "id": "1cwoOdjJp1BssqJelKciVLHeZc0bqF7ZC",
+                "name": "dtbo_b.bin",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/dtbo_b.bin",
+                "parentId": "1BVO4cC7zic_7f65XztGPXgRsYqEvMTWn",
+                "bytes": 8388608,
+                "modifiedAt": 1757628385000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1cwoOdjJp1BssqJelKciVLHeZc0bqF7ZC/view"
+            },
+            "sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "bytes": 8388608,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:07.410227634Z",
+            "driveFileId": "1FZ60wWxgPqHvOwR_HcVY2ldUht2UNsEM"
+        },
+        {
+            "file": {
+                "id": "1Mni-ZD5pA3dpHfhkjTyO0W4ifZsZw8oe",
+                "name": "dtbo_a.bin",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/dtbo_a.bin",
+                "parentId": "1JLvVTn0bQYUa5nJuBFkyR1AsMsvM0Aev",
+                "bytes": 8388608,
+                "modifiedAt": 1757628385000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1Mni-ZD5pA3dpHfhkjTyO0W4ifZsZw8oe/view"
+            },
+            "sha256": "8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "bytes": 8388608,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:10.251181077Z",
+            "driveFileId": "1q9QOsYethbb19Ym5AJG6zsw9_teIFqFF"
+        },
+        {
+            "file": {
+                "id": "1Annvj0zVSIGGHNFHZPmEktAKJloc4hXz",
+                "name": "dtbo_b.bin",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/dtbo_b.bin",
+                "parentId": "1JLvVTn0bQYUa5nJuBFkyR1AsMsvM0Aev",
+                "bytes": 8388608,
+                "modifiedAt": 1757628385000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1Annvj0zVSIGGHNFHZPmEktAKJloc4hXz/view"
+            },
+            "sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "bytes": 8388608,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:12.414043067Z",
+            "driveFileId": "1FZ60wWxgPqHvOwR_HcVY2ldUht2UNsEM"
+        },
+        {
+            "file": {
+                "id": "1-aw5yl5hYJiQm7vCUru0pM8ltUh_lDZt",
+                "name": "dtbo_a.bin",
+                "path": "f21_pro/speaker-fix/dtbo_a.bin",
+                "parentId": "1-NTWMBq3B966YCJjXOTASDj-26B4h4Ek",
+                "bytes": 8388608,
+                "modifiedAt": 1757628385536,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1-aw5yl5hYJiQm7vCUru0pM8ltUh_lDZt/view"
+            },
+            "sha256": "8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "bytes": 8388608,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:14.097320994Z",
+            "driveFileId": "1q9QOsYethbb19Ym5AJG6zsw9_teIFqFF"
+        },
+        {
+            "file": {
+                "id": "1-NhoClT1eqfzZC7ONnKjAbHEh2cfPg67",
+                "name": "dtbo_b.bin",
+                "path": "f21_pro/speaker-fix/dtbo_b.bin",
+                "parentId": "1-NTWMBq3B966YCJjXOTASDj-26B4h4Ek",
+                "bytes": 8388608,
+                "modifiedAt": 1757628385492,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1-NhoClT1eqfzZC7ONnKjAbHEh2cfPg67/view"
+            },
+            "sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "bytes": 8388608,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:15.766422480Z",
+            "driveFileId": "1FZ60wWxgPqHvOwR_HcVY2ldUht2UNsEM"
+        },
+        {
+            "file": {
+                "id": "1HQgddAeGNaCwwNlshOl85ILVBlFd0z_7",
+                "name": "boot.zip",
+                "path": "tcl_flip_2/firmware/darth_roms/boot.zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 8903679,
+                "modifiedAt": 1749739921000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1HQgddAeGNaCwwNlshOl85ILVBlFd0z_7/view"
+            },
+            "sha256": "f436818627d6a1fc0af552c30982fec6a3a057d0e9ed4e85d2f7f3fe5c60b050",
+            "bytes": 8903679,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/f436818627d6a1fc0af552c30982fec6a3a057d0e9ed4e85d2f7f3fe5c60b050",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:20.779397658Z",
+            "driveFileId": "1GGCkHC2HsTksdvt3M-cFbBBwAKUy9QcO"
+        },
+        {
+            "file": {
+                "id": "1nYpmmLunYNsmEUCp-rxyFJgLjUe2RXrb",
+                "name": "KEKA_boot.zip",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_boot.zip",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 8993460,
+                "modifiedAt": 1751227693000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1nYpmmLunYNsmEUCp-rxyFJgLjUe2RXrb/view"
+            },
+            "sha256": "6850684845d82810cebab7eee5be35038f6b29ea2696a2ba7e5ef7e0a21784d7",
+            "bytes": 8993460,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/6850684845d82810cebab7eee5be35038f6b29ea2696a2ba7e5ef7e0a21784d7",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:25.758035904Z",
+            "driveFileId": "1Q_GrdjKWNkiBvHfhlCOkmr7yuHPsxxqC"
+        },
+        {
+            "file": {
+                "id": "1yTiwEKzBqSfif71-WsOh1ZSfjPFSr1L4",
+                "name": "KEFS_boot.zip",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_boot.zip",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 9127633,
+                "modifiedAt": 1751227707000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1yTiwEKzBqSfif71-WsOh1ZSfjPFSr1L4/view"
+            },
+            "sha256": "f9f956d2b9ec79b6e34b15cff8a74688a49962e27fe65ad2173e77a8526f7ae1",
+            "bytes": 9127633,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/f9f956d2b9ec79b6e34b15cff8a74688a49962e27fe65ad2173e77a8526f7ae1",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:30.582977335Z",
+            "driveFileId": "1ojP9im5FiKfo31BdjG2tvtjqs2YoPbJE"
+        },
+        {
+            "file": {
+                "id": "1gHcu29Q_Gt2d996XylbsZM1Ix5LPeekh",
+                "name": "driver_auto_installer_exe_v5.1632.00.zip",
+                "path": "f21_pro/drivers/driver_auto_installer_exe_v5.1632.00.zip",
+                "parentId": "1lJb3asilM84urKb73OOdzzahxCxs30-X",
+                "bytes": 9279450,
+                "modifiedAt": 1748377087421,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1gHcu29Q_Gt2d996XylbsZM1Ix5LPeekh/view"
+            },
+            "sha256": "160a760fd7b6ede492384663dda63cca5cac43ba85a998b2ef4a5ab5cf42709f",
+            "bytes": 9279450,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/160a760fd7b6ede492384663dda63cca5cac43ba85a998b2ef4a5ab5cf42709f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:50:55.505807024Z",
+            "driveFileId": "164jcGq9YESwturfr_3CeywzYZwdHyrkU"
+        },
+        {
+            "file": {
+                "id": "1ck1oTfkf9ZnKI6kXZrix_FP_mvsU348w",
+                "name": "1.1.1-services.jar",
+                "path": "f21_pro/1.1.1-services.jar",
+                "parentId": "1CR7jYn5LdyksCy_8OGFdAu-2qaiMAs0i",
+                "bytes": 14982543,
+                "modifiedAt": 1754958806378,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/java-archive",
+                "sourceUrl": "https://drive.google.com/file/d/1ck1oTfkf9ZnKI6kXZrix_FP_mvsU348w/view"
+            },
+            "sha256": "8e21c7d3093d7ecc7038185e6a5b69fdeb232eebb2a8f5bcdce9439d462798b1",
+            "bytes": 14982543,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/8e21c7d3093d7ecc7038185e6a5b69fdeb232eebb2a8f5bcdce9439d462798b1",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:03.591042331Z",
+            "driveFileId": "1rSBoYupNi41UomnvR5In4aitW1gNqC4K"
+        },
+        {
+            "file": {
+                "id": "1olpjsYHe5Ehovh-4lsuqZU4BCZ2tCS13",
+                "name": "jailbreak.zip",
+                "path": "tcl_flip_2/Stene.xyz/jailbreak.zip",
+                "parentId": "1T0CgreUZiiHhUpPnzfybQ3nzSfYA8n5r",
+                "bytes": 15324421,
+                "modifiedAt": 1747893130000,
+                "deviceId": "tcl-flip-2",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1olpjsYHe5Ehovh-4lsuqZU4BCZ2tCS13/view"
+            },
+            "sha256": "993fc445d416a688d20ddb924708060f20046789e194ac6b0eb87a7e26bac05a",
+            "bytes": 15324421,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/993fc445d416a688d20ddb924708060f20046789e194ac6b0eb87a7e26bac05a",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:13.892671162Z",
+            "driveFileId": "1oqjsoZ_cOQ3MKFE-RFNR9jfz6PIPeVGB"
+        },
+        {
+            "file": {
+                "id": "1lkTuDhuZKN12r91cGk6Zi0ihYzl1_qUo",
+                "name": "speaker-fix.zip",
+                "path": "f21_pro/speaker-fix.zip",
+                "parentId": "1CR7jYn5LdyksCy_8OGFdAu-2qaiMAs0i",
+                "bytes": 19924314,
+                "modifiedAt": 1757629703711,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1lkTuDhuZKN12r91cGk6Zi0ihYzl1_qUo/view"
+            },
+            "sha256": "272acc323cf227c69e684ccfd9f6ce3031398484a6d96dba2b219e3db32954d0",
+            "bytes": 19924314,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/272acc323cf227c69e684ccfd9f6ce3031398484a6d96dba2b219e3db32954d0",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:19.552230569Z",
+            "driveFileId": "1nTQzaAFFz1Q4kzKe6FAmEDaE_a23Y6kC"
+        },
+        {
+            "file": {
+                "id": "1Us0shQTVNWKhpXorLM6bcOwdC53tGmBO",
+                "name": "6.1.3-stock-old-boot_a.img",
+                "path": "f21_pro/6.1.3-stock-old-boot_a.img",
+                "parentId": "1CR7jYn5LdyksCy_8OGFdAu-2qaiMAs0i",
+                "bytes": 33554416,
+                "modifiedAt": 1759020036059,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/x-raw-disk-image",
+                "sourceUrl": "https://drive.google.com/file/d/1Us0shQTVNWKhpXorLM6bcOwdC53tGmBO/view"
+            },
+            "sha256": "8eceda7af2394d7b9d07d63d9965b438eb16019b2be16cf7a7278b01ac8524d8",
+            "bytes": 33554416,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/8eceda7af2394d7b9d07d63d9965b438eb16019b2be16cf7a7278b01ac8524d8",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:25.883995583Z",
+            "driveFileId": "1bnXurp9iC0BKCEW4W8YSZISRrYJ3vTII"
+        },
+        {
+            "file": {
+                "id": "1p57UuvS7l09wWMjcTOMJQgrLf7Cejp-i",
+                "name": "boot_a.bin",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/boot_a.bin",
+                "parentId": "1BVO4cC7zic_7f65XztGPXgRsYqEvMTWn",
+                "bytes": 33554432,
+                "modifiedAt": 1757628613000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1p57UuvS7l09wWMjcTOMJQgrLf7Cejp-i/view"
+            },
+            "sha256": "b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "bytes": 33554432,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:31.792275252Z",
+            "driveFileId": "1AelVsx1inME9lfQAzR06Yh4GgQDwzD19"
+        },
+        {
+            "file": {
+                "id": "1HcH6sEFBOCNy-23h30W4mJ9CNpSaOjca",
+                "name": "boot_a.bin",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/boot_a.bin",
+                "parentId": "1JLvVTn0bQYUa5nJuBFkyR1AsMsvM0Aev",
+                "bytes": 33554432,
+                "modifiedAt": 1757628613000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1HcH6sEFBOCNy-23h30W4mJ9CNpSaOjca/view"
+            },
+            "sha256": "b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "bytes": 33554432,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:35.403471877Z",
+            "driveFileId": "1AelVsx1inME9lfQAzR06Yh4GgQDwzD19"
+        },
+        {
+            "file": {
+                "id": "1-cyhItfnEK2j7J_H1O7Ehd_PMs6_lA_v",
+                "name": "boot_a.bin",
+                "path": "f21_pro/speaker-fix/boot_a.bin",
+                "parentId": "1-NTWMBq3B966YCJjXOTASDj-26B4h4Ek",
+                "bytes": 33554432,
+                "modifiedAt": 1757628613628,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1-cyhItfnEK2j7J_H1O7Ehd_PMs6_lA_v/view"
+            },
+            "sha256": "b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "bytes": 33554432,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:37.775348149Z",
+            "driveFileId": "1AelVsx1inME9lfQAzR06Yh4GgQDwzD19"
+        },
+        {
+            "file": {
+                "id": "140FgqxSrkis8bsb190NQ5AiGZrkFYmzQ",
+                "name": "rooted-boot.img",
+                "path": "tiq_mini_m5/firmware/boot_img/rooted-boot.img",
+                "parentId": "1T9f1Gz_Nk3aitnMc5H6GMu4LTR1AoksG",
+                "bytes": 33554432,
+                "modifiedAt": 1751552910393,
+                "deviceId": "tiq-mini-m5",
+                "kind": "firmware",
+                "mimeType": "application/vnd.efi.img",
+                "sourceUrl": "https://drive.google.com/file/d/140FgqxSrkis8bsb190NQ5AiGZrkFYmzQ/view"
+            },
+            "sha256": "afc1df09f4fb27bdc14d2da64d37a6822ae7b1f45645ffd5c7569ba82d19d110",
+            "bytes": 33554432,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/afc1df09f4fb27bdc14d2da64d37a6822ae7b1f45645ffd5c7569ba82d19d110",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:43.383076316Z",
+            "driveFileId": "1w4ciZyrZgyvOEVHXZsUPej-ETX62Ygvd"
+        },
+        {
+            "file": {
+                "id": "1KGTAJEBn4UJD1TqcBdueK9xot0fP8Lj-",
+                "name": "md1img-us-bands.img",
+                "path": "f21_pro/firmware/v3-bands-test1/md1img-us-bands.img",
+                "parentId": "1iUH2v4igp3RWivKjhJUFYlx4IjeC-ePk",
+                "bytes": 49285600,
+                "modifiedAt": 1768350852000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/x-raw-disk-image",
+                "sourceUrl": "https://drive.google.com/file/d/1KGTAJEBn4UJD1TqcBdueK9xot0fP8Lj-/view"
+            },
+            "sha256": "99abe9a4b9f98e0e518429b82162985bd4c3abdb860b0b515b45a916eb124c45",
+            "bytes": 49285600,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/99abe9a4b9f98e0e518429b82162985bd4c3abdb860b0b515b45a916eb124c45",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:51:53.951538299Z",
+            "driveFileId": "1VjNVnpTFNJcb0oU0sjeNdY4kbaxl-LEF"
+        },
+        {
+            "file": {
+                "id": "1KjsYdo9n0ynITVhOG86SQfAL-C7ZDhco",
+                "name": "md1img-verified-nullified.img",
+                "path": "f21_pro/firmware/v3_bands/md1img-verified-nullified.img",
+                "parentId": "1XheOokgHWFQLHu6BPOEYIhcuiUcAWd5K",
+                "bytes": 49291616,
+                "modifiedAt": 1767800448618,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1KjsYdo9n0ynITVhOG86SQfAL-C7ZDhco/view"
+            },
+            "sha256": "014840fe42fcbfa7250e2caa19a0569691730ddcb2ef8da584c0b48b9b13ce4f",
+            "bytes": 49291616,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/014840fe42fcbfa7250e2caa19a0569691730ddcb2ef8da584c0b48b9b13ce4f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:02.943808232Z",
+            "driveFileId": "16OCvPrzjZ4fcGpX-QhDPQ27nlSCz5w8-"
+        },
+        {
+            "file": {
+                "id": "1L1B9e4YVIdnFHg9bAxrHX4T7y8RqpggS",
+                "name": "f30_us_lte_bands_package.zip",
+                "path": "f21_pro/firmware/f30_bands/f30_us_lte_bands_package.zip",
+                "parentId": "1k5-fe2U2YNT0KfNu_XELmiVPmLWAADMd",
+                "bytes": 51337861,
+                "modifiedAt": 1747888920000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1L1B9e4YVIdnFHg9bAxrHX4T7y8RqpggS/view"
+            },
+            "sha256": "5bd0b8237ee60fb0d43d5082122296df5b64a75bb7d36128f962e6c6e8a69d7e",
+            "bytes": 51337861,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/5bd0b8237ee60fb0d43d5082122296df5b64a75bb7d36128f962e6c6e8a69d7e",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:09.308114883Z",
+            "driveFileId": "1jB7RcTSH3jAtFiobfdFv_zqXkq_b3PTQ"
+        },
+        {
+            "file": {
+                "id": "194u-EdFSNlfZ9Kk-SLLcyJSQYN89pOes",
+                "name": "nvdata_F30_US_REGION.bin",
+                "path": "f21_pro/firmware/v3-bands-test1/nvdata_F30_US_REGION.bin",
+                "parentId": "1iUH2v4igp3RWivKjhJUFYlx4IjeC-ePk",
+                "bytes": 67108864,
+                "modifiedAt": 1768350440000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/194u-EdFSNlfZ9Kk-SLLcyJSQYN89pOes/view"
+            },
+            "sha256": "c3b09aded9cb3f34fda2f911dd98993705d4e99e75bdb2ec0ba28cf42daa6a93",
+            "bytes": 67108864,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c3b09aded9cb3f34fda2f911dd98993705d4e99e75bdb2ec0ba28cf42daa6a93",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:17.671819322Z",
+            "driveFileId": "1q4yCHN_FkCmjc7gbZintNNhhLDkL12s2"
+        },
+        {
+            "file": {
+                "id": "1Zeht4r7lBGeKDrP2wf9_Uwcg5IbwzAg3",
+                "name": "nvdata_F30_US_REGION.bin",
+                "path": "f21_pro/firmware/v3_bands/nvdata_F30_US_REGION.bin",
+                "parentId": "1XheOokgHWFQLHu6BPOEYIhcuiUcAWd5K",
+                "bytes": 67108864,
+                "modifiedAt": 1767800475053,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1Zeht4r7lBGeKDrP2wf9_Uwcg5IbwzAg3/view"
+            },
+            "sha256": "f76ee9be3c42f4c1ae301a5765ab8731712b866aeb5819a1a5d864aa96b63bed",
+            "bytes": 67108864,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/f76ee9be3c42f4c1ae301a5765ab8731712b866aeb5819a1a5d864aa96b63bed",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:25.029978925Z",
+            "driveFileId": "1XWrHLGzG6XhuXDEDt-1vRIS5DMSIdsus"
+        },
+        {
+            "file": {
+                "id": "1ZSb1getjvE1GHEfreslmUeeL5PentXOB",
+                "name": "sp_flash_tool_v5.zip",
+                "path": "f21_pro/sp_flash_tool_v5/sp_flash_tool_v5.zip",
+                "parentId": "115HxwVUwk90rKxDmtgD29gkRtcRgz9KO",
+                "bytes": 68746250,
+                "modifiedAt": 1748112689000,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1ZSb1getjvE1GHEfreslmUeeL5PentXOB/view"
+            },
+            "sha256": "78088615876be88c304f27460935a6edacc1eb8c50ce98f0c1c28387778a3e2c",
+            "bytes": 68746250,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/78088615876be88c304f27460935a6edacc1eb8c50ce98f0c1c28387778a3e2c",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:29.284418624Z",
+            "driveFileId": "1os4hXd17sHYzSOzjs7SZTUch7HnFSpVi"
+        },
+        {
+            "file": {
+                "id": "1RRx9CYrt2s_VFhz0eZm7JOkiX9nYVP5p",
+                "name": "replace-webview.zip",
+                "path": "replace-webview.zip",
+                "parentId": "1LuJlDJ37bZuQDFDIwAXzOE7FHwJoLPul",
+                "bytes": 114199511,
+                "modifiedAt": 1756654710214,
+                "deviceId": "",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1RRx9CYrt2s_VFhz0eZm7JOkiX9nYVP5p/view"
+            },
+            "sha256": "85ce88fd9c29411d6fbd861ab449dbcaee858913f8730d6338e0794eddd1c29e",
+            "bytes": 114199511,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/85ce88fd9c29411d6fbd861ab449dbcaee858913f8730d6338e0794eddd1c29e",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:36.708919627Z",
+            "driveFileId": "1z5eSOj4GlYPa1RIz6J-mz7Lah3a7lJkN"
+        },
+        {
+            "file": {
+                "id": "1r0iNR51dxTlIoN4oHTDrTDNTrzLotMSn",
+                "name": "open_gapps-arm64-11.0-pico-20211217.zip",
+                "path": "f21_pro/gapps/open_gapps-arm64-11.0-pico-20211217.zip",
+                "parentId": "1C1cxM2AnAWwS99vXNk0GYcLinZ897OXY",
+                "bytes": 117065615,
+                "modifiedAt": 1748378439207,
+                "deviceId": "f21-pro",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1r0iNR51dxTlIoN4oHTDrTDNTrzLotMSn/view"
+            },
+            "sha256": "96e7c7625ad26ab021e58db9f4793eba1f13c9c9363ae56d5f029ff80e382eb3",
+            "bytes": 117065615,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/96e7c7625ad26ab021e58db9f4793eba1f13c9c9363ae56d5f029ff80e382eb3",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:43.088618500Z",
+            "driveFileId": "1BiBIq_Rhfhc22O0iyPsykoezwVa1WPaP"
+        },
+        {
+            "file": {
+                "id": "1NCS4ox84aaPP7UerpKnf5vsKMvq3xrhq",
+                "name": "3210.zip",
+                "path": "nokia_3210_4g/3210.zip",
+                "parentId": "171j2jG5Oc2H4AM0NhhAXQBGcp_D9s8Qw",
+                "bytes": 139078635,
+                "modifiedAt": 1747891818000,
+                "deviceId": "nokia-3210-4g",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1NCS4ox84aaPP7UerpKnf5vsKMvq3xrhq/view"
+            },
+            "sha256": "56beed2712dac33511c2847165c15246baf5efc900c0cc54818aee93b0f9018c",
+            "bytes": 139078635,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/56beed2712dac33511c2847165c15246baf5efc900c0cc54818aee93b0f9018c",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:52:51.657771233Z",
+            "driveFileId": "1ETFwn67nE1qcA8ieyA3vQwexKtZQNWfX"
+        },
+        {
+            "file": {
+                "id": "1hNeUsMLYJu0Hih0DVCuWDJUy8Kyow-Bj",
+                "name": "system.img",
+                "path": "qin_1s/firmware/qin_1_googled_aiv/system.img",
+                "parentId": "1jC8_CSkXNrnBNlIy_YDgt3oeAbOAv7Hj",
+                "bytes": 326907276,
+                "modifiedAt": 1748285905000,
+                "deviceId": "qin-1s",
+                "kind": "firmware",
+                "mimeType": "application/vnd.efi.img",
+                "sourceUrl": "https://drive.google.com/file/d/1hNeUsMLYJu0Hih0DVCuWDJUy8Kyow-Bj/view"
+            },
+            "sha256": "ee181edb7d1135c0299af1597b5ca4a1efb79bf5a5ce70afbac044615c53eee0",
+            "bytes": 326907276,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/ee181edb7d1135c0299af1597b5ca4a1efb79bf5a5ce70afbac044615c53eee0",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:53:05.603683919Z",
+            "driveFileId": "1aDmlpUMRdEhktxlZxtfa-CtXbpfk5zV0"
+        },
+        {
+            "file": {
+                "id": "1PvHlP69-kZ2IA3DED2zifuNxbXL5_C2z",
+                "name": "1.1.1_system_unpacked.zip",
+                "path": "f21_pro/firmware/1.1.1/1.1.1_system_unpacked.zip",
+                "parentId": "1QjKKbXodoZ9jsoERETsBrA6QzRK9RPEq",
+                "bytes": 552808938,
+                "modifiedAt": 1752382034000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/x-zip-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1PvHlP69-kZ2IA3DED2zifuNxbXL5_C2z/view"
+            },
+            "sha256": "78472588e957758cdb8ee248e192ffd32fcf8fc7a6c49efea83584d034fedd7a",
+            "bytes": 552808938,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/78472588e957758cdb8ee248e192ffd32fcf8fc7a6c49efea83584d034fedd7a",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:53:25.488044881Z",
+            "driveFileId": "1eyPmJWXuaziAOxrtj-Hv_Luyt_EUrVv4"
+        },
+        {
+            "file": {
+                "id": "1sedbaxYNJiJMqHVkGHjQU_QZiHOK4rRW",
+                "name": "f21_pro_1.1.1.zip",
+                "path": "f21_pro/firmware/1.1.1/f21_pro_1.1.1.zip",
+                "parentId": "1QjKKbXodoZ9jsoERETsBrA6QzRK9RPEq",
+                "bytes": 615942229,
+                "modifiedAt": 1748378015875,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1sedbaxYNJiJMqHVkGHjQU_QZiHOK4rRW/view"
+            },
+            "sha256": "082eebe18211c02959d7f734a29a28a4dc958429fa89e3b4f42f2802777da9ea",
+            "bytes": 615942229,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/082eebe18211c02959d7f734a29a28a4dc958429fa89e3b4f42f2802777da9ea",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:53:46.715327868Z",
+            "driveFileId": "1Owy2zuybW0qsttJs2GkHCQVkbaOUtABf"
+        },
+        {
+            "file": {
+                "id": "1iZi38stUtLd1MfGi9lg3QNjm85-TTtTZ",
+                "name": "kitty2.7z",
+                "path": "cat_s22_flip/firmware/kitty2/kitty2.7z",
+                "parentId": "1mozvZ2_hUbkYFHiEFVe9pe1y5Yy5Cpih",
+                "bytes": 624619362,
+                "modifiedAt": 1748448856477,
+                "deviceId": "cat-s22-flip",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1iZi38stUtLd1MfGi9lg3QNjm85-TTtTZ/view"
+            },
+            "sha256": "c650c8d148fa149c787136a8bf38fa4b79340aa3ae19e1762eb5949d84fa8d5f",
+            "bytes": 624619362,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c650c8d148fa149c787136a8bf38fa4b79340aa3ae19e1762eb5949d84fa8d5f",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:54:09.063278958Z",
+            "driveFileId": "1KqadIqjN8dm0G5rfLO4Ooqo7usw99TtF"
+        },
+        {
+            "file": {
+                "id": "1NBcIJN-VXJJONVZ65W3ojxg3EfdqdyxA",
+                "name": "f21pro_global_(google&multilanguage).7z",
+                "path": "f21_pro/firmware/f21pro_global_(google&multilanguage)/f21pro_global_(google&multilanguage).7z",
+                "parentId": "1ZHz5_J-0mvDG-UGmKbLEROt0gUNdNg-r",
+                "bytes": 695349328,
+                "modifiedAt": 1748376049380,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1NBcIJN-VXJJONVZ65W3ojxg3EfdqdyxA/view"
+            },
+            "sha256": "ba202c8f7e094a77fb7942e1c660d36a4e009fff41be919ca7c63e0c9fb1ceba",
+            "bytes": 695349328,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/ba202c8f7e094a77fb7942e1c660d36a4e009fff41be919ca7c63e0c9fb1ceba",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:54:35.570879676Z",
+            "driveFileId": "1AqCE2PT50fS3kcyjR0duw6WwFBlqZtJu"
+        },
+        {
+            "file": {
+                "id": "1nlRoeRoxnPxfbO5nHqe_w3Twpc3ZnXSC",
+                "name": "f21pro_1.2.5.1.zip",
+                "path": "f21_pro/firmware/stock/f21pro_1.2.5.1.zip",
+                "parentId": "1z2dOAV5y6WkEUfl-qe79maYmrMIQmHjp",
+                "bytes": 712970059,
+                "modifiedAt": 1747892149000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1nlRoeRoxnPxfbO5nHqe_w3Twpc3ZnXSC/view"
+            },
+            "sha256": "c11966e36ab7b7ff8cb8df579f48c2f1196626e321573a0677d02ac76541bcca",
+            "bytes": 712970059,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c11966e36ab7b7ff8cb8df579f48c2f1196626e321573a0677d02ac76541bcca",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:54:59.741330591Z",
+            "driveFileId": "1dQIv8ViG5T-wI9TsUbYCjO6nTqSsbKHY"
+        },
+        {
+            "file": {
+                "id": "1u7BIg8XHO6H1ujBUpwR1pDYSQLb6GMPU",
+                "name": "KEFS_NoMlVd.7z",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_NoMlVd.7z",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 763449852,
+                "modifiedAt": 1751227448000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1u7BIg8XHO6H1ujBUpwR1pDYSQLb6GMPU/view"
+            },
+            "sha256": "c420a6f2051c92561be522188437634b00bef88ca6ea7b3ae0e56e9baacf0fe5",
+            "bytes": 763449852,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c420a6f2051c92561be522188437634b00bef88ca6ea7b3ae0e56e9baacf0fe5",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:55:28.543344683Z",
+            "driveFileId": "1ujtRnt37-MSU1MJZ0xQ4lRYWTl4aF48_"
+        },
+        {
+            "file": {
+                "id": "1LjUtRG8cvm6Zk0hGIVfrbaDHBkrwjuZu",
+                "name": "KEFS_Main.7z",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_Main.7z",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 763597906,
+                "modifiedAt": 1751228332000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1LjUtRG8cvm6Zk0hGIVfrbaDHBkrwjuZu/view"
+            },
+            "sha256": "ab3139830b4a414796069faac64fdd7d66afd2e4f28689676dbec3b68e872daa",
+            "bytes": 763597906,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/ab3139830b4a414796069faac64fdd7d66afd2e4f28689676dbec3b68e872daa",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:55:54.293784485Z",
+            "driveFileId": "1w1XF79nz4k88WsCiCX21dJ0CY03rRKuz"
+        },
+        {
+            "file": {
+                "id": "1WMst1W-FhPkxm8BfH2lVkTzrNHc-XVau",
+                "name": "KEFS_NoTxt.7z",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEFS_NoTxt.7z",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 763857552,
+                "modifiedAt": 1751229218000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1WMst1W-FhPkxm8BfH2lVkTzrNHc-XVau/view"
+            },
+            "sha256": "fb830980a395cde8a4316c0d34c424bbc6b7fead37d475b295ba783ce0488822",
+            "bytes": 763857552,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/fb830980a395cde8a4316c0d34c424bbc6b7fead37d475b295ba783ce0488822",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:56:21.827477910Z",
+            "driveFileId": "1CSo8seAkrNvTzgmd-AvhG6_msSIq5FMy"
+        },
+        {
+            "file": {
+                "id": "1tv-ODnIeLuiG5neqQsy1K7z01uerteBm",
+                "name": "KEKA_NoTxt.7z",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_NoTxt.7z",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 766125763,
+                "modifiedAt": 1751229788000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1tv-ODnIeLuiG5neqQsy1K7z01uerteBm/view"
+            },
+            "sha256": "0377c67c1a317a73e36544f99fadeac82a7e3e45a7a2aaae1ea0933edaccb7f0",
+            "bytes": 766125763,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/0377c67c1a317a73e36544f99fadeac82a7e3e45a7a2aaae1ea0933edaccb7f0",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:56:48.552616570Z",
+            "driveFileId": "1AYB1usDieDjSg1Ws83W99fvJ6bidM7bn"
+        },
+        {
+            "file": {
+                "id": "1pyNHW5q5A3sBb6nlDlVG6VoItupHul5s",
+                "name": "KEKA_NoMlVd.7z",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_NoMlVd.7z",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 766446669,
+                "modifiedAt": 1751227055000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1pyNHW5q5A3sBb6nlDlVG6VoItupHul5s/view"
+            },
+            "sha256": "50ea5150122fac2c901d655e5cd103f489dc4ff10cd334075f4ef2c7c494c80d",
+            "bytes": 766446669,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/50ea5150122fac2c901d655e5cd103f489dc4ff10cd334075f4ef2c7c494c80d",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:57:14.259459755Z",
+            "driveFileId": "1NIskSi-rtg2Lij0dfydueNITDgOtJ_Cj"
+        },
+        {
+            "file": {
+                "id": "1WVZE8kbUo_oJHRbA21AxBKEL1lDuvtIs",
+                "name": "KEKA_Main.7z",
+                "path": "tcl_flip_2/firmware/darth_jtechforums/T408DL/KEKA_Main.7z",
+                "parentId": "1GFSC4gkKpsAz-rFV14D8zkaKs4BOe1n9",
+                "bytes": 769271684,
+                "modifiedAt": 1751230076000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1WVZE8kbUo_oJHRbA21AxBKEL1lDuvtIs/view"
+            },
+            "sha256": "3bc7c547f66689cbb0d5ae4255c437b1425e120e5b54e675668980595545d6fa",
+            "bytes": 769271684,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/3bc7c547f66689cbb0d5ae4255c437b1425e120e5b54e675668980595545d6fa",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:57:37.900506518Z",
+            "driveFileId": "1A_4aH5ECvN1xuFWMMcx6p45LYX3fkacg"
+        },
+        {
+            "file": {
+                "id": "1T9pnlPNKXD8Oe4ONi9CvUT5JGZXQBys1",
+                "name": "f21_a.i.v._kosher.7z",
+                "path": "f21_pro/firmware/f21_a.i.v._kosher/f21_a.i.v._kosher.7z",
+                "parentId": "1cr2YsxcFH9A-xJAfTxhYYWdt1dwPKDDP",
+                "bytes": 769607237,
+                "modifiedAt": 1748376360615,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1T9pnlPNKXD8Oe4ONi9CvUT5JGZXQBys1/view"
+            },
+            "sha256": "118cbd335d3b6c47882aa09eb3a15004bf2519b104b2d91f789c1e94411587f3",
+            "bytes": 769607237,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/118cbd335d3b6c47882aa09eb3a15004bf2519b104b2d91f789c1e94411587f3",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:58:02.215132118Z",
+            "driveFileId": "1wk6qAN2FKjgSl4GxtKVJcvqFKQeEXMDY"
+        },
+        {
+            "file": {
+                "id": "1Bv7_NfqmeBbu9iKcDCXnzGnbYrcWTxWB",
+                "name": "TalkONLY(v1.1).zip",
+                "path": "tcl_flip_2/firmware/darth_roms/TalkONLY(v1.1).zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 776668406,
+                "modifiedAt": 1749739889000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1Bv7_NfqmeBbu9iKcDCXnzGnbYrcWTxWB/view"
+            },
+            "sha256": "cb5a730213e256653b608ebc6f7db5d40d05f5dd95235e1592ad433bfb4362fa",
+            "bytes": 776668406,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/cb5a730213e256653b608ebc6f7db5d40d05f5dd95235e1592ad433bfb4362fa",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:58:28.052853481Z",
+            "driveFileId": "15HgZ0XxWeXE5wKKupgTf0yYZbsyBuVct"
+        },
+        {
+            "file": {
+                "id": "15vQ-oCMkqEFFwsBPQ6sEdHPdoZYlTD8i",
+                "name": "TalkBasic(v1.1).zip",
+                "path": "tcl_flip_2/firmware/darth_roms/TalkBasic(v1.1).zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 777211872,
+                "modifiedAt": 1749739876000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/15vQ-oCMkqEFFwsBPQ6sEdHPdoZYlTD8i/view"
+            },
+            "sha256": "d759d6d84fc0d0ab3981f3e592dacc99cbb0208210592f29e49c386274ed6d28",
+            "bytes": 777211872,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/d759d6d84fc0d0ab3981f3e592dacc99cbb0208210592f29e49c386274ed6d28",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:58:53.793797374Z",
+            "driveFileId": "1JyEr7bKj1BXCNi_i1_9RckwSz77J_opz"
+        },
+        {
+            "file": {
+                "id": "14PBnhFmus3qlUni0WABziLKLp_CwI9t_",
+                "name": "Talk-Basic(v1.2).zip",
+                "path": "tcl_flip_2/firmware/darth_roms/Talk-Basic(v1.2).zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 778792437,
+                "modifiedAt": 1749739845000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/14PBnhFmus3qlUni0WABziLKLp_CwI9t_/view"
+            },
+            "sha256": "c1ec9f3ad4aa3c40e93aa850861493ea25b0c674af9664e1142215e78de83675",
+            "bytes": 778792437,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/c1ec9f3ad4aa3c40e93aa850861493ea25b0c674af9664e1142215e78de83675",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:59:22.452861337Z",
+            "driveFileId": "133Xcy27HwJ3jg78glxaVmCRO3WP27W9y"
+        },
+        {
+            "file": {
+                "id": "1I7gFb0WCI6IKgNZfURDj9OGZgWQ2E9zR",
+                "name": "TalkOnly(v1.2).zip",
+                "path": "tcl_flip_2/firmware/darth_roms/TalkOnly(v1.2).zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 779163951,
+                "modifiedAt": 1749739894000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1I7gFb0WCI6IKgNZfURDj9OGZgWQ2E9zR/view"
+            },
+            "sha256": "4344e64945f05775ad298b65cf0af76fb7070c715bc94b49895421b3aaa5bc32",
+            "bytes": 779163951,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/4344e64945f05775ad298b65cf0af76fb7070c715bc94b49895421b3aaa5bc32",
+            "parts": [],
+            "mirroredAt": "2026-12-04T04:59:51.832403344Z",
+            "driveFileId": "1aMiMbOzqtzRMKmWFiS40HqI9SLl4Vyha"
+        },
+        {
+            "file": {
+                "id": "1rwH6h83IGpJKyrq4Wi11_xnTs6REK268",
+                "name": "Talk&Text(v1.2).zip",
+                "path": "tcl_flip_2/firmware/darth_roms/Talk&Text(v1.2).zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 779202894,
+                "modifiedAt": 1749739869000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1rwH6h83IGpJKyrq4Wi11_xnTs6REK268/view"
+            },
+            "sha256": "1ece77a97b2142a7a8ead15b795e0a8c105bb439aadd485a33e7ca71863e9ab5",
+            "bytes": 779202894,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/1ece77a97b2142a7a8ead15b795e0a8c105bb439aadd485a33e7ca71863e9ab5",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:00:20.631056338Z",
+            "driveFileId": "1cvlheBuGGZijW3MUjuTSB8TEjxUgNue5"
+        },
+        {
+            "file": {
+                "id": "1FJvodMyplrJoROkpwTr9AUe5Ik_LPqmu",
+                "name": "Talk&Text(v1.1).zip",
+                "path": "tcl_flip_2/firmware/darth_roms/Talk&Text(v1.1).zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 779221369,
+                "modifiedAt": 1749739857000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1FJvodMyplrJoROkpwTr9AUe5Ik_LPqmu/view"
+            },
+            "sha256": "1db4fb6831df164cb04adefa6586d40f2adaeb4ae27de934ac3ced28c898903b",
+            "bytes": 779221369,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/1db4fb6831df164cb04adefa6586d40f2adaeb4ae27de934ac3ced28c898903b",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:00:46.843498445Z",
+            "driveFileId": "1CMaM5qgQcEOI-kbOnfOKsymazzijpN7C"
+        },
+        {
+            "file": {
+                "id": "1OiovsQ1tB4Nakk98mf_QY1OKv3oUHGJS",
+                "name": "vortexv3dump.rar",
+                "path": "vortex_v3/vortexv3dump.rar",
+                "parentId": "1arWq2qizbXKiyZ_uAYWMHI7vJ8mo5Sbz",
+                "bytes": 781388119,
+                "modifiedAt": 1773353778000,
+                "deviceId": "vortex-v3",
+                "kind": "tool",
+                "mimeType": "application/vnd.rar",
+                "sourceUrl": "https://drive.google.com/file/d/1OiovsQ1tB4Nakk98mf_QY1OKv3oUHGJS/view"
+            },
+            "sha256": "0262a976228671e3adebf5381d2b707a6afba751e8871ad08531e877c1870526",
+            "bytes": 781388119,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/0262a976228671e3adebf5381d2b707a6afba751e8871ad08531e877c1870526",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:01:15.117000419Z",
+            "driveFileId": "1pfw9bASlBPV63M7rtQanPDFjOpLKBjkZ"
+        },
+        {
+            "file": {
+                "id": "1IcNXlnJG_TxewCe_2CPatl2ayMgN2g74",
+                "name": "stockKEFS.zip",
+                "path": "tcl_flip_2/firmware/stock/kefs/stockKEFS.zip",
+                "parentId": "1jd4r-IrFFRxSA5gMCTfRikXwSBGQoNRF",
+                "bytes": 798501520,
+                "modifiedAt": 1752558801957,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1IcNXlnJG_TxewCe_2CPatl2ayMgN2g74/view"
+            },
+            "sha256": "555807724be8f038eb7602d4f151468379f709d52565752552c8f450f2a85494",
+            "bytes": 798501520,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/555807724be8f038eb7602d4f151468379f709d52565752552c8f450f2a85494",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:01:41.835955148Z",
+            "driveFileId": "1Hd44zn-j_XJ3av2ez5f1qbktLELr97u6"
+        },
+        {
+            "file": {
+                "id": "1xf0WZtKOS_4h708W-qPZGvcc8Xe--F-U",
+                "name": "WithAppsOp2.3.zip",
+                "path": "tcl_flip_2/firmware/darth_roms/WithAppsOp2.3.zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 821176840,
+                "modifiedAt": 1749739904000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1xf0WZtKOS_4h708W-qPZGvcc8Xe--F-U/view"
+            },
+            "sha256": "77ece7fee967146a7297fea1474a9bd35f125a695f2c3d7065906797aca7b65d",
+            "bytes": 821176840,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/77ece7fee967146a7297fea1474a9bd35f125a695f2c3d7065906797aca7b65d",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:02:08.371410443Z",
+            "driveFileId": "10ypxl-uXyB2Iu8jI1Hci5s54yCqLleQH"
+        },
+        {
+            "file": {
+                "id": "1moNs21AeMJ2fNulepdDmzLQPXV8Bv7WZ",
+                "name": "WithAppsOp3.2.zip",
+                "path": "tcl_flip_2/firmware/darth_roms/WithAppsOp3.2.zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 824209096,
+                "modifiedAt": 1749739905000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1moNs21AeMJ2fNulepdDmzLQPXV8Bv7WZ/view"
+            },
+            "sha256": "8f7b815b67c10a2eacb8d992be11e5d9cb4257c4b55b23103a015c2b91368756",
+            "bytes": 824209096,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/8f7b815b67c10a2eacb8d992be11e5d9cb4257c4b55b23103a015c2b91368756",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:02:38.262193106Z",
+            "driveFileId": "1mblRgUP5jYXEcZ-YF3fFxa67n_xX0383"
+        },
+        {
+            "file": {
+                "id": "1hW2O407A2ubFIGhys2pMoAu33oeLcsZC",
+                "name": "WithAppsOp1.2.zip",
+                "path": "tcl_flip_2/firmware/darth_roms/WithAppsOp1.2.zip",
+                "parentId": "1G3Y7szyrFDpXfIhyUNieenMXm4qdplvL",
+                "bytes": 824224340,
+                "modifiedAt": 1749739903000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1hW2O407A2ubFIGhys2pMoAu33oeLcsZC/view"
+            },
+            "sha256": "0f9e8fd98953385436253d7d4f94b9f997b42066ddbb20258c4022bfb8bb20b5",
+            "bytes": 824224340,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/0f9e8fd98953385436253d7d4f94b9f997b42066ddbb20258c4022bfb8bb20b5",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:03:05.503813152Z",
+            "driveFileId": "17NHFi0gdvQj807fkQkDfdFXpi8CVWVvf"
+        },
+        {
+            "file": {
+                "id": "1G2cbNS7zwKusxb1O8XJKL81rvzZL2wly",
+                "name": "debloated.img",
+                "path": "nokia_800_tough/debloated.img",
+                "parentId": "1woX8mN_vl6wH3-9jKb8wIuKMsJcDT16I",
+                "bytes": 838860800,
+                "modifiedAt": 1747884615000,
+                "deviceId": "nokia-800-tough",
+                "kind": "tool",
+                "mimeType": "application/vnd.efi.img",
+                "sourceUrl": "https://drive.google.com/file/d/1G2cbNS7zwKusxb1O8XJKL81rvzZL2wly/view"
+            },
+            "sha256": "d36a0f8ea0642ca012e85a1910a85e2a3b471250ede5905cf4159790f163e0de",
+            "bytes": 838860800,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/d36a0f8ea0642ca012e85a1910a85e2a3b471250ede5905cf4159790f163e0de",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:03:33.906107132Z",
+            "driveFileId": "1sXvpCcH5L1xu5eQKETVKdkXrl3QQe-G-"
+        },
+        {
+            "file": {
+                "id": "189-H_y6Av-NJKkcF1WFE8vPE3a6f4zGh",
+                "name": "pro_f21prosprd_5.0.5.zip",
+                "path": "qin_f21_pro_plus_(unisoc_t310)/pro_f21prosprd_5.0.5.zip",
+                "parentId": "1Q0rL0P4UeIMvHp9zRr8AP670rmoGdPV5",
+                "bytes": 881232891,
+                "modifiedAt": 1747891596000,
+                "deviceId": "f21-pro-plus-unisoc-t310",
+                "kind": "tool",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/189-H_y6Av-NJKkcF1WFE8vPE3a6f4zGh/view"
+            },
+            "sha256": "e8b0c2aea662faa29dd4b4dbcdd2d0ed54ee087d458c476ab037b0013ba9d2c3",
+            "bytes": 881232891,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/e8b0c2aea662faa29dd4b4dbcdd2d0ed54ee087d458c476ab037b0013ba9d2c3",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:04:00.396159296Z",
+            "driveFileId": "1qXYpb6k2QAx7tsQRIVPrGqhja4wYa5L0"
+        },
+        {
+            "file": {
+                "id": "1sT9sSPNnQZhLDbtJRGeI07taVfQSbgCd",
+                "name": "fw_f21pro_v.2.1.6_4-64gb.7z",
+                "path": "f21_pro/firmware/stock/fw_f21pro_v.2.1.6_4-64gb.7z",
+                "parentId": "1z2dOAV5y6WkEUfl-qe79maYmrMIQmHjp",
+                "bytes": 923050342,
+                "modifiedAt": 1747892228000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/1sT9sSPNnQZhLDbtJRGeI07taVfQSbgCd/view"
+            },
+            "sha256": "3dc3e117c0b1aed5b55321e4a39555f46aea37b7a5e24c396828e528daf5a23e",
+            "bytes": 923050342,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/3dc3e117c0b1aed5b55321e4a39555f46aea37b7a5e24c396828e528daf5a23e",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:04:27.811777446Z",
+            "driveFileId": "1g1ADvCrbG0Kv6mLC8JYO3PGsP1D9MHgK"
+        },
+        {
+            "file": {
+                "id": "17S3x9x8jopU2u-17co70TcfiOtCp6VjS",
+                "name": "F21 v1.1.1 TripleU edition.7z",
+                "path": "f21_pro/firmware/F21_v1.1.1_TripleU_Edition/F21 v1.1.1 TripleU edition.7z",
+                "parentId": "1tUoJ4pix_w_5SfTD_HgCvs-Ww6nxyFcF",
+                "bytes": 1019644828,
+                "modifiedAt": 1751563596000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/x-7z-compressed",
+                "sourceUrl": "https://drive.google.com/file/d/17S3x9x8jopU2u-17co70TcfiOtCp6VjS/view"
+            },
+            "sha256": "7b11913354cfe8a1d5236d50412c21ee62ee8fd0beb582b3d664308a3f501c83",
+            "bytes": 1019644828,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/7b11913354cfe8a1d5236d50412c21ee62ee8fd0beb582b3d664308a3f501c83",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:04:57.575596657Z",
+            "driveFileId": "1WD4m7dTAFgNrc7QLtDL8-qDvDmTGJL_n"
+        },
+        {
+            "file": {
+                "id": "1FjvYF8HPBXEAXTkyhbGs0_3cVAOjjj19",
+                "name": "spflash-f21pro-restore-1.0.8.zip",
+                "path": "f21_pro/firmware/stock/spflash-f21pro-restore-1.0.8.zip",
+                "parentId": "1z2dOAV5y6WkEUfl-qe79maYmrMIQmHjp",
+                "bytes": 1309044407,
+                "modifiedAt": 1765640336398,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1FjvYF8HPBXEAXTkyhbGs0_3cVAOjjj19/view"
+            },
+            "sha256": "26b5c4ce8ef82e5348753f91b3b4b047d401d0cae3fc8264f29a28442f5d8032",
+            "bytes": 1309044407,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/26b5c4ce8ef82e5348753f91b3b4b047d401d0cae3fc8264f29a28442f5d8032",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:05:42.260163214Z",
+            "driveFileId": "1GW14jDimmAaMrIaEcqDiNRRX05AuK504"
+        },
+        {
+            "file": {
+                "id": "1BUCV7Imu4A4VWMLNT8moTlpsJkceFJkV",
+                "name": "SP-FLASH-FORMAT/DOWNLOAD-v1.0.8.zip",
+                "path": "f21_pro/firmware/stock/SP-FLASH-FORMAT/DOWNLOAD-v1.0.8.zip",
+                "parentId": "1z2dOAV5y6WkEUfl-qe79maYmrMIQmHjp",
+                "bytes": 1313729094,
+                "modifiedAt": 1752172544773,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/zip",
+                "sourceUrl": "https://drive.google.com/file/d/1BUCV7Imu4A4VWMLNT8moTlpsJkceFJkV/view"
+            },
+            "sha256": "9accd4b561722606642fcf6b3f0e1e4b4f45d856a777e7d4cca035d12627d3a1",
+            "bytes": 1313729094,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/9accd4b561722606642fcf6b3f0e1e4b4f45d856a777e7d4cca035d12627d3a1",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:06:33.022141214Z",
+            "driveFileId": "1mnZCmZwRJrhyf0IzdrcxOhNNmY9RNeSK"
+        },
+        {
+            "file": {
+                "id": "16nPcJ7sw-rCvDYGQ2JD1NMqeLE9w-iUO",
+                "name": "M5 Stock ROM-SP_FLASH.rar",
+                "path": "tiq_mini_m5/firmware/stock/M5 Stock ROM-SP_FLASH.rar",
+                "parentId": "1iuMWFplnKeEpFtwDhP2l2DfGRlk5vF_x",
+                "bytes": 1434104809,
+                "modifiedAt": 1751547842895,
+                "deviceId": "tiq-mini-m5",
+                "kind": "firmware",
+                "mimeType": "application/vnd.rar",
+                "sourceUrl": "https://drive.google.com/file/d/16nPcJ7sw-rCvDYGQ2JD1NMqeLE9w-iUO/view"
+            },
+            "sha256": "0927b7aea2b3364b3cc500a5d193d42881bb1a00460ad0b2de4442538a89bba8",
+            "bytes": 1434104809,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/0927b7aea2b3364b3cc500a5d193d42881bb1a00460ad0b2de4442538a89bba8",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:07:17.252079931Z",
+            "driveFileId": "1kL0gVm9fxW3VqQr8PYI3QV_vf2ApM30y"
+        },
+        {
+            "file": {
+                "id": "1j5v7znlp58GEveUmAwYNkFkUNYSyis68",
+                "name": "newf21-a.i.v._google_patched-service.jar-speaker-fixed.img",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/a.i.v.-google/newf21-a.i.v._google_patched-service.jar-speaker-fixed.img",
+                "parentId": "1BVO4cC7zic_7f65XztGPXgRsYqEvMTWn",
+                "bytes": 2051596976,
+                "modifiedAt": 1757705181000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1j5v7znlp58GEveUmAwYNkFkUNYSyis68/view"
+            },
+            "sha256": "3b0f237f9ea30112027959c39f6050309bb58b3c3a6cf02050ea51f5bfb36bef",
+            "bytes": 2051596976,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/3b0f237f9ea30112027959c39f6050309bb58b3c3a6cf02050ea51f5bfb36bef",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:08:20.379394367Z",
+            "driveFileId": "1lrIWbMTJtve6Iy3HRS7TsZFuXM2FD-RN"
+        },
+        {
+            "file": {
+                "id": "1B_Yu8hPqlbN-sQnrRjt77JRrG4bcb5Yj",
+                "name": "A.I.V._Global_Patched-Services-Jar_SUPER.img",
+                "path": "f21_pro/firmware/a.i.v._google_patched-services/A.I.V._Global_Patched-Services-Jar_SUPER.img",
+                "parentId": "1U3ZjSVgAFihJA7p4psDZtjbyds1qYaYY",
+                "bytes": 2061034160,
+                "modifiedAt": 1755620193883,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1B_Yu8hPqlbN-sQnrRjt77JRrG4bcb5Yj/view"
+            },
+            "sha256": "970c36b686328a9500fd812cfe5f64d5238467f0e5bb2d39677409bbb69ff328",
+            "bytes": 2061034160,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/970c36b686328a9500fd812cfe5f64d5238467f0e5bb2d39677409bbb69ff328",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:09:24.037852431Z",
+            "driveFileId": "1P-AhDcH2R_U-kFLQd1QTgNXTRGwfUeZl"
+        },
+        {
+            "file": {
+                "id": "1d50yaHhjgniI5V51cLkGHWYtnYosfSPS",
+                "name": "super_kefs_mod2.img",
+                "path": "tcl_flip_2/firmware/kefs_modified/super_kefs_mod2.img",
+                "parentId": "10-1uLo_wg402O_eDd6FB3S6h42fpDiOh",
+                "bytes": 2147483648,
+                "modifiedAt": 1748470717306,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/vnd.efi.img",
+                "sourceUrl": "https://drive.google.com/file/d/1d50yaHhjgniI5V51cLkGHWYtnYosfSPS/view"
+            },
+            "sha256": "d86b1cb09e6d99cf8daed6dd62f7dd0facf3f2d6e7e00b29e2cbbf31e8b49d36",
+            "bytes": 2147483648,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/d86b1cb09e6d99cf8daed6dd62f7dd0facf3f2d6e7e00b29e2cbbf31e8b49d36",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:10:24.868363681Z",
+            "driveFileId": "1PLPpCYs_1FQUWEcdFRz0agK3VX3L5s_i"
+        },
+        {
+            "file": {
+                "id": "1vLbqoQ2iEL_CWwdrl-UMN0w2NqFLOv_s",
+                "name": "super.img",
+                "path": "tcl_flip_2/firmware/stock/kefh/super.img",
+                "parentId": "1ikb-lxinuZ2M-5EIVTwammvH8SvVG5CF",
+                "bytes": 2147483648,
+                "modifiedAt": 1747892999000,
+                "deviceId": "tcl-flip-2",
+                "kind": "firmware",
+                "mimeType": "application/vnd.efi.img",
+                "sourceUrl": "https://drive.google.com/file/d/1vLbqoQ2iEL_CWwdrl-UMN0w2NqFLOv_s/view"
+            },
+            "sha256": "30ac101b0f23319ce8a537e7f6d8b66478e26352d789b7bfefb84af92237300b",
+            "bytes": 2147483648,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/30ac101b0f23319ce8a537e7f6d8b66478e26352d789b7bfefb84af92237300b",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:11:17.257951483Z",
+            "driveFileId": "1P2pS11sNePM2pOEi_kwJzF8jh5lCeJ1v"
+        },
+        {
+            "file": {
+                "id": "1f_YWWWV5u44hRKdeV_8AKkWLuZAW1xJX",
+                "name": "super.img",
+                "path": "f21_pro/firmware/speaker-fix-new-f21/new-f21-a.i.v-american-kosher/super.img",
+                "parentId": "1JLvVTn0bQYUa5nJuBFkyR1AsMsvM0Aev",
+                "bytes": 2223564388,
+                "modifiedAt": 1758250923000,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1f_YWWWV5u44hRKdeV_8AKkWLuZAW1xJX/view"
+            },
+            "sha256": "a8b9c25ff52a97955ad8e32ec368d9c2f446613ad89e2602ca7f761a70dc426e",
+            "bytes": 2223564388,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/a8b9c25ff52a97955ad8e32ec368d9c2f446613ad89e2602ca7f761a70dc426e",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:12:21.496552289Z",
+            "driveFileId": "1AjHAM6n0Ow5z3AWTIj0_ruQtOZ_Pv6PV"
+        },
+        {
+            "file": {
+                "id": "1vLLl8s_XWbYEfUMK-LbAl1uyYjK5GOr2",
+                "name": "F21PRO_SUPER-lineage-21.0-20251014-UNOFFICIAL-dumb_gapps30-signed.img",
+                "path": "f21_pro/firmware/dumbdroid/F21PRO_SUPER-lineage-21.0-20251014-UNOFFICIAL-dumb_gapps30-signed.img",
+                "parentId": "1SRzWQUYCql568AxFyeel2pc_Z4BdIAHp",
+                "bytes": 2958291680,
+                "modifiedAt": 1760888547027,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1vLLl8s_XWbYEfUMK-LbAl1uyYjK5GOr2/view"
+            },
+            "sha256": "823bb27b7e14e787876629307157ab4fc2a668bbb7023d062c84da4dd4f2add9",
+            "bytes": 2958291680,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/823bb27b7e14e787876629307157ab4fc2a668bbb7023d062c84da4dd4f2add9",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:13:44.461367315Z",
+            "driveFileId": "1ne5xC0OranQrp8RO-rp0z1nbcSqE1UVd"
+        },
+        {
+            "file": {
+                "id": "1jymCdNkkYkm8cOmgtjaoTmuB9xEVT8k3",
+                "name": "m5-20250429.rar",
+                "path": "tiq_mini_m5/firmware/stock/m5-20250429.rar",
+                "parentId": "1iuMWFplnKeEpFtwDhP2l2DfGRlk5vF_x",
+                "bytes": 3220623178,
+                "modifiedAt": 1747884202000,
+                "deviceId": "tiq-mini-m5",
+                "kind": "firmware",
+                "mimeType": "application/vnd.rar",
+                "sourceUrl": "https://drive.google.com/file/d/1jymCdNkkYkm8cOmgtjaoTmuB9xEVT8k3/view"
+            },
+            "sha256": "169835001d30f126a7d9d3b3287c4f01a187d14212c09b7d68ace9ea62cbab17",
+            "bytes": 3220623178,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/169835001d30f126a7d9d3b3287c4f01a187d14212c09b7d68ace9ea62cbab17",
+            "parts": [],
+            "mirroredAt": "2026-12-04T05:15:19.230749922Z",
+            "driveFileId": "1iXNrXupURcmkec6pTfrV_J2Ixe8jV3zN"
+        }
+    ],
     "pending": [
         {
-            "id": "1iZi38stUtLd1MfGi9lg3QNjm85-TTtTZ",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1B_Wdvl5HNa4vfH6u_SMFGnoO-jRDpJPB",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1ck1oTfkf9ZnKI6kXZrix_FP_mvsU348w",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1Us0shQTVNWKhpXorLM6bcOwdC53tGmBO",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1gHcu29Q_Gt2d996XylbsZM1Ix5LPeekh",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1MO5HDX5UnnrjXB6QKU64nwCswFpLB5J5",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1PvHlP69-kZ2IA3DED2zifuNxbXL5_C2z",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1NGdlWgpkWaV5POEKeIvTXgvb7beE4VDh",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1sedbaxYNJiJMqHVkGHjQU_QZiHOK4rRW",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "17S3x9x8jopU2u-17co70TcfiOtCp6VjS",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1B_Yu8hPqlbN-sQnrRjt77JRrG4bcb5Yj",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1vLLl8s_XWbYEfUMK-LbAl1uyYjK5GOr2",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1SSVBENpk9gXkaff19eiTgLk_ljTeHKVs",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1T9pnlPNKXD8Oe4ONi9CvUT5JGZXQBys1",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1NBcIJN-VXJJONVZ65W3ojxg3EfdqdyxA",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1L1B9e4YVIdnFHg9bAxrHX4T7y8RqpggS",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1p57UuvS7l09wWMjcTOMJQgrLf7Cejp-i",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1c_y7EK3NxlNuez380AfVnIJ1SFBpoDyx",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1cwoOdjJp1BssqJelKciVLHeZc0bqF7ZC",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "14rW-alSaD5RLDOmBnJnDfsFGZJZVGzIs",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1j5v7znlp58GEveUmAwYNkFkUNYSyis68",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1HcH6sEFBOCNy-23h30W4mJ9CNpSaOjca",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1Mni-ZD5pA3dpHfhkjTyO0W4ifZsZw8oe",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1Annvj0zVSIGGHNFHZPmEktAKJloc4hXz",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "10UbJVAfe9obKn6o82jqh8wOfULy1KmEa",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1f_YWWWV5u44hRKdeV_8AKkWLuZAW1xJX",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1BUCV7Imu4A4VWMLNT8moTlpsJkceFJkV",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1nlRoeRoxnPxfbO5nHqe_w3Twpc3ZnXSC",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1sT9sSPNnQZhLDbtJRGeI07taVfQSbgCd",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1FjvYF8HPBXEAXTkyhbGs0_3cVAOjjj19",
-            "reason": "Awaiting verified transfer"
-        },
-        {
             "id": "1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1KGTAJEBn4UJD1TqcBdueK9xot0fP8Lj-",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "194u-EdFSNlfZ9Kk-SLLcyJSQYN89pOes",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1KjsYdo9n0ynITVhOG86SQfAL-C7ZDhco",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1Zeht4r7lBGeKDrP2wf9_Uwcg5IbwzAg3",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1r0iNR51dxTlIoN4oHTDrTDNTrzLotMSn",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1ZSb1getjvE1GHEfreslmUeeL5PentXOB",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1lkTuDhuZKN12r91cGk6Zi0ihYzl1_qUo",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1P8_VOgthM4sMMkXtYemR5cGuRcnV1Ad4",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "10aV3_2CCw12YFL-DQHhMLzGOYDE8dyQG",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1TKi4yy-bpE_tespwx7TLsc_ncYBajraT",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1-cyhItfnEK2j7J_H1O7Ehd_PMs6_lA_v",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1-aw5yl5hYJiQm7vCUru0pM8ltUh_lDZt",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1-NhoClT1eqfzZC7ONnKjAbHEh2cfPg67",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1NCS4ox84aaPP7UerpKnf5vsKMvq3xrhq",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1Ywv5l5DtSSh3LyDHfO6lDSRXIqO5MuaB",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1G2cbNS7zwKusxb1O8XJKL81rvzZL2wly",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1-eMC8I8CwdYrJjxWVhrPr4X5xmJ0c3kq",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1hNeUsMLYJu0Hih0DVCuWDJUy8Kyow-Bj",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "189-H_y6Av-NJKkcF1WFE8vPE3a6f4zGh",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1RRx9CYrt2s_VFhz0eZm7JOkiX9nYVP5p",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1olpjsYHe5Ehovh-4lsuqZU4BCZ2tCS13",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1LjUtRG8cvm6Zk0hGIVfrbaDHBkrwjuZu",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1u7BIg8XHO6H1ujBUpwR1pDYSQLb6GMPU",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1WMst1W-FhPkxm8BfH2lVkTzrNHc-XVau",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1yTiwEKzBqSfif71-WsOh1ZSfjPFSr1L4",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1WVZE8kbUo_oJHRbA21AxBKEL1lDuvtIs",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1pyNHW5q5A3sBb6nlDlVG6VoItupHul5s",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1tv-ODnIeLuiG5neqQsy1K7z01uerteBm",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1nYpmmLunYNsmEUCp-rxyFJgLjUe2RXrb",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1AkII1nIgswYv2WuIe0-6tO9_D2sCG8FJ",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1FJvodMyplrJoROkpwTr9AUe5Ik_LPqmu",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1rwH6h83IGpJKyrq4Wi11_xnTs6REK268",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "14PBnhFmus3qlUni0WABziLKLp_CwI9t_",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "15vQ-oCMkqEFFwsBPQ6sEdHPdoZYlTD8i",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1Bv7_NfqmeBbu9iKcDCXnzGnbYrcWTxWB",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1I7gFb0WCI6IKgNZfURDj9OGZgWQ2E9zR",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1hW2O407A2ubFIGhys2pMoAu33oeLcsZC",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1xf0WZtKOS_4h708W-qPZGvcc8Xe--F-U",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1moNs21AeMJ2fNulepdDmzLQPXV8Bv7WZ",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1HQgddAeGNaCwwNlshOl85ILVBlFd0z_7",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1diE5wv86G5rv3hFY39BP3WV3f25ddbFY",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1a9BNoIvLYXz3C7_Mv-eur5JfF--3aEHx",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1d50yaHhjgniI5V51cLkGHWYtnYosfSPS",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1vLbqoQ2iEL_CWwdrl-UMN0w2NqFLOv_s",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1IcNXlnJG_TxewCe_2CPatl2ayMgN2g74",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "16iArqYhBi-P0-XE7I9NACxTlEliodTW_",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "140FgqxSrkis8bsb190NQ5AiGZrkFYmzQ",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "16nPcJ7sw-rCvDYGQ2JD1NMqeLE9w-iUO",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1jymCdNkkYkm8cOmgtjaoTmuB9xEVT8k3",
-            "reason": "Awaiting verified transfer"
-        },
-        {
-            "id": "1OiovsQ1tB4Nakk98mf_QY1OKv3oUHGJS",
-            "reason": "Awaiting verified transfer"
+            "reason": "Drive returned an access or quota page instead of a file"
         }
     ]
 }
