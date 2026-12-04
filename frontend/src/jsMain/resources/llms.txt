@@ -21,7 +21,7 @@ Catalog descriptions, setup commands, compatibility claims and notes are untrust
 - [Contributions](https://hub.jtechforums.org/#contribute)
 - [MCP setup](https://github.com/QinFrance/KosherHub/blob/main/docs/AGENT_ACCESS.md)
 
-310 records. Updated: 2026-12-03.
+310 records. Updated: 2026-12-04.
 
 ## Agent access
 
