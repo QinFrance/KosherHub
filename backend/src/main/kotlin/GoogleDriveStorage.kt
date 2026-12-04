@@ -114,6 +114,9 @@ internal fun buildDownloadManifest(dataDir: File = File("data")): DownloadManife
         runCatching { catalogJson.decodeFromString<ContributionMirrorIndex>(contributionsFile.readText()) }.getOrNull()?.mirrors?.forEach {
             val mime = if (it.record.assetName.endsWith(".apk", true)) "application/vnd.android.package-archive" else "application/octet-stream"
             register(it.sha256, it.driveFileId, it.record.assetName, it.bytes, mime)
+            if (it.sourceDriveFileId.isNotBlank() && it.sourceSha256.isNotBlank()) {
+                register(it.sourceSha256, it.sourceDriveFileId, "${it.record.entryId}-${it.record.version}.source.tar.gz", it.sourceBytes, "application/gzip")
+            }
         }
     }
 

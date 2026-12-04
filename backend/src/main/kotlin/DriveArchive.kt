@@ -89,27 +89,29 @@ internal fun loadDriveSource(path: File = File("data/dietdroid-drive.json")): Dr
 /** Decode a JavaScript string literal as data, then parse its JSON. Never evaluate page scripts. */
 internal fun driveFolderRows(html: String): List<JsonArray> {
     require(html.length <= 8_000_000)
-    val match = Regex("window\\['_DRIVE_ivd'\\]\\s*=\\s*'((?:\\\\.|[^'])*)'").find(html)
+    val prefixMatch = Regex("window\\['_DRIVE_ivd'\\]\\s*=\\s*'").find(html)
         ?: error("The public Drive folder listing is unavailable")
-    val raw = match.groupValues[1]
     val decoded = StringBuilder()
-    var i = 0
-    while (i < raw.length) {
-        val char = raw[i++]
+    var i = prefixMatch.range.last + 1
+    var closed = false
+    while (i < html.length) {
+        val char = html[i++]
+        if (char == '\'') { closed = true; break }
         if (char != '\\') { decoded.append(char); continue }
-        require(i < raw.length)
-        when (val escape = raw[i++]) {
+        require(i < html.length)
+        when (val escape = html[i++]) {
             '\\', '\'', '"', '/' -> decoded.append(escape)
             'n' -> decoded.append('\n'); 'r' -> decoded.append('\r'); 't' -> decoded.append('\t')
             'b' -> decoded.append('\b'); 'f' -> decoded.append('\u000c')
             'x', 'u' -> {
                 val length = if (escape == 'x') 2 else 4
-                require(i + length <= raw.length)
-                decoded.append(raw.substring(i, i + length).toInt(16).toChar()); i += length
+                require(i + length <= html.length)
+                decoded.append(html.substring(i, i + length).toInt(16).toChar()); i += length
             }
             else -> error("Unsupported Drive listing escape")
         }
     }
+    require(closed) { "The public Drive folder listing is incomplete" }
     val payload = catalogJson.parseToJsonElement(decoded.toString()).jsonArray
     require(payload.size >= 4 && payload.subList(1, 4).all { it is JsonNull }) { "Drive folder pagination requires a fresh reviewed inventory" }
     val rows = payload[0].takeUnless { it is JsonNull }?.jsonArray.orEmpty()

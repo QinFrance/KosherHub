@@ -39,6 +39,7 @@ internal fun validateContentUrl(value: String): String {
 }
 private fun contentOwnUrl(value: String): Boolean = runCatching {
     if (value.startsWith("downloads/")) return@runCatching Regex("downloads/[A-Za-z0-9._-]+").matches(value) && value.substringAfter('/').let { it != "." && it != ".." }
+    if (isDriveMirrorUrl(value)) return@runCatching true
     val uri = URI(value)
     uri.scheme == "https" && uri.host == "github.com" && uri.userInfo == null && uri.port == -1 && uri.rawQuery == null && uri.fragment == null && uri.rawPath.startsWith("/$CONTENT_REPOSITORY/releases/download/") && uri.rawPath.split('/').none { it in setOf(".", "..") }
 }.getOrDefault(false)

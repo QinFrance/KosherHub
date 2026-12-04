@@ -78,7 +78,7 @@ private data class AgentRecord(val kind: String, val id: String, val section: St
     }
 }
 
-private fun agentHosted(url: String): Boolean = agentPublicUrl(url)?.let { it.startsWith("$AGENT_REPOSITORY/releases/download/") || it.startsWith("${AGENT_BASE}downloads/") } ?: false
+private fun agentHosted(url: String): Boolean = agentPublicUrl(url)?.let { it.startsWith("$AGENT_REPOSITORY/releases/download/") || it.startsWith("${AGENT_BASE}downloads/") || isDriveMirrorUrl(it) } ?: false
 
 private fun agentRecords(catalog: Catalog): List<AgentRecord> {
     require(catalog.devices.size + catalog.apps.size + catalog.entries.size + catalog.devices.sumOf { it.resources.size } <= AGENT_MAX_RECORDS) { "Catalog exceeds the agent export record limit" }

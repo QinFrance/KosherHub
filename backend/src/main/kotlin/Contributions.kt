@@ -259,13 +259,14 @@ internal fun contributionHttpBuilder(uri: URI, token: String, write: Boolean = f
     return request
 }
 
-private class GoogleDriveContributionTransport(private val drive: GoogleDriveClient) : ContributionMirrorTransport {
+private class GoogleDriveContributionTransport(private val drive: GoogleDriveClient, private val githubToken: String = "") : ContributionMirrorTransport {
     private val client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(30)).followRedirects(HttpClient.Redirect.NEVER).build()
     private fun builder(uri: URI): HttpRequest.Builder = contributionHttpBuilder(uri, "", false)
     private fun api(path: String): JsonObject {
         require(path.startsWith("/repos/") && !path.contains("..") && !path.contains('#') && !path.contains('%'))
-        val request = builder(URI("https://api.github.com$path")).header("Accept", "application/vnd.github+json").GET()
-        val response = client.send(request.build(), HttpResponse.BodyHandlers.ofInputStream())
+        val reqBuilder = builder(URI("https://api.github.com$path")).header("Accept", "application/vnd.github+json")
+        if (githubToken.isNotBlank()) reqBuilder.header("Authorization", "Bearer $githubToken").header("X-GitHub-Api-Version", "2022-11-28")
+        val response = client.send(reqBuilder.GET().build(), HttpResponse.BodyHandlers.ofInputStream())
         response.body().use { input ->
             require(response.statusCode() in 200..299) { "GitHub metadata unavailable (HTTP ${response.statusCode()})" }
             val bytes = input.readNBytes(2_000_001)
@@ -347,7 +348,7 @@ fun mirrorContributions() {
             "Google Drive storage is required for contribution mirroring: set GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, GDRIVE_REFRESH_TOKEN, and GDRIVE_FOLDER_ID"
         }
     )
-    val transport = GoogleDriveContributionTransport(drive)
+    val transport = GoogleDriveContributionTransport(drive, System.getenv("GITHUB_TOKEN").orEmpty())
     fun checkpoint() {
         val next = ContributionMirrorIndex(updated = Instant.now().toString(), mirrors = mirrors, pending = pending)
         indexFile.parentFile.mkdirs()
