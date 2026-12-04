@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-04T04:49:19.876964415Z",
+    "updated": "2026-12-04T05:17:44.188901697Z",
     "entries": {
         "160a760fd7b6ede492384663dda63cca5cac43ba85a998b2ef4a5ab5cf42709f": {
             "sha256": "160a760fd7b6ede492384663dda63cca5cac43ba85a998b2ef4a5ab5cf42709f",
@@ -105,6 +105,503 @@
             "fileName": "twrp_boot.img",
             "bytes": 27815936,
             "contentType": "application/octet-stream"
+        },
+        "47145fad542ede32fd0484a9ecf81a7feb627efdedd08e344037de5d25dc7990": {
+            "sha256": "47145fad542ede32fd0484a9ecf81a7feb627efdedd08e344037de5d25dc7990",
+            "driveFileId": "14p_khsv0Hf6zaHty9i9H9ihudzZNcgAK",
+            "fileName": "description.txt",
+            "bytes": 34,
+            "contentType": "text/plain"
+        },
+        "b9505adfc161f4b31198d9d2c2e3e7012846015a480571412e0f9d14616f3a15": {
+            "sha256": "b9505adfc161f4b31198d9d2c2e3e7012846015a480571412e0f9d14616f3a15",
+            "driveFileId": "1YXuWaZSc_EeCE5YKlpHg1s-mllxiQGdk",
+            "fileName": "instructions.txt",
+            "bytes": 87,
+            "contentType": "text/plain"
+        },
+        "bbe56cf23064984ff7b07f697195b2c46fffa786e6545459d58051d3b3eecd03": {
+            "sha256": "bbe56cf23064984ff7b07f697195b2c46fffa786e6545459d58051d3b3eecd03",
+            "driveFileId": "12_RoLIwMY0bBal7NtIyVNt4FUQV-y7f4",
+            "fileName": "description.txt",
+            "bytes": 500,
+            "contentType": "text/plain"
+        },
+        "c9b51f923ca2f6ee4e41c57bfaa6df030834a8670ab017e5ba82d6258ed40534": {
+            "sha256": "c9b51f923ca2f6ee4e41c57bfaa6df030834a8670ab017e5ba82d6258ed40534",
+            "driveFileId": "17YUJAt4Zhd518581J1qCsju29-_UEpA4",
+            "fileName": "aw87xxx_acf_aw87359.bin",
+            "bytes": 592,
+            "contentType": "application/octet-stream"
+        },
+        "d1bc9c4198ce253fd627b961c1c74a7dabf990c568320a63e39ee62b1741e853": {
+            "sha256": "d1bc9c4198ce253fd627b961c1c74a7dabf990c568320a63e39ee62b1741e853",
+            "driveFileId": "1SQ1Ocqc3S-fPz24ntIcFllj9BXdnpQWv",
+            "fileName": "aw87xxx_acf_aw87391.bin",
+            "bytes": 818,
+            "contentType": "application/octet-stream"
+        },
+        "e117ccb04b52d2893ad73fb98d639a5bb0185e3ab8cc48f9d2538dc15539f77a": {
+            "sha256": "e117ccb04b52d2893ad73fb98d639a5bb0185e3ab8cc48f9d2538dc15539f77a",
+            "driveFileId": "1j_91Q2hvPK472L_uDIZUD3VrrVAkYfgy",
+            "fileName": "aw87xxx_acf.bin",
+            "bytes": 850,
+            "contentType": "application/octet-stream"
+        },
+        "82f7281de877ea75384aa9cf2268e8025d716619a3485591f115fecbee9e9ba8": {
+            "sha256": "82f7281de877ea75384aa9cf2268e8025d716619a3485591f115fecbee9e9ba8",
+            "driveFileId": "1Nu0avPkI2uGDGpn_MYQT6SxJhJQbWC69",
+            "fileName": "vbmeta.zip",
+            "bytes": 15308,
+            "contentType": "application/zip"
+        },
+        "c71ef4321eac419bd16385302b6ce4b081d2926ec6209afd20e4db69f843248d": {
+            "sha256": "c71ef4321eac419bd16385302b6ce4b081d2926ec6209afd20e4db69f843248d",
+            "driveFileId": "1__M90MXMgEl0M1oASmtA5e1GYv3a4Lkj",
+            "fileName": "ns-vMouse2.zip",
+            "bytes": 29541,
+            "contentType": "application/zip"
+        },
+        "3e26bd047496be6e6d555c7afe37aefe05ad215c44a9166ed7f7a0fef0ed4119": {
+            "sha256": "3e26bd047496be6e6d555c7afe37aefe05ad215c44a9166ed7f7a0fef0ed4119",
+            "driveFileId": "1XhzNcMaKdp_QnHbJ54upjQb8SdXFenhs",
+            "fileName": "rom_descriptions.jpg",
+            "bytes": 39547,
+            "contentType": "image/jpeg"
+        },
+        "9d928556a6b2fd841fc67d6349a9ce38e51a2f92fac3cea05ea78e8f6ba7cefa": {
+            "sha256": "9d928556a6b2fd841fc67d6349a9ce38e51a2f92fac3cea05ea78e8f6ba7cefa",
+            "driveFileId": "1ZTKWSFeq2a9ay62Y4fAz7iu1-Fu_AUKE",
+            "fileName": "rom_info.png",
+            "bytes": 84928,
+            "contentType": "image/png"
+        },
+        "6de6b891d7b4e54315812bc1de9f22d26eeb85cc579dbc7ef31e4a05f3cbe401": {
+            "sha256": "6de6b891d7b4e54315812bc1de9f22d26eeb85cc579dbc7ef31e4a05f3cbe401",
+            "driveFileId": "1BnZyQioLxX45SxTnZFJNJblMQTh-BiZX",
+            "fileName": "Screenshot_20250522-013118_com.reddit.frontpage.png",
+            "bytes": 483230,
+            "contentType": "image/png"
+        },
+        "bad40594278855b48f644527c8bd5627b82a157fa7f024e7d87e3e3f00be134f": {
+            "sha256": "bad40594278855b48f644527c8bd5627b82a157fa7f024e7d87e3e3f00be134f",
+            "driveFileId": "1Mu6005aZNg21xICm1ErgjqgqO9PpZxYf",
+            "fileName": "aa4cat.zip",
+            "bytes": 3912748,
+            "contentType": "application/zip"
+        },
+        "7afebd5795fe75755fe87e585770157fc1b878c933d0f140b56b03292c2a3aca": {
+            "sha256": "7afebd5795fe75755fe87e585770157fc1b878c933d0f140b56b03292c2a3aca",
+            "driveFileId": "1ivUN14E8iAyPoaJqkc7VBHLAQed9zLR6",
+            "fileName": "DocumentsUI.apk",
+            "bytes": 4809026,
+            "contentType": "application/vnd.android.package-archive"
+        },
+        "a24c7129908140b9185e690f4e50bdbf61e6511af633f1b836620a7b6a065efa": {
+            "sha256": "a24c7129908140b9185e690f4e50bdbf61e6511af633f1b836620a7b6a065efa",
+            "driveFileId": "1hJlyJNb_ocjAOhMimSYsivJFu8RlPW3K",
+            "fileName": "f21services.zip",
+            "bytes": 6436855,
+            "contentType": "application/x-zip-compressed"
+        },
+        "8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc": {
+            "sha256": "8ec5ba9a5828de89dd782ebe2fba4de0d20db6cc0656a52c47dc1c25a58151bc",
+            "driveFileId": "1q9QOsYethbb19Ym5AJG6zsw9_teIFqFF",
+            "fileName": "dtbo_a.bin",
+            "bytes": 8388608,
+            "contentType": "application/octet-stream"
+        },
+        "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74": {
+            "sha256": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+            "driveFileId": "1FZ60wWxgPqHvOwR_HcVY2ldUht2UNsEM",
+            "fileName": "dtbo_b.bin",
+            "bytes": 8388608,
+            "contentType": "application/octet-stream"
+        },
+        "f436818627d6a1fc0af552c30982fec6a3a057d0e9ed4e85d2f7f3fe5c60b050": {
+            "sha256": "f436818627d6a1fc0af552c30982fec6a3a057d0e9ed4e85d2f7f3fe5c60b050",
+            "driveFileId": "1GGCkHC2HsTksdvt3M-cFbBBwAKUy9QcO",
+            "fileName": "boot.zip",
+            "bytes": 8903679,
+            "contentType": "application/zip"
+        },
+        "6850684845d82810cebab7eee5be35038f6b29ea2696a2ba7e5ef7e0a21784d7": {
+            "sha256": "6850684845d82810cebab7eee5be35038f6b29ea2696a2ba7e5ef7e0a21784d7",
+            "driveFileId": "1Q_GrdjKWNkiBvHfhlCOkmr7yuHPsxxqC",
+            "fileName": "KEKA_boot.zip",
+            "bytes": 8993460,
+            "contentType": "application/zip"
+        },
+        "f9f956d2b9ec79b6e34b15cff8a74688a49962e27fe65ad2173e77a8526f7ae1": {
+            "sha256": "f9f956d2b9ec79b6e34b15cff8a74688a49962e27fe65ad2173e77a8526f7ae1",
+            "driveFileId": "1ojP9im5FiKfo31BdjG2tvtjqs2YoPbJE",
+            "fileName": "KEFS_boot.zip",
+            "bytes": 9127633,
+            "contentType": "application/zip"
+        },
+        "8e21c7d3093d7ecc7038185e6a5b69fdeb232eebb2a8f5bcdce9439d462798b1": {
+            "sha256": "8e21c7d3093d7ecc7038185e6a5b69fdeb232eebb2a8f5bcdce9439d462798b1",
+            "driveFileId": "1rSBoYupNi41UomnvR5In4aitW1gNqC4K",
+            "fileName": "1.1.1-services.jar",
+            "bytes": 14982543,
+            "contentType": "application/java-archive"
+        },
+        "993fc445d416a688d20ddb924708060f20046789e194ac6b0eb87a7e26bac05a": {
+            "sha256": "993fc445d416a688d20ddb924708060f20046789e194ac6b0eb87a7e26bac05a",
+            "driveFileId": "1oqjsoZ_cOQ3MKFE-RFNR9jfz6PIPeVGB",
+            "fileName": "jailbreak.zip",
+            "bytes": 15324421,
+            "contentType": "application/zip"
+        },
+        "272acc323cf227c69e684ccfd9f6ce3031398484a6d96dba2b219e3db32954d0": {
+            "sha256": "272acc323cf227c69e684ccfd9f6ce3031398484a6d96dba2b219e3db32954d0",
+            "driveFileId": "1nTQzaAFFz1Q4kzKe6FAmEDaE_a23Y6kC",
+            "fileName": "speaker-fix.zip",
+            "bytes": 19924314,
+            "contentType": "application/zip"
+        },
+        "8eceda7af2394d7b9d07d63d9965b438eb16019b2be16cf7a7278b01ac8524d8": {
+            "sha256": "8eceda7af2394d7b9d07d63d9965b438eb16019b2be16cf7a7278b01ac8524d8",
+            "driveFileId": "1bnXurp9iC0BKCEW4W8YSZISRrYJ3vTII",
+            "fileName": "6.1.3-stock-old-boot_a.img",
+            "bytes": 33554416,
+            "contentType": "application/x-raw-disk-image"
+        },
+        "b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f": {
+            "sha256": "b371766d6d82e3f0f87bd1f68daf3dd80e728377a53c327f983387588a94ba1f",
+            "driveFileId": "1AelVsx1inME9lfQAzR06Yh4GgQDwzD19",
+            "fileName": "boot_a.bin",
+            "bytes": 33554432,
+            "contentType": "application/octet-stream"
+        },
+        "afc1df09f4fb27bdc14d2da64d37a6822ae7b1f45645ffd5c7569ba82d19d110": {
+            "sha256": "afc1df09f4fb27bdc14d2da64d37a6822ae7b1f45645ffd5c7569ba82d19d110",
+            "driveFileId": "1w4ciZyrZgyvOEVHXZsUPej-ETX62Ygvd",
+            "fileName": "rooted-boot.img",
+            "bytes": 33554432,
+            "contentType": "application/vnd.efi.img"
+        },
+        "99abe9a4b9f98e0e518429b82162985bd4c3abdb860b0b515b45a916eb124c45": {
+            "sha256": "99abe9a4b9f98e0e518429b82162985bd4c3abdb860b0b515b45a916eb124c45",
+            "driveFileId": "1VjNVnpTFNJcb0oU0sjeNdY4kbaxl-LEF",
+            "fileName": "md1img-us-bands.img",
+            "bytes": 49285600,
+            "contentType": "application/x-raw-disk-image"
+        },
+        "014840fe42fcbfa7250e2caa19a0569691730ddcb2ef8da584c0b48b9b13ce4f": {
+            "sha256": "014840fe42fcbfa7250e2caa19a0569691730ddcb2ef8da584c0b48b9b13ce4f",
+            "driveFileId": "16OCvPrzjZ4fcGpX-QhDPQ27nlSCz5w8-",
+            "fileName": "md1img-verified-nullified.img",
+            "bytes": 49291616,
+            "contentType": "application/octet-stream"
+        },
+        "5bd0b8237ee60fb0d43d5082122296df5b64a75bb7d36128f962e6c6e8a69d7e": {
+            "sha256": "5bd0b8237ee60fb0d43d5082122296df5b64a75bb7d36128f962e6c6e8a69d7e",
+            "driveFileId": "1jB7RcTSH3jAtFiobfdFv_zqXkq_b3PTQ",
+            "fileName": "f30_us_lte_bands_package.zip",
+            "bytes": 51337861,
+            "contentType": "application/zip"
+        },
+        "c3b09aded9cb3f34fda2f911dd98993705d4e99e75bdb2ec0ba28cf42daa6a93": {
+            "sha256": "c3b09aded9cb3f34fda2f911dd98993705d4e99e75bdb2ec0ba28cf42daa6a93",
+            "driveFileId": "1q4yCHN_FkCmjc7gbZintNNhhLDkL12s2",
+            "fileName": "nvdata_F30_US_REGION.bin",
+            "bytes": 67108864,
+            "contentType": "application/octet-stream"
+        },
+        "f76ee9be3c42f4c1ae301a5765ab8731712b866aeb5819a1a5d864aa96b63bed": {
+            "sha256": "f76ee9be3c42f4c1ae301a5765ab8731712b866aeb5819a1a5d864aa96b63bed",
+            "driveFileId": "1XWrHLGzG6XhuXDEDt-1vRIS5DMSIdsus",
+            "fileName": "nvdata_F30_US_REGION.bin",
+            "bytes": 67108864,
+            "contentType": "application/octet-stream"
+        },
+        "85ce88fd9c29411d6fbd861ab449dbcaee858913f8730d6338e0794eddd1c29e": {
+            "sha256": "85ce88fd9c29411d6fbd861ab449dbcaee858913f8730d6338e0794eddd1c29e",
+            "driveFileId": "1z5eSOj4GlYPa1RIz6J-mz7Lah3a7lJkN",
+            "fileName": "replace-webview.zip",
+            "bytes": 114199511,
+            "contentType": "application/zip"
+        },
+        "96e7c7625ad26ab021e58db9f4793eba1f13c9c9363ae56d5f029ff80e382eb3": {
+            "sha256": "96e7c7625ad26ab021e58db9f4793eba1f13c9c9363ae56d5f029ff80e382eb3",
+            "driveFileId": "1BiBIq_Rhfhc22O0iyPsykoezwVa1WPaP",
+            "fileName": "open_gapps-arm64-11.0-pico-20211217.zip",
+            "bytes": 117065615,
+            "contentType": "application/zip"
+        },
+        "56beed2712dac33511c2847165c15246baf5efc900c0cc54818aee93b0f9018c": {
+            "sha256": "56beed2712dac33511c2847165c15246baf5efc900c0cc54818aee93b0f9018c",
+            "driveFileId": "1ETFwn67nE1qcA8ieyA3vQwexKtZQNWfX",
+            "fileName": "3210.zip",
+            "bytes": 139078635,
+            "contentType": "application/zip"
+        },
+        "ee181edb7d1135c0299af1597b5ca4a1efb79bf5a5ce70afbac044615c53eee0": {
+            "sha256": "ee181edb7d1135c0299af1597b5ca4a1efb79bf5a5ce70afbac044615c53eee0",
+            "driveFileId": "1aDmlpUMRdEhktxlZxtfa-CtXbpfk5zV0",
+            "fileName": "system.img",
+            "bytes": 326907276,
+            "contentType": "application/vnd.efi.img"
+        },
+        "78472588e957758cdb8ee248e192ffd32fcf8fc7a6c49efea83584d034fedd7a": {
+            "sha256": "78472588e957758cdb8ee248e192ffd32fcf8fc7a6c49efea83584d034fedd7a",
+            "driveFileId": "1eyPmJWXuaziAOxrtj-Hv_Luyt_EUrVv4",
+            "fileName": "1.1.1_system_unpacked.zip",
+            "bytes": 552808938,
+            "contentType": "application/x-zip-compressed"
+        },
+        "082eebe18211c02959d7f734a29a28a4dc958429fa89e3b4f42f2802777da9ea": {
+            "sha256": "082eebe18211c02959d7f734a29a28a4dc958429fa89e3b4f42f2802777da9ea",
+            "driveFileId": "1Owy2zuybW0qsttJs2GkHCQVkbaOUtABf",
+            "fileName": "f21_pro_1.1.1.zip",
+            "bytes": 615942229,
+            "contentType": "application/zip"
+        },
+        "c650c8d148fa149c787136a8bf38fa4b79340aa3ae19e1762eb5949d84fa8d5f": {
+            "sha256": "c650c8d148fa149c787136a8bf38fa4b79340aa3ae19e1762eb5949d84fa8d5f",
+            "driveFileId": "1KqadIqjN8dm0G5rfLO4Ooqo7usw99TtF",
+            "fileName": "kitty2.7z",
+            "bytes": 624619362,
+            "contentType": "application/x-7z-compressed"
+        },
+        "ba202c8f7e094a77fb7942e1c660d36a4e009fff41be919ca7c63e0c9fb1ceba": {
+            "sha256": "ba202c8f7e094a77fb7942e1c660d36a4e009fff41be919ca7c63e0c9fb1ceba",
+            "driveFileId": "1AqCE2PT50fS3kcyjR0duw6WwFBlqZtJu",
+            "fileName": "f21pro_global__google_multilanguage_.7z",
+            "bytes": 695349328,
+            "contentType": "application/x-7z-compressed"
+        },
+        "c11966e36ab7b7ff8cb8df579f48c2f1196626e321573a0677d02ac76541bcca": {
+            "sha256": "c11966e36ab7b7ff8cb8df579f48c2f1196626e321573a0677d02ac76541bcca",
+            "driveFileId": "1dQIv8ViG5T-wI9TsUbYCjO6nTqSsbKHY",
+            "fileName": "f21pro_1.2.5.1.zip",
+            "bytes": 712970059,
+            "contentType": "application/zip"
+        },
+        "c420a6f2051c92561be522188437634b00bef88ca6ea7b3ae0e56e9baacf0fe5": {
+            "sha256": "c420a6f2051c92561be522188437634b00bef88ca6ea7b3ae0e56e9baacf0fe5",
+            "driveFileId": "1ujtRnt37-MSU1MJZ0xQ4lRYWTl4aF48_",
+            "fileName": "KEFS_NoMlVd.7z",
+            "bytes": 763449852,
+            "contentType": "application/x-7z-compressed"
+        },
+        "ab3139830b4a414796069faac64fdd7d66afd2e4f28689676dbec3b68e872daa": {
+            "sha256": "ab3139830b4a414796069faac64fdd7d66afd2e4f28689676dbec3b68e872daa",
+            "driveFileId": "1w1XF79nz4k88WsCiCX21dJ0CY03rRKuz",
+            "fileName": "KEFS_Main.7z",
+            "bytes": 763597906,
+            "contentType": "application/x-7z-compressed"
+        },
+        "fb830980a395cde8a4316c0d34c424bbc6b7fead37d475b295ba783ce0488822": {
+            "sha256": "fb830980a395cde8a4316c0d34c424bbc6b7fead37d475b295ba783ce0488822",
+            "driveFileId": "1CSo8seAkrNvTzgmd-AvhG6_msSIq5FMy",
+            "fileName": "KEFS_NoTxt.7z",
+            "bytes": 763857552,
+            "contentType": "application/x-7z-compressed"
+        },
+        "0377c67c1a317a73e36544f99fadeac82a7e3e45a7a2aaae1ea0933edaccb7f0": {
+            "sha256": "0377c67c1a317a73e36544f99fadeac82a7e3e45a7a2aaae1ea0933edaccb7f0",
+            "driveFileId": "1AYB1usDieDjSg1Ws83W99fvJ6bidM7bn",
+            "fileName": "KEKA_NoTxt.7z",
+            "bytes": 766125763,
+            "contentType": "application/x-7z-compressed"
+        },
+        "50ea5150122fac2c901d655e5cd103f489dc4ff10cd334075f4ef2c7c494c80d": {
+            "sha256": "50ea5150122fac2c901d655e5cd103f489dc4ff10cd334075f4ef2c7c494c80d",
+            "driveFileId": "1NIskSi-rtg2Lij0dfydueNITDgOtJ_Cj",
+            "fileName": "KEKA_NoMlVd.7z",
+            "bytes": 766446669,
+            "contentType": "application/x-7z-compressed"
+        },
+        "3bc7c547f66689cbb0d5ae4255c437b1425e120e5b54e675668980595545d6fa": {
+            "sha256": "3bc7c547f66689cbb0d5ae4255c437b1425e120e5b54e675668980595545d6fa",
+            "driveFileId": "1A_4aH5ECvN1xuFWMMcx6p45LYX3fkacg",
+            "fileName": "KEKA_Main.7z",
+            "bytes": 769271684,
+            "contentType": "application/x-7z-compressed"
+        },
+        "118cbd335d3b6c47882aa09eb3a15004bf2519b104b2d91f789c1e94411587f3": {
+            "sha256": "118cbd335d3b6c47882aa09eb3a15004bf2519b104b2d91f789c1e94411587f3",
+            "driveFileId": "1wk6qAN2FKjgSl4GxtKVJcvqFKQeEXMDY",
+            "fileName": "f21_a.i.v._kosher.7z",
+            "bytes": 769607237,
+            "contentType": "application/x-7z-compressed"
+        },
+        "cb5a730213e256653b608ebc6f7db5d40d05f5dd95235e1592ad433bfb4362fa": {
+            "sha256": "cb5a730213e256653b608ebc6f7db5d40d05f5dd95235e1592ad433bfb4362fa",
+            "driveFileId": "15HgZ0XxWeXE5wKKupgTf0yYZbsyBuVct",
+            "fileName": "TalkONLY_v1.1_.zip",
+            "bytes": 776668406,
+            "contentType": "application/zip"
+        },
+        "d759d6d84fc0d0ab3981f3e592dacc99cbb0208210592f29e49c386274ed6d28": {
+            "sha256": "d759d6d84fc0d0ab3981f3e592dacc99cbb0208210592f29e49c386274ed6d28",
+            "driveFileId": "1JyEr7bKj1BXCNi_i1_9RckwSz77J_opz",
+            "fileName": "TalkBasic_v1.1_.zip",
+            "bytes": 777211872,
+            "contentType": "application/zip"
+        },
+        "c1ec9f3ad4aa3c40e93aa850861493ea25b0c674af9664e1142215e78de83675": {
+            "sha256": "c1ec9f3ad4aa3c40e93aa850861493ea25b0c674af9664e1142215e78de83675",
+            "driveFileId": "133Xcy27HwJ3jg78glxaVmCRO3WP27W9y",
+            "fileName": "Talk-Basic_v1.2_.zip",
+            "bytes": 778792437,
+            "contentType": "application/zip"
+        },
+        "4344e64945f05775ad298b65cf0af76fb7070c715bc94b49895421b3aaa5bc32": {
+            "sha256": "4344e64945f05775ad298b65cf0af76fb7070c715bc94b49895421b3aaa5bc32",
+            "driveFileId": "1aMiMbOzqtzRMKmWFiS40HqI9SLl4Vyha",
+            "fileName": "TalkOnly_v1.2_.zip",
+            "bytes": 779163951,
+            "contentType": "application/zip"
+        },
+        "1ece77a97b2142a7a8ead15b795e0a8c105bb439aadd485a33e7ca71863e9ab5": {
+            "sha256": "1ece77a97b2142a7a8ead15b795e0a8c105bb439aadd485a33e7ca71863e9ab5",
+            "driveFileId": "1cvlheBuGGZijW3MUjuTSB8TEjxUgNue5",
+            "fileName": "Talk_Text_v1.2_.zip",
+            "bytes": 779202894,
+            "contentType": "application/zip"
+        },
+        "1db4fb6831df164cb04adefa6586d40f2adaeb4ae27de934ac3ced28c898903b": {
+            "sha256": "1db4fb6831df164cb04adefa6586d40f2adaeb4ae27de934ac3ced28c898903b",
+            "driveFileId": "1CMaM5qgQcEOI-kbOnfOKsymazzijpN7C",
+            "fileName": "Talk_Text_v1.1_.zip",
+            "bytes": 779221369,
+            "contentType": "application/zip"
+        },
+        "0262a976228671e3adebf5381d2b707a6afba751e8871ad08531e877c1870526": {
+            "sha256": "0262a976228671e3adebf5381d2b707a6afba751e8871ad08531e877c1870526",
+            "driveFileId": "1pfw9bASlBPV63M7rtQanPDFjOpLKBjkZ",
+            "fileName": "vortexv3dump.rar",
+            "bytes": 781388119,
+            "contentType": "application/vnd.rar"
+        },
+        "555807724be8f038eb7602d4f151468379f709d52565752552c8f450f2a85494": {
+            "sha256": "555807724be8f038eb7602d4f151468379f709d52565752552c8f450f2a85494",
+            "driveFileId": "1Hd44zn-j_XJ3av2ez5f1qbktLELr97u6",
+            "fileName": "stockKEFS.zip",
+            "bytes": 798501520,
+            "contentType": "application/zip"
+        },
+        "77ece7fee967146a7297fea1474a9bd35f125a695f2c3d7065906797aca7b65d": {
+            "sha256": "77ece7fee967146a7297fea1474a9bd35f125a695f2c3d7065906797aca7b65d",
+            "driveFileId": "10ypxl-uXyB2Iu8jI1Hci5s54yCqLleQH",
+            "fileName": "WithAppsOp2.3.zip",
+            "bytes": 821176840,
+            "contentType": "application/zip"
+        },
+        "8f7b815b67c10a2eacb8d992be11e5d9cb4257c4b55b23103a015c2b91368756": {
+            "sha256": "8f7b815b67c10a2eacb8d992be11e5d9cb4257c4b55b23103a015c2b91368756",
+            "driveFileId": "1mblRgUP5jYXEcZ-YF3fFxa67n_xX0383",
+            "fileName": "WithAppsOp3.2.zip",
+            "bytes": 824209096,
+            "contentType": "application/zip"
+        },
+        "0f9e8fd98953385436253d7d4f94b9f997b42066ddbb20258c4022bfb8bb20b5": {
+            "sha256": "0f9e8fd98953385436253d7d4f94b9f997b42066ddbb20258c4022bfb8bb20b5",
+            "driveFileId": "17NHFi0gdvQj807fkQkDfdFXpi8CVWVvf",
+            "fileName": "WithAppsOp1.2.zip",
+            "bytes": 824224340,
+            "contentType": "application/zip"
+        },
+        "d36a0f8ea0642ca012e85a1910a85e2a3b471250ede5905cf4159790f163e0de": {
+            "sha256": "d36a0f8ea0642ca012e85a1910a85e2a3b471250ede5905cf4159790f163e0de",
+            "driveFileId": "1sXvpCcH5L1xu5eQKETVKdkXrl3QQe-G-",
+            "fileName": "debloated.img",
+            "bytes": 838860800,
+            "contentType": "application/vnd.efi.img"
+        },
+        "e8b0c2aea662faa29dd4b4dbcdd2d0ed54ee087d458c476ab037b0013ba9d2c3": {
+            "sha256": "e8b0c2aea662faa29dd4b4dbcdd2d0ed54ee087d458c476ab037b0013ba9d2c3",
+            "driveFileId": "1qXYpb6k2QAx7tsQRIVPrGqhja4wYa5L0",
+            "fileName": "pro_f21prosprd_5.0.5.zip",
+            "bytes": 881232891,
+            "contentType": "application/zip"
+        },
+        "3dc3e117c0b1aed5b55321e4a39555f46aea37b7a5e24c396828e528daf5a23e": {
+            "sha256": "3dc3e117c0b1aed5b55321e4a39555f46aea37b7a5e24c396828e528daf5a23e",
+            "driveFileId": "1g1ADvCrbG0Kv6mLC8JYO3PGsP1D9MHgK",
+            "fileName": "fw_f21pro_v.2.1.6_4-64gb.7z",
+            "bytes": 923050342,
+            "contentType": "application/x-7z-compressed"
+        },
+        "7b11913354cfe8a1d5236d50412c21ee62ee8fd0beb582b3d664308a3f501c83": {
+            "sha256": "7b11913354cfe8a1d5236d50412c21ee62ee8fd0beb582b3d664308a3f501c83",
+            "driveFileId": "1WD4m7dTAFgNrc7QLtDL8-qDvDmTGJL_n",
+            "fileName": "F21 v1.1.1 TripleU edition.7z",
+            "bytes": 1019644828,
+            "contentType": "application/x-7z-compressed"
+        },
+        "26b5c4ce8ef82e5348753f91b3b4b047d401d0cae3fc8264f29a28442f5d8032": {
+            "sha256": "26b5c4ce8ef82e5348753f91b3b4b047d401d0cae3fc8264f29a28442f5d8032",
+            "driveFileId": "1GW14jDimmAaMrIaEcqDiNRRX05AuK504",
+            "fileName": "spflash-f21pro-restore-1.0.8.zip",
+            "bytes": 1309044407,
+            "contentType": "application/zip"
+        },
+        "9accd4b561722606642fcf6b3f0e1e4b4f45d856a777e7d4cca035d12627d3a1": {
+            "sha256": "9accd4b561722606642fcf6b3f0e1e4b4f45d856a777e7d4cca035d12627d3a1",
+            "driveFileId": "1mnZCmZwRJrhyf0IzdrcxOhNNmY9RNeSK",
+            "fileName": "DOWNLOAD-v1.0.8.zip",
+            "bytes": 1313729094,
+            "contentType": "application/zip"
+        },
+        "0927b7aea2b3364b3cc500a5d193d42881bb1a00460ad0b2de4442538a89bba8": {
+            "sha256": "0927b7aea2b3364b3cc500a5d193d42881bb1a00460ad0b2de4442538a89bba8",
+            "driveFileId": "1kL0gVm9fxW3VqQr8PYI3QV_vf2ApM30y",
+            "fileName": "M5 Stock ROM-SP_FLASH.rar",
+            "bytes": 1434104809,
+            "contentType": "application/vnd.rar"
+        },
+        "3b0f237f9ea30112027959c39f6050309bb58b3c3a6cf02050ea51f5bfb36bef": {
+            "sha256": "3b0f237f9ea30112027959c39f6050309bb58b3c3a6cf02050ea51f5bfb36bef",
+            "driveFileId": "1lrIWbMTJtve6Iy3HRS7TsZFuXM2FD-RN",
+            "fileName": "newf21-a.i.v._google_patched-service.jar-speaker-fixed.img",
+            "bytes": 2051596976,
+            "contentType": "application/octet-stream"
+        },
+        "970c36b686328a9500fd812cfe5f64d5238467f0e5bb2d39677409bbb69ff328": {
+            "sha256": "970c36b686328a9500fd812cfe5f64d5238467f0e5bb2d39677409bbb69ff328",
+            "driveFileId": "1P-AhDcH2R_U-kFLQd1QTgNXTRGwfUeZl",
+            "fileName": "A.I.V._Global_Patched-Services-Jar_SUPER.img",
+            "bytes": 2061034160,
+            "contentType": "application/octet-stream"
+        },
+        "d86b1cb09e6d99cf8daed6dd62f7dd0facf3f2d6e7e00b29e2cbbf31e8b49d36": {
+            "sha256": "d86b1cb09e6d99cf8daed6dd62f7dd0facf3f2d6e7e00b29e2cbbf31e8b49d36",
+            "driveFileId": "1PLPpCYs_1FQUWEcdFRz0agK3VX3L5s_i",
+            "fileName": "super_kefs_mod2.img",
+            "bytes": 2147483648,
+            "contentType": "application/vnd.efi.img"
+        },
+        "30ac101b0f23319ce8a537e7f6d8b66478e26352d789b7bfefb84af92237300b": {
+            "sha256": "30ac101b0f23319ce8a537e7f6d8b66478e26352d789b7bfefb84af92237300b",
+            "driveFileId": "1P2pS11sNePM2pOEi_kwJzF8jh5lCeJ1v",
+            "fileName": "super.img",
+            "bytes": 2147483648,
+            "contentType": "application/vnd.efi.img"
+        },
+        "a8b9c25ff52a97955ad8e32ec368d9c2f446613ad89e2602ca7f761a70dc426e": {
+            "sha256": "a8b9c25ff52a97955ad8e32ec368d9c2f446613ad89e2602ca7f761a70dc426e",
+            "driveFileId": "1AjHAM6n0Ow5z3AWTIj0_ruQtOZ_Pv6PV",
+            "fileName": "super.img",
+            "bytes": 2223564388,
+            "contentType": "application/octet-stream"
+        },
+        "823bb27b7e14e787876629307157ab4fc2a668bbb7023d062c84da4dd4f2add9": {
+            "sha256": "823bb27b7e14e787876629307157ab4fc2a668bbb7023d062c84da4dd4f2add9",
+            "driveFileId": "1ne5xC0OranQrp8RO-rp0z1nbcSqE1UVd",
+            "fileName": "F21PRO_SUPER-lineage-21.0-20251014-UNOFFICIAL-dumb_gapps30-signed.img",
+            "bytes": 2958291680,
+            "contentType": "application/octet-stream"
+        },
+        "169835001d30f126a7d9d3b3287c4f01a187d14212c09b7d68ace9ea62cbab17": {
+            "sha256": "169835001d30f126a7d9d3b3287c4f01a187d14212c09b7d68ace9ea62cbab17",
+            "driveFileId": "1iXNrXupURcmkec6pTfrV_J2Ixe8jV3zN",
+            "fileName": "m5-20250429.rar",
+            "bytes": 3220623178,
+            "contentType": "application/vnd.rar"
         }
     }
 }
