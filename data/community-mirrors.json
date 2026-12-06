@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-05T14:10:38.166620395Z",
+    "updated": "2026-12-06T14:18:18.066095831Z",
     "repository": "QinFrance/KosherHub",
     "mirrors": [],
     "status": "incomplete",
@@ -275,7 +275,7 @@
         "snapshotFormat": "public-browser-dom",
         "snapshotSha256": "ff111b2ff306d6b03fe2c50eec3262fc121f63298c198f4fd8f214b63598f167",
         "refreshStatus": "unavailable",
-        "lastRefreshAttempt": "2026-12-05T14:10:20.960864532Z",
+        "lastRefreshAttempt": "2026-12-06T14:18:02.283001093Z",
         "evidence": "Complete public topic DOM snapshot; raw audit retained locally and excluded from publication."
     },
     "pendingCount": 138,
