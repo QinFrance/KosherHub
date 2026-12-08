@@ -37,6 +37,13 @@ def prepare_pages(directory: Path) -> None:
         raise ValueError("The page must contain exactly one startup preload block.")
     html = html.replace(" data-local-preview>", " data-local-preview hidden>")
 
+    # Pages serves .txt inline, while .md links can trigger a download.
+    for section in ("phones", "roms", "guides", "tools", "apps"):
+        markdown = f"{section}.md"
+        plaintext = f"{section}.txt"
+        (directory / plaintext).write_bytes((directory / markdown).read_bytes())
+        html = html.replace(f'href="{markdown}"', f'href="{plaintext}"')
+
     (directory / published_loader).write_bytes(loader_bytes)
     entry.write_text(html, encoding="utf-8")
     (directory / ".nojekyll").touch()
