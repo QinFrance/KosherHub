@@ -53,7 +53,7 @@ fun DeviceVisual(device: Device, modifier: Modifier = Modifier, featured: Boolea
     val colors = MaterialTheme.colorScheme
     val hero = featured && device.id == "f21-pro"
     val image = when {
-        hero -> Res.drawable.phone_qin_hero
+        hero -> Res.drawable.phone_qin_featured
         device.id == "cat-s22-flip" -> Res.drawable.phone_cat_s22
         device.id == "nokia-800-tough" -> Res.drawable.phone_nokia_800
         device.id == "nokia-3210-4g" -> Res.drawable.phone_nokia_3210

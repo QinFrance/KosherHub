@@ -140,6 +140,25 @@
         "resources/phones/hero/part-2.b64",
         "resources/phones/hero/part-3.b64"
       ]
+    },
+    {
+      "resourceName": "phone_qin_featured",
+      "path": "frontend/src/commonMain/composeResources/drawable/phone_qin_featured.jpg",
+      "deviceIds": [
+        "f21-pro"
+      ],
+      "alt": "Qin F21 Pro featured illustration",
+      "format": "jpg",
+      "bytes": 194718,
+      "sha256": "bae3eced2ce978bc2c6d64478ebb31828a6426472d3b976573c9f2de474b303d",
+      "gitBlobSha": "45a016508e095fa7188c722740a862484a5bc213",
+      "sourceFilename": "phone_qin_hero.png",
+      "sourcePage": "",
+      "sourceUrl": "",
+      "sourceType": "Full-resolution JPEG derived from the bundled hero PNG",
+      "aiGenerated": true,
+      "modified": true,
+      "illustrationNote": "JPEG compression preserves the original composition and 1536 × 1024 dimensions."
     }
   ]
 }
