@@ -2,8 +2,8 @@
     "schemaVersion": 1,
     "repository": "QinFrance/KosherHub",
     "sourceFolderId": "1LuJlDJ37bZuQDFDIwAXzOE7FHwJoLPul",
-    "updated": "2026-12-04T05:15:21.244254257Z",
-    "status": "partial",
+    "updated": "2026-12-09T12:20:10.337233600Z",
+    "status": "complete",
     "mirrors": [
         {
             "file": {
@@ -1604,12 +1604,27 @@
             "parts": [],
             "mirroredAt": "2026-12-04T05:15:19.230749922Z",
             "driveFileId": "1iXNrXupURcmkec6pTfrV_J2Ixe8jV3zN"
+        },
+        {
+            "file": {
+                "id": "1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz",
+                "name": "super-f21-pro-33.2.1.bin",
+                "path": "f21_pro/firmware/stock/super-f21-pro-33.2.1.bin",
+                "parentId": "1z2dOAV5y6WkEUfl-qe79maYmrMIQmHjp",
+                "bytes": 4294967296,
+                "modifiedAt": 1757631909833,
+                "deviceId": "f21-pro",
+                "kind": "firmware",
+                "mimeType": "application/octet-stream",
+                "sourceUrl": "https://drive.google.com/file/d/1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz/view"
+            },
+            "sha256": "e3ed3ebded0263f0aedbda594fd923e7c7658dd86d5abbe4bf3a805aa8ae2cfc",
+            "bytes": 4294967296,
+            "mirrorUrl": "https://hub.jtechforums.org/dl/e3ed3ebded0263f0aedbda594fd923e7c7658dd86d5abbe4bf3a805aa8ae2cfc",
+            "parts": [],
+            "mirroredAt": "2026-12-09T12:20:09.288098447Z",
+            "driveFileId": "16DLjT9pD9YegmVl5zsTFfQo-De3hn3NP"
         }
     ],
-    "pending": [
-        {
-            "id": "1-eMRwMdem9Wv5CSk6uAK89WaqjeL0OBz",
-            "reason": "Drive returned an access or quota page instead of a file"
-        }
-    ]
+    "pending": []
 }
