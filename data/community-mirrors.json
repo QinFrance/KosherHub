@@ -1,7 +1,62 @@
 {
-    "updated": "2026-12-08T16:31:24.476856941Z",
+    "updated": "2026-12-09T18:48:01.350727573Z",
     "repository": "QinFrance/KosherHub",
-    "mirrors": [],
+    "mirrors": [
+        {
+            "id": "jtech-990-12e4b93eda6e",
+            "name": "Message+ for Kyocera E4810",
+            "sourceUrl": "https://jtechforums.org/uploads/short-url/2LxjIpVOGbLhYjM61HcIihie2Vd.apk",
+            "sourcePostUrl": "https://jtechforums.org/t/uploaded-apps-thread/990/10",
+            "postNumber": 10,
+            "sourceFileName": "Message+_VZMessages.apk",
+            "sha256": "dd7551d3db5bced139c965eb238b552fc221f572b66a63830af0863a6724841c",
+            "bytes": 54089271,
+            "downloadKind": "apk",
+            "mirrorUrl": "https://hub.jtechforums.org/dl/dd7551d3db5bced139c965eb238b552fc221f572b66a63830af0863a6724841c",
+            "noticeUrl": "",
+            "releaseTag": "gdrive",
+            "targetAssetId": 0,
+            "packages": [
+                {
+                    "packageName": "com.verizon.messaging.vzmsgs",
+                    "versionName": "6.4.5",
+                    "versionCode": "116",
+                    "entryName": ""
+                }
+            ],
+            "mirroredAt": "2026-12-09T18:47:53.160192430Z",
+            "attribution": "Uploaded by @sams-club; original developer not established",
+            "rightsStatus": "not-established",
+            "driveFileId": "1zC3_YsfDN3N0ZqlaRhrT9hDBXFn3RjE5"
+        },
+        {
+            "id": "jtech-990-7b3e98857aef",
+            "name": "KSPN",
+            "sourceUrl": "https://jtechforums.org/uploads/short-url/5hZuPtrAHC55VChIVs8dGc547CM.apk",
+            "sourcePostUrl": "https://jtechforums.org/t/uploaded-apps-thread/990/167",
+            "postNumber": 167,
+            "sourceFileName": "KSPN.apk",
+            "sha256": "08710e8b5df54617a0f8682f5881f4e137686004a0527e2cd0d2861536f26b9d",
+            "bytes": 4546649,
+            "downloadKind": "apk",
+            "mirrorUrl": "https://hub.jtechforums.org/dl/08710e8b5df54617a0f8682f5881f4e137686004a0527e2cd0d2861536f26b9d",
+            "noticeUrl": "",
+            "releaseTag": "gdrive",
+            "targetAssetId": 0,
+            "packages": [
+                {
+                    "packageName": "com.atd.kspn",
+                    "versionName": "1.0.182",
+                    "versionCode": "182",
+                    "entryName": ""
+                }
+            ],
+            "mirroredAt": "2026-12-09T18:48:01.194201054Z",
+            "attribution": "Uploaded by @ars18; original authorship not independently established",
+            "rightsStatus": "not-established",
+            "driveFileId": "1PjL5n7c0hTNIQkqyOpkEMoixbrXuQGZX"
+        }
+    ],
     "status": "incomplete",
     "failures": [
         "jtech-990-efc84a2bf1d8: Public upload returned HTTP 404",
@@ -19,7 +74,6 @@
         "jtech-990-a4428482c552: Public upload returned HTTP 404",
         "jtech-990-18b3dcec7cae: Public upload returned HTTP 404",
         "jtech-990-17df306302db: Public upload returned HTTP 404",
-        "jtech-990-12e4b93eda6e: Public upload returned HTTP 404",
         "jtech-990-5d229684ca39: Public upload returned HTTP 404",
         "jtech-990-c94f51d1b70c: Public upload returned HTTP 404",
         "jtech-990-47b6e34b54a4: Public upload returned HTTP 404",
@@ -63,7 +117,6 @@
         "jtech-990-e818e434c3f9: Public upload returned HTTP 404",
         "jtech-990-116a24e7087f: Public upload returned HTTP 404",
         "jtech-990-23d0c63c94c7: Public upload returned HTTP 404",
-        "jtech-990-7b3e98857aef: Public upload returned HTTP 404",
         "jtech-990-34858443b887: Public upload returned HTTP 404"
     ],
     "coverage": {
@@ -275,11 +328,11 @@
         "snapshotFormat": "public-browser-dom",
         "snapshotSha256": "ff111b2ff306d6b03fe2c50eec3262fc121f63298c198f4fd8f214b63598f167",
         "refreshStatus": "unavailable",
-        "lastRefreshAttempt": "2026-12-08T16:31:07.188111404Z",
+        "lastRefreshAttempt": "2026-12-09T18:47:37.075982364Z",
         "evidence": "Complete public topic DOM snapshot; raw audit retained locally and excluded from publication."
     },
-    "pendingCount": 138,
-    "unavailableCount": 61,
-    "sourceAccessStatus": "unavailable",
+    "pendingCount": 136,
+    "unavailableCount": 59,
+    "sourceAccessStatus": "available",
     "reviewPendingCount": 77
 }
