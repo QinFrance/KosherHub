@@ -214,7 +214,7 @@
         "snapshotFormat": "public-browser-dom",
         "snapshotSha256": "ff111b2ff306d6b03fe2c50eec3262fc121f63298c198f4fd8f214b63598f167",
         "refreshStatus": "unavailable",
-        "lastRefreshAttempt": "2026-12-09T18:47:37.075982364Z",
+        "lastRefreshAttempt": "2026-12-10T20:44:26.070573654Z",
         "evidence": "Complete public topic DOM snapshot; raw audit retained locally and excluded from publication."
     },
     "counts": {

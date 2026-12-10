@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-09T18:48:01.350727573Z",
+    "updated": "2026-12-10T20:44:43.365914356Z",
     "repository": "QinFrance/KosherHub",
     "mirrors": [
         {
@@ -117,7 +117,7 @@
         "jtech-990-e818e434c3f9: Public upload returned HTTP 404",
         "jtech-990-116a24e7087f: Public upload returned HTTP 404",
         "jtech-990-23d0c63c94c7: Public upload returned HTTP 404",
-        "jtech-990-34858443b887: Public upload returned HTTP 404"
+        "jtech-990-34858443b887: Google OAuth token refresh failed with HTTP 400"
     ],
     "coverage": {
         "complete": true,
@@ -328,11 +328,11 @@
         "snapshotFormat": "public-browser-dom",
         "snapshotSha256": "ff111b2ff306d6b03fe2c50eec3262fc121f63298c198f4fd8f214b63598f167",
         "refreshStatus": "unavailable",
-        "lastRefreshAttempt": "2026-12-09T18:47:37.075982364Z",
+        "lastRefreshAttempt": "2026-12-10T20:44:26.070573654Z",
         "evidence": "Complete public topic DOM snapshot; raw audit retained locally and excluded from publication."
     },
     "pendingCount": 136,
-    "unavailableCount": 59,
+    "unavailableCount": 58,
     "sourceAccessStatus": "available",
     "reviewPendingCount": 77
 }
