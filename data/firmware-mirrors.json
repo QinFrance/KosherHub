@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-09T18:52:44.509806008Z",
+    "updated": "2026-12-10T20:47:36.515875483Z",
     "repository": "QinFrance/KosherHub",
     "assets": [
         {
@@ -320,6 +320,7 @@
     ],
     "status": "incomplete",
     "failures": [
-        "alltechdev/DietDroid: release metadata is not publicly accessible (GitHub API returned HTTP 404 for /repos/alltechdev/DietDroid/releases)"
+        "alltechdev/DietDroid: release metadata is not publicly accessible (GitHub API returned HTTP 403 for /repos/alltechdev/DietDroid/releases)",
+        "Noochtech/awesome-qin-f21-pro: release metadata is not publicly accessible (GitHub API returned HTTP 403 for /repos/Noochtech/awesome-qin-f21-pro/releases)"
     ]
 }
