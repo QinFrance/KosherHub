@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-10T20:47:36.515875483Z",
+    "updated": "2026-12-11T21:54:32.249081510Z",
     "repository": "QinFrance/KosherHub",
     "assets": [
         {
@@ -320,7 +320,21 @@
     ],
     "status": "incomplete",
     "failures": [
-        "alltechdev/DietDroid: release metadata is not publicly accessible (GitHub API returned HTTP 403 for /repos/alltechdev/DietDroid/releases)",
-        "Noochtech/awesome-qin-f21-pro: release metadata is not publicly accessible (GitHub API returned HTTP 403 for /repos/Noochtech/awesome-qin-f21-pro/releases)"
+        "alltechdev/DietDroid: release metadata is not publicly accessible (GitHub API returned HTTP 404 for /repos/alltechdev/DietDroid/releases)",
+        "Noochtech/awesome-qin-f21-pro / v3 / 3.0.2.Gapps.7z: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v3 / 3.0.2.Patched.7z: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v3 / 3.0.2.Stock.7z: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v3 / twrp_boot.img: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v2 / v2-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v1_Original_F21_Pro / v1-F21-USA-6.1.3-ROOTED_INTEGRITY_TWEAKS.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v1_Original_F21_Pro / v1-f21_a.i.v._kosher.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v1_Original_F21_Pro / v1-f21_f21-pro_1.1.1_tripleu-edition.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v1_Original_F21_Pro / v1-f21_pro_1.1.1.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v1_Original_F21_Pro / v1-spflash-f21pro-restore-1.0.8.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / v1_Original_F21_Pro / v1-super_only_f21pro_global_.google.multilanguage.rar: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / tools / autobooter.exe: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / tools / Drivers.zip: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / tools / SN.Write.Tool.zip: Google OAuth token refresh failed with HTTP 400",
+        "Noochtech/awesome-qin-f21-pro / tools / SP_Flash_Tool_V5.zip: Google OAuth token refresh failed with HTTP 400"
     ]
 }
