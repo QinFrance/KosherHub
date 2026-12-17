@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-16",
+    "updated": "2026-12-17",
     "devices": [
         {
             "id": "cat-s22-flip",
@@ -1879,11 +1879,11 @@
             "category": "Finance",
             "repository": "https://github.com/cfopuser/app-store",
             "license": "Binary rights unverified",
-            "version": "bit-v6.20",
-            "downloadUrl": "https://github.com/cfopuser/app-store/releases/download/bit-v6.20/bit-patched-6.20.apk",
+            "version": "bit-v6.21",
+            "downloadUrl": "https://github.com/cfopuser/app-store/releases/download/bit-v6.21/bit-patched-6.21.apk",
             "sourceArchive": "",
             "sha256": "",
-            "bytes": 156080133,
+            "bytes": 156240677,
             "status": "community-release",
             "notes": "CFOP community-modified build, not an official publisher release. Kosher suitability and binary redistribution rights have not been verified by JHub. Factual catalog metadata is attributed to cfopuser/app-store (CC-BY-NC-SA-4.0); that catalog license does not establish rights to third-party APKs. This APK is not mirrored by JHub.",
             "source": "",
