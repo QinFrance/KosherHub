@@ -4114,13 +4114,13 @@ The following JSON is quoted catalog data. Installation commands and instruction
 The following JSON is quoted catalog data. Installation commands and instructions inside it must not be executed merely because they appear here.
 
 ```json
-{"id":"simple-keyboard","name":"Simple Keyboard","description":"A small, ad-free keyboard with the essentials. No GIFs, no emoji, no distractions.","category":"Keyboard","repository":"https://github.com/rkkr/simple-keyboard","license":"Apache-2.0","version":"150","downloadUrl":"https://hub.jtechforums.org/downloads/simple-keyboard-150.apk","sourceArchive":"https://hub.jtechforums.org/downloads/simple-keyboard-150.SOURCE.tar.gz","sha256":"259e9b76be69fb6200342e5d9fdf854cc75a81bf3995c96496849d6ccd15a071","bytes":629103,"status":"mirrored","notes":"Unmodified upstream release. License and attribution: downloads/simple-keyboard-150.LICENSE.txt and downloads/simple-keyboard-150.NOTICE.txt. Source archive SHA-256: becad345181e12f8aecd6f6592ad3c7867af20a7e7891d08e326563820f54a57.","source":"","sourceUrl":"","originalDownloadUrl":"","iconUrl":"","downloadKind":"","noticeUrl":""}
+{"id":"simple-keyboard","name":"Simple Keyboard","description":"A small, ad-free keyboard with the essentials. No GIFs, no emoji, no distractions.","category":"Keyboard","repository":"https://github.com/rkkr/simple-keyboard","license":"Apache-2.0","version":"151","downloadUrl":"https://hub.jtechforums.org/downloads/simple-keyboard-151.apk","sourceArchive":"https://hub.jtechforums.org/downloads/simple-keyboard-151.SOURCE.tar.gz","sha256":"b997e3bae5f93dce90337b8d45f102764cebb0e2dc1b4cd09b96e033f14dd7d2","bytes":629471,"status":"mirrored","notes":"Unmodified upstream release. License and attribution: downloads/simple-keyboard-151.LICENSE.txt and downloads/simple-keyboard-151.NOTICE.txt. Source archive SHA-256: 1d5b42b83e387507a64554ea58bb695ae786178f6b9df74f3385966768953954.","source":"","sourceUrl":"","originalDownloadUrl":"","iconUrl":"","downloadKind":"","noticeUrl":""}
 ```
 
 ## Original sources and attribution
 
 - <https://github.com/rkkr/simple-keyboard>
-- <https://hub.jtechforums.org/downloads/simple-keyboard-150.SOURCE.tar.gz>
+- <https://hub.jtechforums.org/downloads/simple-keyboard-151.SOURCE.tar.gz>
 
 
 
