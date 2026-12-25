@@ -1,5 +1,5 @@
 {
-    "updated": "2026-12-24",
+    "updated": "2026-12-25",
     "devices": [],
     "apps": [
         {
@@ -177,11 +177,11 @@
             "category": "Tools",
             "repository": "https://github.com/cfopuser/app-store",
             "license": "Binary rights unverified",
-            "version": "sealplus-v3.1.0",
-            "downloadUrl": "https://github.com/cfopuser/app-store/releases/download/sealplus-v3.1.0/sealplus-patched-3.1.0.apk",
+            "version": "sealplus-v3.2.0",
+            "downloadUrl": "https://github.com/cfopuser/app-store/releases/download/sealplus-v3.2.0/sealplus-patched-3.2.0.apk",
             "sourceArchive": "",
             "sha256": "",
-            "bytes": 226623329,
+            "bytes": 199241733,
             "status": "community-release",
             "notes": "CFOP community-modified build, not an official publisher release. Kosher suitability and binary redistribution rights have not been verified by JHub. Factual catalog metadata is attributed to cfopuser/app-store (CC-BY-NC-SA-4.0); that catalog license does not establish rights to third-party APKs. This APK is not mirrored by JHub.",
             "source": "",
